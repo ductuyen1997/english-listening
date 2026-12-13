@@ -38,7 +38,22 @@ if (!byId[S.lesson]) { const { lv } = curCourse(); S.lesson = lv.lessons[0].id; 
 const AU = window.AUDIO || {};
 const audio = new Audio();
 audio.preload = 'auto';
-const clipFor = (lid, kind, i, text) => { const m = AU[lid]; return m && m[kind] && m[kind][i] === text ? `audio/${lid}/${kind}${i}.mp3` : null; };
+// The ?v= tag changes whenever a sentence's text changes, so a re-recorded file is never served from an old saved copy.
+const vtag = t => { let h = 5381; for (const ch of t) h = (h * 33 + ch.codePointAt(0)) >>> 0; return h.toString(36); };
+const clipUrl = (lid, kind, i, text) => `audio/${lid}/${kind}${i}.mp3?v=${vtag(text)}`;
+const clipFor = (lid, kind, i, text) => { const m = AU[lid]; return m && m[kind] && m[kind][i] === text ? clipUrl(lid, kind, i, text) : null; };
+// Recordings of the open lesson are downloaded in the background as soon as it opens, so playback
+// starts at once and the pauses between sentences stay even. Only the open lesson is kept in memory.
+const blobs = {};
+function prefetch(urls) {
+  for (const u of Object.keys(blobs)) if (!urls.includes(u)) { if (typeof blobs[u] === 'string') URL.revokeObjectURL(blobs[u]); delete blobs[u]; }
+  for (const u of urls) {
+    if (blobs[u]) continue;
+    blobs[u] = fetch(u).then(r => r.ok ? r.blob() : null)
+      .then(b => { if (blobs[u] && typeof blobs[u] !== 'string') { if (b) blobs[u] = URL.createObjectURL(b); else delete blobs[u]; } })
+      .catch(() => { delete blobs[u]; }); // e.g. opened from a file: play straight from the file instead
+  }
+}
 const syn = window.speechSynthesis;
 let voices = [], token = 0, playing = null;
 const lang = v => (v.lang || '').replace('_', '-').toLowerCase();
@@ -81,7 +96,7 @@ function playClip(src, my, onEnd, onFail) {
   const fail = () => { if (!failed && my === token) { failed = true; onFail(); } };
   audio.onended = () => { if (my === token) onEnd(); };
   audio.onerror = fail;
-  audio.src = src;
+  audio.src = typeof blobs[src] === 'string' ? blobs[src] : src;
   audio.defaultPlaybackRate = audio.playbackRate = S.rate;
   audio.play().catch(e => { if (e && e.name !== 'AbortError') fail(); });
 }
@@ -249,7 +264,7 @@ function renderTopics() {
 function renderAside() {
   const { c, lv } = curCourse();
   $('levels').innerHTML = c.levels.map((x, i) =>
-    `<button data-level="${i}" aria-pressed="${lvIdx(c.id) === i}"><b>${esc(x.name)}</b><i>${pctOf(x.lessons)}% xong</i></button>`).join('');
+    `<button data-level="${i}" aria-pressed="${lvIdx(c.id) === i}"><b>${esc(x.name)}</b><i>${pctOf(x.lessons)}% done</i></button>`).join('');
   const p = pctOf(lv.lessons), d = lv.lessons.filter(l => learned(l.id)).length;
   $('course').innerHTML = `<h2>${esc(c.name)} ${esc(lv.name)}</h2><p>${esc(lv.desc)}</p>
     <div class="pct"><b>${p}%</b><span>${d} of ${lv.lessons.length} lessons done</span></div>
@@ -305,6 +320,8 @@ function renderLesson() {
   results = []; attempted = false;
   renderQuiz();
   renderMode();
+  prefetch([...l.seg.map((s, i) => clipFor(l.id, 's', i, s[1])),
+    ...l.tips.map(([p], i) => clipFor(l.id, 't', i, p.replace(/\s*\.\.\.\s*|\s*\/\s*/g, ', ')))].filter(Boolean));
   $('rate').value = String(S.rate);
   playUI();
 }
@@ -475,12 +492,35 @@ function check() {
   finish();
 }
 
+/* ---------- lessons menu (phones) ---------- */
+const phone = matchMedia('(max-width: 860px)');
+const navOpen = () => document.documentElement.classList.contains('nav-open');
+function openNav() {
+  if (!phone.matches) return;
+  document.documentElement.classList.add('nav-open');
+  $('scrim').hidden = false; $('burger').setAttribute('aria-expanded', 'true');
+  const cur = document.querySelector('#nav [aria-current="true"]');
+  if (cur) cur.scrollIntoView({ block: 'center' });
+  setTimeout(() => $('navclose').focus(), 50);
+}
+function closeNav() {
+  if (!navOpen()) return;
+  document.documentElement.classList.remove('nav-open');
+  $('scrim').hidden = true; $('burger').setAttribute('aria-expanded', 'false');
+  if (document.activeElement && $('nav').contains(document.activeElement)) $('burger').focus({ preventScroll: true });
+}
+$('scrim').addEventListener('click', closeNav);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && navOpen()) closeNav(); });
+phone.addEventListener && phone.addEventListener('change', () => { if (!phone.matches) closeNav(); });
+
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
   if (d.topic) { S.topic = d.topic; const { lv } = curCourse(); openLesson((lv.lessons.find(l => !learned(l.id)) || lv.lessons[0]).id); }
   else if (d.level) { S.level[S.topic] = +d.level; const { lv } = curCourse(); openLesson((lv.lessons.find(l => !learned(l.id)) || lv.lessons[0]).id); }
-  else if (d.lesson) { openLesson(d.lesson); document.getElementById('lesson').scrollIntoView({ block: 'start' }); }
+  else if (d.lesson) { openLesson(d.lesson); closeNav(); document.getElementById('lesson').scrollIntoView({ block: 'start' }); }
+  else if (b.id === 'burger') navOpen() ? closeNav() : openNav();
+  else if (b.id === 'navclose') closeNav();
   else if (d.seg) playSeg(+d.seg);
   else if (d.chk) { if (checkRow(+d.chk)) finish(); }
   else if (d.tip) playTip(+d.tip);
@@ -509,6 +549,58 @@ if (syn) { if (syn.addEventListener) syn.addEventListener('voiceschanged', loadV
 renderAll();
 loadVoices();
 setTimeout(loadVoices, 800);
+
+/* ---------- installable app & offline use ---------- */
+// sw.js keeps the app working offline once installed (Safari: Share → Add to Home Screen).
+const CACHE = 'listening-v2';
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (window.caches) $('offline').hidden = false;
+}
+const allFiles = () => {
+  const out = [];
+  for (const [lid, m] of Object.entries(AU)) for (const k of ['s', 't']) (m[k] || []).forEach((t, i) => { if (t != null) out.push(clipUrl(lid, k, i, t)); });
+  for (const r of Object.values(byId)) if (r.l.photo) out.push(r.l.photo.src);
+  return out;
+};
+async function offlineStatus() {
+  try {
+    const c = await caches.open(CACHE), have = new Set((await c.keys()).map(r => { const u = new URL(r.url); return u.pathname + u.search; }));
+    const files = allFiles(), base = new URL('.', location.href).pathname;
+    const missing = files.filter(f => !have.has(base + f)).length;
+    if (!missing) { $('offmsg').textContent = 'All lessons and recordings are saved on this device. ✓'; $('offbtn').hidden = true; }
+    return missing;
+  } catch (e) { return -1; }
+}
+let saving = false;
+async function saveOffline() {
+  if (saving) return; saving = true;
+  const btn = $('offbtn'); btn.disabled = true;
+  try {
+    const c = await caches.open(CACHE), files = allFiles();
+    const base = new URL('.', location.href).pathname;
+    const have = new Set((await c.keys()).map(r => { const u = new URL(r.url); return u.pathname + u.search; }));
+    const todo = files.filter(f => !have.has(base + f));
+    let n = files.length - todo.length, failed = 0;
+    const tick = () => { $('offmsg').textContent = `Saving… ${n} of ${files.length} files`; };
+    tick();
+    const worker = async () => {
+      while (todo.length) {
+        const f = todo.shift();
+        try { await c.add(new URL(f, location.href).href); } catch (e) { failed++; }
+        n++; if (n % 10 === 0) tick();
+      }
+    };
+    await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
+    if (failed) { $('offmsg').textContent = `${failed} files could not be saved. Check your connection and try again.`; btn.disabled = false; }
+    else await offlineStatus();
+  } catch (e) {
+    $('offmsg').textContent = 'Saving failed. The phone may be low on storage.'; btn.disabled = false;
+  }
+  saving = false;
+}
+$('offbtn').addEventListener('click', saveOffline);
+if (!$('offline').hidden) offlineStatus();
 
 /* ---------- progress sync across devices (when hosted on claude.ai) ---------- */
 let ref = null, pushT = null;

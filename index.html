@@ -2,7 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<meta name="theme-color" content="#2440ff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Listening">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>English listening practice</title>
 <meta name="claude:search" content="An English listening practice app with courses that follow the TOEIC Listening parts, the IELTS Listening sections, and business English units for IT and Sales. TOEIC Part 1 lessons use real photographs. Learners pick a target level, listen sentence by sentence to pre-recorded natural voices, read tips for hard phrases, then write what they hear and get each sentence checked word by word. Finished lessons are marked and each course shows its completion percentage. Similar to a dictation trainer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,11 +33,11 @@ button,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
-.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.band{padding-left:max(4vw,16px,env(safe-area-inset-left));padding-right:max(4vw,16px,env(safe-area-inset-right))}
 .wrap{max-width:1240px;margin:0 auto}
 
 /* header */
-header{background:var(--co);color:var(--on);padding-block:22px 0}
+header{background:var(--co);color:var(--on);padding-block:calc(22px + env(safe-area-inset-top)) 0}
 .hrow{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
 h1{font-size:clamp(26px,3.6vw,40px)}
 .sub{opacity:.85;font-size:15px;margin-top:4px}
@@ -38,7 +47,7 @@ h1{font-size:clamp(26px,3.6vw,40px)}
 .topics span{font-weight:500;font-size:13px;margin-left:6px;opacity:.75}
 
 /* layout */
-main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;padding-block:24px 56px}
+main{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;padding-block:24px calc(56px + env(safe-area-inset-bottom))}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
 aside{display:flex;flex-direction:column;gap:18px}
 .lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -64,6 +73,17 @@ aside{display:flex;flex-direction:column;gap:18px}
 .all{font-size:14px;color:var(--mut)}
 .all div{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;margin-top:6px}
 .all .bar{display:block;margin:4px 0 0;height:6px}
+.burger{display:none;align-items:center;gap:8px;border:0;border-radius:12px;min-height:44px;padding:0 14px;background:rgba(255,255,255,.16);color:var(--on);font-weight:700;font-size:15px}
+.burger svg{width:22px;height:22px}
+.navhead{display:none;align-items:center;justify-content:space-between;gap:12px}
+.navhead b{font-size:20px}
+.navhead button{width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);display:grid;place-items:center}
+.navhead svg{width:20px;height:20px}
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(8,10,25,.45)}
+.offline{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:8px;font-size:14px}
+.offline b{font-size:15px}
+.offline p{margin:0;color:var(--mut)}
+.offline .btn{min-height:44px;font-size:15px;padding:0 16px;justify-self:start}
 
 /* lesson */
 .lhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:end}
@@ -156,6 +176,22 @@ section.box h3{font-size:22px;margin-bottom:12px}
 .score p{margin:0}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}
 .msg{color:var(--bad);font-weight:600;font-size:15px}
+@media(max-width:860px){
+  /* phones: the lesson list is a menu that slides in from the left (☰ button in the header) */
+  .burger{display:flex}
+  .navhead{display:flex}
+  aside{position:fixed;z-index:50;inset:0 auto 0 0;width:min(88vw,380px);overflow-y:auto;overscroll-behavior:contain;
+    background:var(--bg);box-shadow:0 0 40px rgba(0,0,0,.3);
+    padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+    transform:translateX(-105%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+  .nav-open aside{transform:none;visibility:visible;transition:transform .25s ease}
+  .nav-open{overflow:hidden}
+  .lvls button{padding:10px 6px;min-height:58px}
+  .lvls b{font-size:14px}
+  .modes{width:100%;flex-wrap:nowrap}
+  .modes button{flex:1 1 0;padding:0 8px;font-size:14px}
+}
+@media(max-width:389px){.lvls b{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -163,6 +199,9 @@ section.box h3{font-size:22px;margin-bottom:12px}
 <header class="band">
   <div class="wrap">
     <div class="hrow">
+      <button class="burger" id="burger" aria-label="Lessons menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Lessons
+      </button>
       <div>
         <h1>English listening practice</h1>
         <div class="sub">Listen sentence by sentence, then write what you hear or answer exam-style questions.</div>
@@ -174,13 +213,22 @@ section.box h3{font-size:22px;margin-bottom:12px}
 
 <div class="band">
   <main class="wrap">
-    <aside>
+    <div class="scrim" id="scrim" hidden></div>
+    <aside id="nav" aria-label="Lessons">
+      <div class="navhead"><b>Lessons</b>
+        <button id="navclose" aria-label="Close the lessons menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
       <div>
         <div class="lab">Target level</div>
         <div class="lvls" id="levels"></div>
       </div>
       <div class="course" id="course"></div>
       <div class="all" id="all"></div>
+      <div class="offline" id="offline" hidden>
+        <b>Use it offline</b>
+        <p id="offmsg">Save all lessons and recordings (about 20 MB) on this device, so you can practise without internet.</p>
+        <button class="btn sec" id="offbtn">Save all lessons</button>
+      </div>
     </aside>
 
     <article id="lesson">
