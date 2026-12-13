@@ -26,3 +26,6 @@ window.addLessons = (courseId, levelId, lessons) => {
   const lv = c && c.levels.find(x => x.id === levelId);
   if (lv) lv.lessons.push(...lessons);
 };
+// Questions for "Answer questions" mode live in data/q-<course>.js, keyed by lesson id.
+window.QUESTIONS = {};
+window.addQuestions = map => Object.assign(window.QUESTIONS, map);

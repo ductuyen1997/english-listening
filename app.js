@@ -12,7 +12,7 @@ const ICON = {
 
 /* ---------- state ---------- */
 const KEY = 'nghe.v1';
-const S = { topic: 'toeic', level: {}, lesson: null, rate: 1, voice: {}, done: {}, drafts: {} };
+const S = { topic: 'toeic', level: {}, lesson: null, rate: 1, voice: {}, done: {}, quiz: {}, drafts: {}, mode: 'dict' };
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -20,7 +20,11 @@ const byId = {};
 C.forEach(c => c.levels.forEach((lv, li) => lv.lessons.forEach((l, i) => { byId[l.id] = { l, c, lv, li, i }; })));
 const lvIdx = t => S.level[t] || 0;
 const curCourse = () => { const c = C.find(x => x.id === S.topic) || C[0]; return { c, lv: c.levels[lvIdx(c.id)] }; };
-const pctOf = lessons => lessons.length ? Math.round(100 * lessons.filter(l => S.done[l.id]).length / lessons.length) : 0;
+const QS = window.QUESTIONS || {};
+const qsOf = id => QS[id] || [];
+// A lesson counts as learned once either exercise (dictation or questions) is finished.
+const learned = id => !!(S.done[id] || S.quiz[id]);
+const pctOf = lessons => lessons.length ? Math.round(100 * lessons.filter(l => learned(l.id)).length / lessons.length) : 0;
 
 const h = location.hash.slice(1);
 if (byId[h]) { S.lesson = h; }
@@ -262,17 +266,18 @@ function renderAside() {
   const { c, lv } = curCourse();
   $('levels').innerHTML = c.levels.map((x, i) =>
     `<button data-level="${i}" aria-pressed="${lvIdx(c.id) === i}"><b>${esc(x.name)}</b><i>${pctOf(x.lessons)}% xong</i></button>`).join('');
-  const p = pctOf(lv.lessons), d = lv.lessons.filter(l => S.done[l.id]).length;
+  const p = pctOf(lv.lessons), d = lv.lessons.filter(l => learned(l.id)).length;
   $('course').innerHTML = `<h2>${esc(c.name)} ${esc(lv.name)}</h2><p>${esc(lv.desc)}</p>
     <div class="pct"><b>${p}%</b><span>${d} of ${lv.lessons.length} lessons done</span></div>
     <div class="bar"><i style="width:${p}%"></i></div>
     <ul class="list">${lv.lessons.map((l, i) => {
-      const r = S.done[l.id];
-      return `<li class="${r ? 'done' : ''}"><button data-lesson="${l.id}" aria-current="${l.id === S.lesson}">
-        <span class="n">${r ? '✓' : i + 1}</span><span>${esc(l.title)}<small>${esc(l.kind)}</small></span>
-        ${r ? `<em>${r.best}%</em>` : ''}</button></li>`;
+      const r = S.done[l.id], q = S.quiz[l.id], ok = r || q;
+      const marks = [r && `Write ${r.best}%`, q && `Q ${q.best}%`].filter(Boolean).join(' · ');
+      return `<li class="${ok ? 'done' : ''}"><button data-lesson="${l.id}" aria-current="${l.id === S.lesson}">
+        <span class="n">${ok ? '✓' : i + 1}</span><span>${esc(l.title)}<small>${esc(l.kind)}</small></span>
+        ${marks ? `<em>${marks}</em>` : ''}</button></li>`;
     }).join('')}</ul>`;
-  const all = Object.keys(byId), dn = all.filter(id => S.done[id]).length;
+  const all = Object.keys(byId), dn = all.filter(learned).length;
   $('all').innerHTML = `Overall progress: ${dn} of ${all.length} lessons` + C.map(x => {
     const ls = x.levels.flatMap(v => v.lessons), q = pctOf(ls);
     return `<div><span>${esc(x.name)}<span class="bar"><i style="width:${q}%"></i></span></span><span>${q}%</span></div>`;
@@ -281,9 +286,10 @@ function renderAside() {
   renderStatus();
 }
 function renderStatus() {
-  const r = S.done[S.lesson];
-  $('status').className = 'chip' + (r ? ' ok' : '');
-  $('status').textContent = r ? `Done · best ${r.best}% · ${r.tries} ${r.tries === 1 ? 'attempt' : 'attempts'}` : 'Not started';
+  const r = S.done[S.lesson], q = S.quiz[S.lesson];
+  $('status').className = 'chip' + (r || q ? ' ok' : '');
+  const parts = [r && `Writing best ${r.best}%`, q && `Questions best ${q.best}%`].filter(Boolean);
+  $('status').textContent = parts.length ? 'Done · ' + parts.join(' · ') : 'Not started';
 }
 function renderLesson() {
   const l = lesson(), drafts = S.drafts[l.id] || [];
@@ -307,9 +313,112 @@ function renderLesson() {
   }).join('');
   $('score').innerHTML = ''; $('msg').textContent = ''; $('next').hidden = true;
   results = []; attempted = false;
+  renderQuiz();
+  renderMode();
   $('rate').value = String(S.rate);
   playUI();
 }
+/* ---------- questions mode ---------- */
+const quizMode = () => S.mode === 'quiz' && qsOf(S.lesson).length > 0;
+let qChecked = false, qAttempted = false;
+function renderMode() {
+  const has = qsOf(S.lesson).length > 0, quiz = quizMode();
+  $('modes').hidden = !has;
+  document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === (quiz ? 'quiz' : 'dict'))));
+  $('dictbox').hidden = quiz;
+  $('quizbox').hidden = !quiz;
+  // Tips can give answers away: in questions mode they appear only after checking.
+  $('tipsbox').hidden = quiz && !qChecked;
+}
+const isGap = q => typeof q[1] === 'string';
+// Options are shown in a new random order each time, so the answer's position gives nothing away.
+// Lists that are themselves an order (Statement 1, 2, 3...) stay in order.
+let qOrder = [];
+function shuffleFor(q) {
+  const idx = q[1].map((_, k) => k);
+  if (q[1].every(o => /^Statement \d/.test(o))) return idx;
+  for (let k = idx.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [idx[k], idx[j]] = [idx[j], idx[k]]; }
+  return idx;
+}
+function renderQuiz() {
+  const l = lesson(), qs = qsOf(l.id), multi = new Set(l.seg.map(s => s[0])).size > 1 && !l.seg.some(s => s[0] === 'N');
+  qOrder = qs.map(q => isGap(q) ? null : shuffleFor(q));
+  $('qs').innerHTML = qs.map((q, i) => `<li id="q-${i}"><div class="qq">${esc(q[0])}</div>` + (isGap(q)
+    ? `<input class="gap" type="text" data-q="${i}" autocomplete="off" spellcheck="false" aria-label="Answer to question ${i + 1}">`
+    : `<div class="opts" role="radiogroup">${qOrder[i].map((k, pos) =>
+        `<label><input type="radio" name="q${i}" value="${k}"> <span>${String.fromCharCode(65 + pos)}. ${esc(q[1][k])}</span></label>`).join('')}</div>`)
+    + `<div class="qres" hidden></div></li>`).join('');
+  $('transtext').innerHTML = l.seg.map(([spk, t]) => `<p>${multi ? `<span>${spk}</span>` : ''}${esc(t)}</p>`).join('');
+  $('trans').hidden = true; $('trans').open = false;
+  $('qscore').innerHTML = ''; $('qmsg').textContent = ''; $('qnext').hidden = true;
+  qChecked = false; qAttempted = false;
+}
+// Gap answers: same normalising as dictation (numbers as digits or words, typos within a letter or two).
+function gapScore(q, val) {
+  const ctx = new Set(tokenize(q[0].replace(/_+/g, ' ')).flatMap(w => w.t));
+  ['dollars', 'pounds', 'pence', 'euros', 'am', 'pm'].forEach(w => ctx.add(w));
+  // "5.30" and "5:30" are the same time; a.m./p.m. after a time is fine.
+  val = val.replace(/(\d)\.(\d\d)\b/g, '$1:$2').replace(/\b([ap])\.?m\.?(?=\s|$)/gi, '$1m');
+  const u = tokenize(val).flatMap(w => w.t);
+  let best = 0;
+  for (const ans of q[1].split('|')) {
+    const a = tokenize(ans).flatMap(w => w.t);
+    // Learners often copy words from the question ("15th March"): ignore those.
+    for (const cand of [u, u.filter(t => !ctx.has(t) || a.includes(t))]) {
+      if (cand.length !== a.length || !a.length) continue;
+      const ws = a.map((t, k) => weight(t, cand[k]));
+      if (ws.every(Boolean)) best = Math.max(best, ws.includes(0.5) ? 0.5 : 1);
+    }
+  }
+  return best;
+}
+function checkQuiz() {
+  const qs = qsOf(S.lesson);
+  const answers = qs.map((q, i) => isGap(q)
+    ? document.querySelector(`#q-${i} .gap`).value
+    : (document.querySelector(`input[name="q${i}"]:checked`) || {}).value);
+  if (!answers.some(a => a != null && String(a).trim() !== '')) { $('qmsg').textContent = 'Answer at least one question first.'; return; }
+  $('qmsg').textContent = '';
+  let got = 0;
+  qs.forEach((q, i) => {
+    const li = $('q-' + i), box = li.querySelector('.qres'), a = answers[i];
+    let pts, line;
+    if (isGap(q)) {
+      pts = a && a.trim() ? gapScore(q, a) : 0;
+      const right = q[1].split('|')[0];
+      line = pts === 1 ? '<b class="good">Correct.</b>'
+        : pts ? `<b class="mid">Nearly: check the spelling.</b> The answer is <b>${esc(right)}</b>. In the real test, a misspelt answer is marked wrong.`
+        : `<b class="low">${a && a.trim() ? 'Not quite.' : 'No answer.'}</b> The answer is <b>${esc(right)}</b>.`;
+      box.innerHTML = line + `<br>${esc(q[2])}`;
+    } else {
+      const pick = a == null ? -1 : +a;
+      pts = pick === q[2] ? 1 : 0;
+      li.querySelectorAll('.opts label').forEach((lab, pos) => {
+        const k = qOrder[i][pos];
+        lab.classList.toggle('right', k === q[2]);
+        lab.classList.toggle('wrong', k === pick && k !== q[2]);
+      });
+      line = pts ? '<b class="good">Correct.</b>' : `<b class="low">${pick < 0 ? 'No answer.' : 'Not quite.'}</b> The answer is <b>${String.fromCharCode(65 + qOrder[i].indexOf(q[2]))}</b>.`;
+      box.innerHTML = line + ` ${esc(q[3])}`;
+    }
+    got += pts;
+    li.className = pts === 1 ? 'ok' : pts ? 'half' : 'bad';
+    box.hidden = false;
+  });
+  const sc = Math.round(100 * got / qs.length);
+  const prev = S.quiz[S.lesson];
+  S.quiz[S.lesson] = { best: Math.max(sc, prev ? prev.best : 0), tries: (prev ? prev.tries : 0) + (qAttempted ? 0 : 1), at: Date.now() };
+  qAttempted = true; qChecked = true;
+  save(); push();
+  const n = qs.length, right = Math.floor(got);
+  const msg = sc === 100 ? 'Perfect! Now try writing it word for word.' : sc >= 60 ? 'Good. Open the transcript and listen again for the ones you missed.'
+    : 'Listen again at a slower speed, then read the tips and the transcript.';
+  $('qscore').innerHTML = `<div class="score"><b>${sc}%</b><div><p><strong>${right}${got % 1 ? '½' : ''} of ${n} correct.</strong></p><p>${msg}</p></div></div>`;
+  $('trans').hidden = false;
+  $('qnext').hidden = false;
+  renderMode(); renderAside();
+}
+
 function renderAll() { renderAside(); renderLesson(); fillVoices(); }
 
 /* ---------- actions ---------- */
@@ -323,7 +432,7 @@ function openLesson(id) {
 }
 function nextLesson() {
   const r = byId[S.lesson], ls = r.lv.lessons;
-  const after = ls.slice(r.i + 1).concat(ls.slice(0, r.i)).find(l => !S.done[l.id]);
+  const after = ls.slice(r.i + 1).concat(ls.slice(0, r.i)).find(l => !learned(l.id));
   if (after) return after.id;
   const nl = r.c.levels[r.li + 1];
   return nl ? nl.lessons[0].id : ls[(r.i + 1) % ls.length].id;
@@ -379,17 +488,21 @@ function check() {
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
-  if (d.topic) { S.topic = d.topic; const { lv } = curCourse(); openLesson((lv.lessons.find(l => !S.done[l.id]) || lv.lessons[0]).id); }
-  else if (d.level) { S.level[S.topic] = +d.level; const { lv } = curCourse(); openLesson((lv.lessons.find(l => !S.done[l.id]) || lv.lessons[0]).id); }
+  if (d.topic) { S.topic = d.topic; const { lv } = curCourse(); openLesson((lv.lessons.find(l => !learned(l.id)) || lv.lessons[0]).id); }
+  else if (d.level) { S.level[S.topic] = +d.level; const { lv } = curCourse(); openLesson((lv.lessons.find(l => !learned(l.id)) || lv.lessons[0]).id); }
   else if (d.lesson) { openLesson(d.lesson); document.getElementById('lesson').scrollIntoView({ block: 'start' }); }
   else if (d.seg) playSeg(+d.seg);
   else if (d.chk) { if (checkRow(+d.chk)) finish(); }
   else if (d.tip) playPhrase(lesson().tips[+d.tip][0].replace(/\s*\.\.\.\s*|\s*\/\s*/g, ', '));
   else if (b.id === 'play') playAll();
   else if (b.id === 'check') check();
-  else if (b.id === 'next') { openLesson(nextLesson()); document.getElementById('lesson').scrollIntoView({ block: 'start' }); }
+  else if (d.mode) { S.mode = d.mode; save(); renderMode(); }
+  else if (b.id === 'qcheck') checkQuiz();
+  else if (b.id === 'qreset') { renderQuiz(); renderMode(); }
+  else if (b.id === 'next' || b.id === 'qnext') { openLesson(nextLesson()); document.getElementById('lesson').scrollIntoView({ block: 'start' }); }
   else if (b.id === 'reset') { stopAll(); delete S.drafts[S.lesson]; save(); renderLesson(); }
 });
+$('qs').addEventListener('keydown', e => { if (e.target.dataset.q && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); checkQuiz(); } });
 $('dict').addEventListener('input', e => {
   const t = e.target; if (!t.dataset.i) return;
   (S.drafts[S.lesson] = S.drafts[S.lesson] || [])[+t.dataset.i] = t.value; save();
@@ -423,20 +536,22 @@ setTimeout(loadVoices, 800);
 
 /* ---------- progress sync across devices (when hosted on claude.ai) ---------- */
 let ref = null, pushT = null;
-function merge(remote) {
+function merge(remote, key = 'done') {
   if (!remote || typeof remote !== 'object') return;
+  const into = S[key] = S[key] || {};
   for (const [id, r] of Object.entries(remote)) {
     if (!byId[id] || !r) continue;
     const best = Math.min(100, Math.max(0, Number(r.best) || 0)), tries = Number(r.tries) || 1, at = Number(r.at) || 0;
-    const l = S.done[id];
-    S.done[id] = l ? { best: Math.max(l.best, best), tries: Math.max(l.tries, tries), at: Math.max(l.at || 0, at) } : { best, tries, at };
+    const l = into[id];
+    into[id] = l ? { best: Math.max(l.best, best), tries: Math.max(l.tries, tries), at: Math.max(l.at || 0, at) } : { best, tries, at };
   }
 }
+const mergeAll = d => { d = d || {}; merge(d.done); merge(d.quiz, 'quiz'); };
 function push() {
   if (!ref) return;
   clearTimeout(pushT);
   pushT = setTimeout(async () => {
-    try { const s = await ref.get(); if (s.exists) merge((s.data() || {}).done); await ref.set({ done: S.done, at: Date.now() }); save(); } catch (e) {}
+    try { const s = await ref.get(); if (s.exists) mergeAll(s.data()); await ref.set({ done: S.done, quiz: S.quiz, at: Date.now() }); save(); } catch (e) {}
   }, 800);
 }
 (async () => {
@@ -447,9 +562,9 @@ function push() {
     const uid = await user.id(); if (!uid) return;
     ref = db.doc('data/users/' + uid + '/progress');
     const snap = await ref.get();
-    if (snap.exists) merge((snap.data() || {}).done);
+    if (snap.exists) mergeAll(snap.data());
     save(); renderAside();
-    if (Object.keys(S.done).length) push();
+    if (Object.keys(S.done).length || Object.keys(S.quiz).length) push();
   } catch (e) {}
 })();
 }

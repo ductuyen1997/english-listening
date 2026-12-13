@@ -99,7 +99,7 @@ addQuestions({
     ['Date of birth: ___ November 2005', '9th|9|ninth', '"The ninth of November, two thousand and five."'],
     ['Allergic to: ___', 'penicillin', '"I\'m allergic to penicillin."']],
   'ielts-7-8': [
-    ['The boat returns at about ___', '5:30|five thirty|half past five|530', '"Returns at about five thirty."'],
+    ['The boat returns at about ___', '5:30|five thirty|half past five', '"Returns at about five thirty."'],
     ['What must visitors pay extra for?', ['Lunch', 'Drinks', 'The boat', 'A guide'], 1, '"Lunch is included, but drinks are extra."'],
     ['Visitors should bring a warm ___', 'jacket', '"Bring a warm jacket, as it can get windy."']],
   'ielts-7-9': [

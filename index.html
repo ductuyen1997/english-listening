@@ -93,7 +93,28 @@ aside{display:flex;flex-direction:column;gap:18px}
 .tl button.B{border-bottom:4px solid rgba(0,0,0,.35)}
 .note{font-size:14px;background:rgba(0,0,0,.22);border-radius:12px;padding:10px 12px}
 [hidden]{display:none!important}
-.note:empty,.rmsg:empty,#msg:empty,#score:empty{display:none}
+.note:empty,.rmsg:empty,#msg:empty,#score:empty,#qmsg:empty,#qscore:empty{display:none}
+.modes{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding:4px;border-radius:14px;background:var(--soft);width:fit-content;max-width:100%}
+.modes button{border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:700;font-size:15px;background:transparent;color:var(--mut)}
+.modes button[aria-pressed=true]{background:var(--bg);color:var(--co2);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.qs{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;counter-reset:q}
+.qs>li{border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:10px;counter-increment:q}
+.qs>li.ok{border-color:var(--ok)}.qs>li.bad{border-color:var(--bad)}.qs>li.half{border-color:var(--warn)}
+.qq{font-weight:700;font-size:17px}
+.qq::before{content:counter(q) ". ";color:var(--mut)}
+.opts{display:grid;gap:6px}
+.opts label{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border-radius:12px;background:var(--soft);cursor:pointer;font-size:16px}
+.opts input{width:18px;height:18px;flex:none;accent-color:var(--co)}
+.opts label.right{background:var(--okb);color:var(--ok);font-weight:700}
+.opts label.wrong{background:var(--badb);color:var(--bad);text-decoration:line-through}
+.gap{width:min(100%,320px);min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;background:var(--bg)}
+.gap:focus{border-color:var(--co);outline:none}
+.qres{font-size:15px;border-radius:12px;background:var(--soft);padding:10px 12px}
+.qres b.good{color:var(--ok)}.qres b.mid{color:var(--warn)}.qres b.low{color:var(--bad)}
+.trans{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.trans summary{cursor:pointer;font-weight:700;min-height:28px}
+.trans p{margin:8px 0 0;font-size:16px}
+.trans p span{color:var(--mut);font-weight:700;font-size:13px;margin-right:6px}
 
 section.box{margin-top:26px}
 section.box h3{font-size:22px;margin-bottom:12px}
@@ -140,7 +161,7 @@ section.box h3{font-size:22px;margin-bottom:12px}
     <div class="hrow">
       <div>
         <h1>English listening practice</h1>
-        <div class="sub">Listen sentence by sentence, read the tips, write what you hear — every word gets checked.</div>
+        <div class="sub">Listen sentence by sentence, then write what you hear or answer exam-style questions.</div>
       </div>
     </div>
     <nav class="topics" id="topics" aria-label="Topics"></nav>
@@ -162,6 +183,11 @@ section.box h3{font-size:22px;margin-bottom:12px}
       <div class="lhead">
         <div><div class="kind" id="kind"></div><h2 id="ltitle"></h2></div>
         <span class="chip" id="status"></span>
+      </div>
+
+      <div class="modes" id="modes" role="group" aria-label="Exercise type">
+        <button data-mode="dict" aria-pressed="true">Write what you hear</button>
+        <button data-mode="quiz" aria-pressed="false">Answer questions</button>
       </div>
 
       <p class="scene" id="scene" hidden></p>
@@ -187,12 +213,26 @@ section.box h3{font-size:22px;margin-bottom:12px}
         <div class="note" id="vnote"></div>
       </div>
 
-      <section class="box">
+      <section class="box" id="quizbox" hidden>
+        <h3>Answer the questions</h3>
+        <div class="hint" style="margin-bottom:12px">Read the questions first, as you would in the exam. Then play the recording and choose or type your answers. For gaps, write the missing words or number; capitals don't matter.</div>
+        <ol class="qs" id="qs"></ol>
+        <div class="acts">
+          <button class="btn" id="qcheck">Check answers</button>
+          <button class="btn sec" id="qreset">Try again</button>
+          <button class="btn sec" id="qnext" hidden>Next lesson →</button>
+          <span class="msg" id="qmsg"></span>
+        </div>
+        <div id="qscore"></div>
+        <details class="trans" id="trans" hidden><summary>Show the transcript</summary><div id="transtext"></div></details>
+      </section>
+
+      <section class="box" id="tipsbox">
         <h3>Tips for the hard parts</h3>
         <div class="tips" id="tips"></div>
       </section>
 
-      <section class="box">
+      <section class="box" id="dictbox">
         <h3>Write what you hear</h3>
         <div class="hint" style="margin-bottom:12px">Tap the speaker to hear a sentence. When you finish a sentence, press Enter or "Check sentence" to check it right away (Shift + Enter for a new line, Ctrl/⌘ + Enter to replay). Capitals and punctuation don't matter; numbers can be words or digits.</div>
         <div class="dict" id="dict"></div>
@@ -220,6 +260,10 @@ section.box h3{font-size:22px;margin-bottom:12px}
 <script src="data/sales-b1.js"></script>
 <script src="data/sales-b2.js"></script>
 <script src="data/sales-c1.js"></script>
+<script src="data/q-toeic.js"></script>
+<script src="data/q-ielts.js"></script>
+<script src="data/q-it.js"></script>
+<script src="data/q-sales.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
