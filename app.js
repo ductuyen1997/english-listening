@@ -314,7 +314,7 @@ function renderLesson() {
       <div class="rowact"><button class="mini" data-chk="${i}">Check sentence ${i + 1}</button><span class="rmsg"></span></div></div>
       <div class="res" hidden></div></div>`;
   }).join('');
-  $('score').innerHTML = ''; $('msg').textContent = ''; $('next').hidden = true;
+  $('score').innerHTML = ''; $('msg').textContent = ''; $('next').hidden = true; $('next').parentNode.classList.remove('checked');
   results = []; attempted = false;
   renderQuiz();
   renderMode();
@@ -355,7 +355,7 @@ function renderQuiz() {
     + `<div class="qres" hidden></div></li>`).join('');
   $('transtext').innerHTML = l.seg.map(([spk, t]) => `<p>${multi ? `<span>${spk}</span>` : ''}${esc(t)}</p>`).join('');
   $('trans').hidden = true; $('trans').open = false;
-  $('qscore').innerHTML = ''; $('qmsg').textContent = ''; $('qnext').hidden = true;
+  $('qscore').innerHTML = ''; $('qmsg').textContent = ''; $('qnext').hidden = true; $('qnext').parentNode.classList.remove('checked');
   qChecked = false; qAttempted = false;
 }
 // Gap answers: same normalising as dictation (numbers as digits or words, typos within a letter or two).
@@ -420,7 +420,7 @@ function checkQuiz() {
     : 'Listen again at a slower speed, then read the tips and the transcript.';
   $('qscore').innerHTML = `<div class="score"><b>${sc}%</b><div><p><strong>${right}${got % 1 ? '½' : ''} of ${n} correct.</strong></p><p>${msg}</p></div></div>`;
   $('trans').hidden = false;
-  $('qnext').hidden = false;
+  $('qnext').hidden = false; $('qnext').parentNode.classList.add('checked');
   renderMode(); renderAside();
 }
 
@@ -478,7 +478,7 @@ function finish() {
   $('score').innerHTML = `<div class="score"><b>${sc}%</b><div><p><strong>${msg}</strong></p>
     <div class="legend"><span><span class="w ok">green</span> correct</span><span><span class="w typo">yellow</span> nearly right (½ point)</span>
     <span><span class="w miss">red</span> missed</span><span><span class="w extra">struck</span> extra / wrong</span></div></div></div>`;
-  $('next').hidden = false;
+  $('next').hidden = false; $('next').parentNode.classList.add('checked');
   renderAside();
 }
 function check() {
