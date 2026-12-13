@@ -298,9 +298,7 @@ function renderLesson() {
   $('scene').classList.toggle('ph', !!l.photo);
   // With a real photo, the written description becomes its alt text (as in the exam, you only see the picture).
   $('scene').innerHTML = !l.scene ? '' : l.photo
-    ? `<img src="${esc(l.photo.src)}" alt="${esc(l.scene)}">
-       <small>Look at the photo first, then listen: only one statement describes it correctly.</small>
-       <span class="credit">Photo: <a href="${esc(l.photo.link)}" target="_blank" rel="noopener">“${esc(l.photo.title)}”</a> by ${esc(l.photo.by)}, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></span>`
+    ? `<img src="${esc(l.photo.src)}" alt="${esc(l.scene)}">`
     : `<b>The picture</b>${esc(l.scene)}<small>Read the picture first, then listen: only one statement describes it correctly.</small>`;
   $('ltitle').textContent = l.title;
   $('psub').textContent = `${l.seg.length} sentences · ${speakers.has('N') ? 'one speaker' : speakers.size + ' speakers'}`;
