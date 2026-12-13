@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English listening practice</title>
-<meta name="claude:search" content="An English listening practice app with courses that follow the TOEIC Listening parts, the IELTS Listening sections, and business English units for IT and Sales. Learners pick a target level, listen sentence by sentence in natural voices, read tips for hard phrases, then write what they hear and get each sentence checked word by word. Finished lessons are marked and each course shows its completion percentage. Similar to a dictation trainer.">
+<meta name="claude:search" content="An English listening practice app with courses that follow the TOEIC Listening parts, the IELTS Listening sections, and business English units for IT and Sales. TOEIC Part 1 lessons use real photographs. Learners pick a target level, listen sentence by sentence to pre-recorded natural voices, read tips for hard phrases, then write what they hear and get each sentence checked word by word. Finished lessons are marked and each course shows its completion percentage. Similar to a dictation trainer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -74,24 +74,28 @@ aside{display:flex;flex-direction:column;gap:18px}
 .scene{margin:16px 0 0;padding:14px 18px;border-radius:16px;background:var(--soft);font-size:17px;display:grid;gap:4px}
 .scene b{font-size:13px;color:var(--mut)}
 .scene small{font-size:14px;color:var(--mut)}
-.player{margin-top:18px;background:var(--co);color:var(--on);border-radius:22px;padding:clamp(16px,2.6vw,28px);display:grid;gap:18px}
-.prow{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.play{width:68px;height:68px;border-radius:50%;border:0;background:var(--acc);color:#14141a;display:grid;place-items:center;flex:none;box-shadow:0 6px 0 rgba(0,0,0,.18)}
-.play:active{transform:translateY(2px);box-shadow:0 4px 0 rgba(0,0,0,.18)}
-.play svg{width:30px;height:30px}
+.scene.ph{padding:0;background:none;gap:8px}
+.scene img{display:block;width:100%;height:auto;max-height:min(62vh,560px);object-fit:contain;border-radius:16px;background:var(--soft)}
+.scene .credit{font-size:12px;color:var(--mut)}
+.scene .credit a{color:inherit}
+.player{margin-top:14px;background:var(--co);color:var(--on);border-radius:16px;padding:10px 14px;display:grid;gap:10px}
+.prow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.play{width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:#14141a;display:grid;place-items:center;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.play:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.play svg{width:22px;height:22px}
 .pinfo{flex:1 1 180px}
-.pinfo b{display:block;font-size:19px}
-.pinfo span{opacity:.8;font-size:14px}
+.pinfo b{display:block;font-size:16px}
+.pinfo span{opacity:.8;font-size:13px}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.ctl label{font-size:13px;opacity:.85;display:flex;flex-direction:column;gap:3px}
-.ctl select{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.3);color:var(--on);border-radius:10px;min-height:40px;padding:0 10px;font-size:15px;max-width:240px}
+.ctl label{font-size:13px;opacity:.85;display:flex;align-items:center;gap:6px}
+.ctl select{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.3);color:var(--on);border-radius:10px;min-height:36px;padding:0 10px;font-size:15px;max-width:240px}
 .ctl option{color:#12141f;background:#fff}
-.tl{display:flex;gap:6px;align-items:end;height:84px}
-.tl button{flex:var(--w) 1 0;border:0;border-radius:8px;background:rgba(255,255,255,.22);color:var(--on);height:var(--h);min-height:44px;font-size:13px;font-weight:700;display:flex;align-items:end;justify-content:center;padding-bottom:6px;transition:background .2s}
+.tl{display:flex;gap:4px;align-items:end;height:44px}
+.tl button{flex:var(--w) 1 0;border:0;border-radius:8px;background:rgba(255,255,255,.22);color:var(--on);height:var(--h);min-height:32px;font-size:12px;font-weight:700;display:flex;align-items:end;justify-content:center;padding-bottom:3px;transition:background .2s}
 .tl button.on{background:var(--acc);color:#14141a}
 .tl button.A{border-bottom:4px solid rgba(255,255,255,.9)}
 .tl button.B{border-bottom:4px solid rgba(0,0,0,.35)}
-.note{font-size:14px;background:rgba(0,0,0,.22);border-radius:12px;padding:10px 12px}
+.note{font-size:13px;background:rgba(0,0,0,.22);border-radius:10px;padding:6px 10px}
 [hidden]{display:none!important}
 .note:empty,.rmsg:empty,#msg:empty,#score:empty,#qmsg:empty,#qscore:empty{display:none}
 .modes{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;padding:4px;border-radius:14px;background:var(--soft);width:fit-content;max-width:100%}
@@ -186,11 +190,11 @@ section.box h3{font-size:22px;margin-bottom:12px}
       </div>
 
       <div class="modes" id="modes" role="group" aria-label="Exercise type">
-        <button data-mode="dict" aria-pressed="true">Write what you hear</button>
-        <button data-mode="quiz" aria-pressed="false">Answer questions</button>
+        <button data-mode="quiz" aria-pressed="true">Answer questions</button>
+        <button data-mode="dict" aria-pressed="false">Write what you hear</button>
       </div>
 
-      <p class="scene" id="scene" hidden></p>
+      <div class="scene" id="scene" hidden></div>
 
       <div class="player">
         <div class="prow">
@@ -203,10 +207,6 @@ section.box h3{font-size:22px;margin-bottom:12px}
                 <option value="1">1×</option><option value="1.15">1.15×</option>
               </select>
             </label>
-            <label id="englab" hidden>Voice type
-              <select id="engine"><option value="ai">Natural AI</option><option value="sys">Device voices</option></select>
-            </label>
-            <label>Voice <select id="voice"></select></label>
           </div>
         </div>
         <div class="tl" id="tl" aria-label="Sentences in this lesson"></div>
@@ -264,6 +264,7 @@ section.box h3{font-size:22px;margin-bottom:12px}
 <script src="data/q-ielts.js"></script>
 <script src="data/q-it.js"></script>
 <script src="data/q-sales.js"></script>
+<script src="audio/manifest.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

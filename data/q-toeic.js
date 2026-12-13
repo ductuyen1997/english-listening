@@ -3,9 +3,9 @@
 addQuestions({
   // ---- 500+ ----
   'toeic-500-5': [
-    ['Look at the picture description. Which statement describes the picture?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 1, 'She is typing on a laptop. The cup is only on the desk.']],
+    ['Look at the photo. Which statement describes it?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 1, 'She is typing on a laptop. The cup is only on the desk.']],
   'toeic-500-8': [
-    ['Which statement describes the picture?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 2, 'The two men are carrying a box up a staircase.']],
+    ['Look at the photo. Which statement describes it?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 2, 'He is carrying a stack of boxes. The steps are there, but nobody is sitting on them.']],
   'toeic-500-9': [
     ['How does the second speaker want the coffee?', ['Black', 'With a little milk', 'With sugar', 'They don\'t want coffee'], 1, '"Yes, please, with a little milk."'],
     ['How often does the shuttle bus run?', ['Every five minutes', 'Every fifty minutes', 'Every fifteen minutes', 'Twice a day'], 2, '"Every fifteen minutes." Fifteen and fifty sound alike: listen for the stress on -TEEN.'],
@@ -41,9 +41,9 @@ addQuestions({
 
   // ---- 700+ ----
   'toeic-700-8': [
-    ['Which statement describes the picture?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 1, 'The man is standing and pointing at a chart on a screen.']],
+    ['Look at the photo. Which statement describes it?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 1, 'The man is gesturing toward the projector screen. He is alone, so nobody is leaving.']],
   'toeic-700-9': [
-    ['Which statement describes the picture?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 0, 'No people are visible, so any statement with people or "is being" + action is wrong.']],
+    ['Look at the photo. Which statement describes it?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 0, 'No people are visible, so any statement with people or "is being" + action is wrong.']],
   'toeic-700-3': [
     ['Why wasn\'t the shipment delivered?', ['The truck broke down', 'There was a problem with customs paperwork', 'The address was wrong', 'It was never ordered'], 1, '"A problem with the customs paperwork."'],
     ['Who will probably take over the Henderson account?', ['Henderson', 'Lisa', 'The first speaker', 'A new hire'], 1, '"Probably Lisa, since she\'s worked with them before."'],
@@ -79,9 +79,9 @@ addQuestions({
 
   // ---- 850+ ----
   'toeic-850-6': [
-    ['Which statement describes the picture?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 0, '"has been propped" describes a state; no one is in the picture, so actions are wrong, and the shelves are full.']],
+    ['Look at the photo. Which statement describes it?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 0, '"has been propped" describes a state; no one is in the picture, so actions are wrong, and the shelves are full.']],
   'toeic-850-8': [
-    ['Which statement describes the picture?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 1, 'A forklift is a vehicle: the correct answer uses a general word for it.']],
+    ['Look at the photo. Which statement describes it?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 1, 'A forklift is a vehicle: the correct answer uses a general word for it. The boxes are neatly stacked, not scattered.']],
   'toeic-850-9': [
     ['What does "Marketing hasn\'t finished their estimates yet" suggest?', ['Send the proposal now', 'Wait for the final numbers', 'Marketing will send it', 'The proposal is cancelled'], 1, 'Indirect answer: the numbers are not ready, so wait.'],
     ['Did the new printer arrive?', ['No, it was delayed', 'Yes, but it is not set up yet', 'Yes, and it is working', 'It was returned'], 1, '"It\'s still in the box" = it arrived but has not been unpacked.'],

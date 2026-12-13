@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Pre-record every lesson sentence and listening-tip phrase as MP3 files.
+
+Usage (from the project folder):
+    python3 -m venv .venv && .venv/bin/pip install edge-tts
+    .venv/bin/python tools/make_audio.py
+
+Writes audio/<lessonId>/s<N>.mp3 (sentences) and t<N>.mp3 (tips, read slowly),
+plus audio/manifest.js, which tells the app which text each file says.
+Only new or changed sentences are recorded again, so re-run it after editing lessons.
+If a sentence has no up-to-date file, the app falls back to the device's own voice.
+"""
+import asyncio, json, os, re, subprocess, sys
+
+import edge_tts
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'audio')
+CACHE = os.path.join(ROOT, 'tools', 'audio-cache.json')
+
+F, F2, M, M2 = 'en-US-AvaNeural', 'en-US-EmmaNeural', 'en-US-AndrewNeural', 'en-US-BrianNeural'
+DEFAULT = {'A': F, 'B': M, 'C': M2, 'N': F2}
+# Lessons where the names in the dialogue need other voices.
+OVERRIDE = {
+    'it-b1-3': {'A': M, 'B': F},      # B is Sarah
+    'it-b1-5': {'A': M, 'B': F},      # B is Linh
+    'it-b1-6': {'A': M, 'B': F},      # A is Mark, B is Huong
+    'sales-b1-2': {'A': M, 'B': M2},  # A is Ben, B is Mr. Tanaka
+    'sales-b1-6': {'A': M, 'B': F},   # A is Minh
+}
+# Talks read by a male narrator, for variety.
+MALE_N = {'toeic-500-1', 'toeic-500-6', 'toeic-700-2', 'toeic-700-5', 'toeic-850-1', 'toeic-850-4',
+          'ielts-5-6', 'ielts-5-10', 'ielts-6-1', 'ielts-6-9', 'ielts-7-1', 'ielts-7-3', 'ielts-7-9',
+          'it-b2-6', 'it-c1-1', 'it-c1-10', 'sales-c1-3', 'sales-c1-8', 'toeic-500-8', 'toeic-850-8'}
+TIP_VOICE, TIP_RATE = F2, '-15%'
+
+
+def voice_for(lid, spk):
+    if spk == 'N' and lid in MALE_N:
+        return M2
+    return OVERRIDE.get(lid, {}).get(spk, DEFAULT.get(spk, F2))
+
+
+def tip_text(p):
+    # Same rules as the app: tips that are not English phrases are not spoken.
+    if not re.search(r'[a-z]', p, re.I) or p.startswith('Part '):
+        return None
+    return re.sub(r'\s*\.\.\.\s*|\s*/\s*', ', ', p)
+
+
+def load_lessons():
+    js = r"""
+const fs=require('fs');global.window=global;
+const html=fs.readFileSync('index.html','utf8');
+for (const f of html.match(/data\/[\w-]+\.js/g)) eval(fs.readFileSync(f,'utf8'));
+const out=[];for(const c of COURSES)for(const lv of c.levels)for(const l of lv.lessons)out.push({id:l.id,seg:l.seg,tips:l.tips});
+process.stdout.write(JSON.stringify(out));"""
+    return json.loads(subprocess.check_output(['node', '-e', js], cwd=ROOT))
+
+
+async def record(text, voice, rate, path, sem):
+    async with sem:
+        for attempt in range(4):
+            try:
+                await edge_tts.Communicate(text, voice, rate=rate).save(path + '.part')
+                os.replace(path + '.part', path)
+                return
+            except Exception as e:  # network hiccups: retry
+                if attempt == 3:
+                    raise
+                await asyncio.sleep(2 + 3 * attempt)
+
+
+async def main():
+    lessons = load_lessons()
+    cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+    jobs, manifest, keep = [], {}, set()
+    for l in lessons:
+        d = os.path.join(OUT, l['id'])
+        os.makedirs(d, exist_ok=True)
+        m = manifest[l['id']] = {'s': [], 't': []}
+        items = [('s', i, t, voice_for(l['id'], spk), '+0%') for i, (spk, t) in enumerate(l['seg'])]
+        items += [('t', i, tip_text(p), TIP_VOICE, TIP_RATE) for i, (p, _) in enumerate(l['tips'])]
+        for kind, i, text, voice, rate in items:
+            if text is None:
+                m[kind].append(None)
+                continue
+            rel = f"{l['id']}/{kind}{i}.mp3"
+            path = os.path.join(OUT, rel)
+            key = f'{voice}|{rate}|{text}'
+            keep.add(rel)
+            m[kind].append(text)
+            if cache.get(rel) != key or not os.path.exists(path):
+                jobs.append((rel, key, text, voice, rate, path))
+    print(f'{len(jobs)} files to record, {len(keep) - len(jobs)} already up to date')
+    sem = asyncio.Semaphore(6)
+    done = 0
+
+    async def run(job):
+        nonlocal done
+        rel, key, text, voice, rate, path = job
+        await record(text, voice, rate, path, sem)
+        cache[rel] = key
+        done += 1
+        if done % 50 == 0 or done == len(jobs):
+            print(f'  {done}/{len(jobs)}')
+            json.dump(cache, open(CACHE, 'w'), indent=0, sort_keys=True)
+
+    await asyncio.gather(*(run(j) for j in jobs))
+    json.dump(cache, open(CACHE, 'w'), indent=0, sort_keys=True)
+    # Remove files for sentences that no longer exist.
+    for root, _, files in os.walk(OUT):
+        for f in files:
+            rel = os.path.relpath(os.path.join(root, f), OUT)
+            if f.endswith('.mp3') and rel not in keep:
+                os.remove(os.path.join(root, f))
+    with open(os.path.join(OUT, 'manifest.js'), 'w') as fh:
+        fh.write('// Generated by tools/make_audio.py: the text each pre-recorded file says.\n')
+        fh.write('window.AUDIO = ' + json.dumps(manifest, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    print('done')
+
+
+if __name__ == '__main__':
+    asyncio.run(main())

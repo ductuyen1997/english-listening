@@ -12,8 +12,9 @@ const ICON = {
 
 /* ---------- state ---------- */
 const KEY = 'nghe.v1';
-const S = { topic: 'toeic', level: {}, lesson: null, rate: 1, voice: {}, done: {}, quiz: {}, drafts: {}, mode: 'dict' };
+const S = { topic: 'toeic', level: {}, lesson: null, rate: 1, voice: {}, done: {}, quiz: {}, drafts: {}, mode: 'quiz' };
 try { Object.assign(S, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+delete S.engine; delete S.aiv;
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
 const byId = {};
@@ -32,16 +33,16 @@ if (!byId[S.lesson]) { const { lv } = curCourse(); S.lesson = lv.lessons[0].id; 
 { const r = byId[S.lesson]; S.topic = r.c.id; S.level[r.c.id] = r.li; }
 
 /* ---------- speech ---------- */
-// Two engines: "ai" = natural Claude voices (when hosted on claude.ai), "sys" = the device's own voices (best ones first).
+// Every sentence and tip is pre-recorded as an MP3 (see tools/make_audio.py), so it sounds the same
+// in every browser. A sentence without an up-to-date recording falls back to the device's own voice.
+const AU = window.AUDIO || {};
+const audio = new Audio();
+audio.preload = 'auto';
+const clipFor = (lid, kind, i, text) => { const m = AU[lid]; return m && m[kind] && m[kind][i] === text ? `audio/${lid}/${kind}${i}.mp3` : null; };
 const syn = window.speechSynthesis;
-let voices = [], token = 0, playing = null, tts = null;
-const AIV = [['buttery', 'Buttery'], ['airy', 'Airy'], ['glassy', 'Glassy'], ['rounded', 'Rounded']];
-// If the AI voice arrives after the learner has already heard a device voice, keep the device voice
-// for the rest of this visit so the voice never changes between replays.
-let played = false, sessionEngine = null;
-const useAI = () => !!tts && (S.engine || sessionEngine) !== 'sys';
+let voices = [], token = 0, playing = null;
 const lang = v => (v.lang || '').replace('_', '-').toLowerCase();
-// Old novelty / formant voices sound robotic: never offer them.
+// Old novelty / formant voices sound robotic: never use them.
 const JUNK = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|pipe organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|bruce|agnes|vicki|victoria|princess|deranged|hysterical|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley)\b/i;
 const rank = v => /natural|neural|online/i.test(v.name) ? 0 : /premium|siri/i.test(v.name) ? 1 : /enhanced/i.test(v.name) ? 2 : /google/i.test(v.name) ? 3 : 4;
 const langRank = v => { const i = EN_LANGS.indexOf(lang(v)); return i < 0 ? EN_LANGS.length : i; };
@@ -49,35 +50,14 @@ function englishVoices() {
   return voices.filter(v => lang(v).startsWith('en') && !JUNK.test(v.name))
     .sort((a, b) => rank(a) - rank(b) || langRank(a) - langRank(b));
 }
-function loadVoices() { voices = syn ? syn.getVoices() : []; fillVoices(); }
-function fillVoices() {
-  $('englab').hidden = !tts;
-  $('engine').value = useAI() ? 'ai' : 'sys';
-  if (useAI()) {
-    $('voice').innerHTML = AIV.map(([k, n]) => `<option value="${k}"${k === (S.aiv || 'buttery') ? ' selected' : ''}>${n}</option>`).join('');
-    $('vnote').textContent = '';
-    return;
-  }
-  const list = englishVoices();
-  $('voice').innerHTML = list.length
-    ? list.map(v => `<option value="${esc(v.voiceURI)}"${v.voiceURI === S.voice.en ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')
-    : '<option>Default</option>';
-  let note = '';
-  if (!syn) note = "This browser can't read text aloud. Open the app in a recent version of Chrome, Edge or Safari.";
-  else if (!voices.length) note = '';
-  else if (!list.length) note = 'No English voices were found on this device.';
-  else if (rank(list[0]) > 1) note = 'For voices that sound like real people: use Microsoft Edge ("Online (Natural)" voices), or on a Mac go to System Settings → Accessibility → Spoken Content → System voice → Manage Voices and download an English "Premium" voice.';
-  if (sessionEngine === 'sys' && tts) note = 'Natural AI voices are ready: switch "Voice type" to Natural AI when you like.';
-  $('vnote').textContent = note;
-}
-// Each speaker's device voice is chosen once and remembered, so replays always sound the same
-// even if the browser loads more voices later.
+function loadVoices() { voices = syn ? syn.getVoices() : []; }
+// Fallback voices are chosen once per speaker and remembered, so replays sound the same.
 function voiceFor(spk) {
   const list = englishVoices();
   if (!list.length) return { voice: null, pitch: 1 };
   const pick = uri => uri && list.find(v => v.voiceURI === uri);
   let main = pick(S.voice.en);
-  if (!main) { main = list[0]; S.voice.en = main.voiceURI; delete S.voice.B; delete S.voice.C; save(); fillVoices(); }
+  if (!main) { main = list[0]; S.voice = { en: main.voiceURI }; save(); }
   if (spk !== 'B' && spk !== 'C') return { voice: main, pitch: 1 };
   if (S.voice[spk] === 'same') return { voice: main, pitch: spk === 'B' ? 0.8 : 1.2 };
   let v = pick(S.voice[spk]);
@@ -89,67 +69,71 @@ function voiceFor(spk) {
   }
   return { voice: v, pitch: 1 };
 }
-function aiVoiceFor(spk) {
-  const i = Math.max(0, AIV.findIndex(v => v[0] === (S.aiv || 'buttery')));
-  return AIV[(i + ({ B: 1, C: 2 }[spk] || 0)) % AIV.length][0];
-}
 function stopAll() {
   token++;
   if (syn) syn.cancel();
-  if (tts) try { tts.stop(); } catch (e) {}
+  audio.pause();
   playing = null; playUI();
 }
 function done(my) { if (my === token) { playing = null; playUI(); } }
-function speakAI(items, mul, my, lg) {
-  const rate = Math.min(1.5, Math.max(0.7, S.rate * (mul || 1)));
-  const lines = items.map(it => ({ text: it.text, voice: aiVoiceFor(it.spk), id: it.idx == null ? 'x' : 's' + it.idx, language: lg, rate }));
-  tts.speak(lines).then(() => done(my)).catch(e => {
-    if (my !== token) return;
-    const c = e && e.code;
-    if (c === 'not_granted') { tts = null; fillVoices(); speakSys(items, mul, my); }
-    else { done(my); if (c === 'busy' || c === 'rate_limited') $('vnote').textContent = 'The AI voice is busy. Try again in a few seconds.'; }
-  });
+function playClip(src, my, onEnd, onFail) {
+  let failed = false;
+  const fail = () => { if (!failed && my === token) { failed = true; onFail(); } };
+  audio.onended = () => { if (my === token) onEnd(); };
+  audio.onerror = fail;
+  audio.src = src;
+  audio.defaultPlaybackRate = audio.playbackRate = S.rate;
+  audio.play().catch(e => { if (e && e.name !== 'AbortError') fail(); });
 }
-function speakSys(items, mul, my, wait = 0) {
-  if (!syn) return done(my);
+function sayOne(it, mul, my, onEnd, wait = 0) {
+  if (!syn) { $('vnote').textContent = "This sentence has no recording and this browser can't read text aloud."; return done(my); }
   if (!voices.length) voices = syn.getVoices();
   // Voices can still be loading on the first click: wait briefly rather than use a random default voice.
-  if (!voices.length && wait < 15) return setTimeout(() => { if (my === token) speakSys(items, mul, my, wait + 1); }, 100);
-  syn.cancel();
+  if (!voices.length && wait < 15) return setTimeout(() => { if (my === token) sayOne(it, mul, my, onEnd, wait + 1); }, 100);
+  const u = new SpeechSynthesisUtterance(it.text);
+  const { voice, pitch } = voiceFor(it.spk);
+  if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-US';
+  u.pitch = pitch; u.rate = S.rate * (mul || 1);
+  u.onend = () => { if (my === token) onEnd(); };
+  u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled' && my === token) onEnd(); };
+  syn.speak(u);
+}
+// items: [{spk, text, idx?, clip?}], played in order with a short pause between them.
+function speak(items, mul) {
+  const my = ++token;
+  if (syn) syn.cancel();
+  audio.pause();
+  $('vnote').textContent = '';
   let i = 0;
   const next = () => {
     if (my !== token) return;
     if (i >= items.length) return done(my);
     const it = items[i++];
-    const u = new SpeechSynthesisUtterance(it.text);
-    const { voice, pitch } = voiceFor(it.spk);
-    if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-US';
-    u.pitch = pitch; u.rate = S.rate * (mul || 1);
-    u.onstart = () => { if (my === token && it.idx != null) { playing.idx = it.idx; playUI(); } };
-    u.onend = () => setTimeout(next, 380);
-    u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') setTimeout(next, 100); };
-    syn.speak(u);
+    if (it.idx != null && playing) { playing.idx = it.idx; playUI(); }
+    const after = () => setTimeout(next, i < items.length ? 380 : 0);
+    const device = () => sayOne(it, mul, my, after);
+    if (it.clip) playClip(it.clip, my, after, device); else device();
   };
-  setTimeout(next, 60);
-}
-function speak(items, mul) {
-  const my = ++token;
-  played = true;
-  if (useAI()) { if (syn) syn.cancel(); speakAI(items, mul, my, 'en'); }
-  else { if (tts) try { tts.stop(); } catch (e) {} speakSys(items, mul, my); }
+  next();
 }
 const lesson = () => byId[S.lesson].l;
 function playAll() {
   if (playing && playing.mode === 'all') return stopAll();
   playing = { mode: 'all', idx: 0 }; playUI();
-  speak(lesson().seg.map(([spk, text], idx) => ({ spk, text, idx })));
+  const l = lesson();
+  speak(l.seg.map(([spk, text], idx) => ({ spk, text, idx, clip: clipFor(l.id, 's', idx, text) })));
 }
 function playSeg(idx) {
-  const [spk, text] = lesson().seg[idx];
+  const l = lesson(), [spk, text] = l.seg[idx];
   playing = { mode: 'seg', idx }; playUI();
-  speak([{ spk, text, idx }]);
+  speak([{ spk, text, idx, clip: clipFor(l.id, 's', idx, text) }]);
 }
-function playPhrase(text) { playing = { mode: 'tip', idx: null }; playUI(); speak([{ spk: 'N', text }], 0.8); }
+// Tips are recorded slowly; the device-voice fallback slows down to match.
+function playTip(i) {
+  const l = lesson(), text = l.tips[i][0].replace(/\s*\.\.\.\s*|\s*\/\s*/g, ', ');
+  playing = { mode: 'tip', idx: null }; playUI();
+  speak([{ spk: 'N', text, clip: clipFor(l.id, 't', i, text) }], 0.8);
+}
 function playUI() {
   const n = lesson().seg.length, all = playing && playing.mode === 'all';
   $('play').innerHTML = all ? ICON.stop : ICON.play;
@@ -296,12 +280,18 @@ function renderLesson() {
   const speakers = new Set(l.seg.map(s => s[0]));
   $('kind').textContent = l.kind;
   $('scene').hidden = !l.scene;
-  $('scene').innerHTML = l.scene ? `<b>The picture</b>${esc(l.scene)}<small>Read the picture first, then listen: only one statement describes it correctly.</small>` : '';
+  $('scene').classList.toggle('ph', !!l.photo);
+  // With a real photo, the written description becomes its alt text (as in the exam, you only see the picture).
+  $('scene').innerHTML = !l.scene ? '' : l.photo
+    ? `<img src="${esc(l.photo.src)}" alt="${esc(l.scene)}">
+       <small>Look at the photo first, then listen: only one statement describes it correctly.</small>
+       <span class="credit">Photo: <a href="${esc(l.photo.link)}" target="_blank" rel="noopener">“${esc(l.photo.title)}”</a> by ${esc(l.photo.by)}, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></span>`
+    : `<b>The picture</b>${esc(l.scene)}<small>Read the picture first, then listen: only one statement describes it correctly.</small>`;
   $('ltitle').textContent = l.title;
   $('psub').textContent = `${l.seg.length} sentences · ${speakers.has('N') ? 'one speaker' : speakers.size + ' speakers'}`;
   const wc = l.seg.map(s => s[1].split(/\s+/).length), mx = Math.max(...wc);
   $('tl').innerHTML = l.seg.map((s, i) =>
-    `<button class="${s[0]}" style="--w:${wc[i]};--h:${44 + Math.round(40 * wc[i] / mx)}px" data-seg="${i}" aria-label="Play sentence ${i + 1}">${i + 1}</button>`).join('');
+    `<button class="${s[0]}" style="--w:${wc[i]};--h:${32 + Math.round(12 * wc[i] / mx)}px" data-seg="${i}" aria-label="Play sentence ${i + 1}">${i + 1}</button>`).join('');
   $('tips').innerHTML = l.tips.map(([p, n], i) =>
     `<div class="tip"><div class="ph"><q>${esc(p)}</q>${/[a-z]/i.test(p) && !/^Part /.test(p) ? `<button class="sp" data-tip="${i}" aria-label="Play this phrase slowly">${ICON.spk}</button>` : ''}</div><p>${esc(n)}</p></div>`).join('');
   $('dict').innerHTML = l.seg.map((s, i) => {
@@ -419,7 +409,7 @@ function checkQuiz() {
   renderMode(); renderAside();
 }
 
-function renderAll() { renderAside(); renderLesson(); fillVoices(); }
+function renderAll() { renderAside(); renderLesson(); }
 
 /* ---------- actions ---------- */
 function openLesson(id) {
@@ -493,7 +483,7 @@ document.addEventListener('click', e => {
   else if (d.lesson) { openLesson(d.lesson); document.getElementById('lesson').scrollIntoView({ block: 'start' }); }
   else if (d.seg) playSeg(+d.seg);
   else if (d.chk) { if (checkRow(+d.chk)) finish(); }
-  else if (d.tip) playPhrase(lesson().tips[+d.tip][0].replace(/\s*\.\.\.\s*|\s*\/\s*/g, ', '));
+  else if (d.tip) playTip(+d.tip);
   else if (b.id === 'play') playAll();
   else if (b.id === 'check') check();
   else if (d.mode) { S.mode = d.mode; save(); renderMode(); }
@@ -512,27 +502,13 @@ $('dict').addEventListener('keydown', e => {
   if (e.ctrlKey || e.metaKey) { e.preventDefault(); playSeg(+i); }
   else if (!e.shiftKey) { e.preventDefault(); if (checkRow(+i)) finish(); }
 });
-$('rate').addEventListener('change', e => { S.rate = +e.target.value; save(); if (useAI() && playing) try { tts.setRate(Math.min(1.5, Math.max(0.7, S.rate))); } catch (x) {} });
-$('voice').addEventListener('change', e => { if (useAI()) S.aiv = e.target.value; else S.voice = { en: e.target.value }; save(); stopAll(); });
-$('engine').addEventListener('change', e => { S.engine = e.target.value; sessionEngine = null; save(); stopAll(); fillVoices(); });
+$('rate').addEventListener('change', e => { S.rate = +e.target.value; save(); audio.playbackRate = S.rate; });
 addEventListener('hashchange', () => { const id = location.hash.slice(1); if (byId[id] && id !== S.lesson) openLesson(id); });
 
 if (syn) { if (syn.addEventListener) syn.addEventListener('voiceschanged', loadVoices); else syn.onvoiceschanged = loadVoices; }
 renderAll();
 loadVoices();
 setTimeout(loadVoices, 800);
-
-/* ---------- natural AI voices (when hosted on claude.ai) ---------- */
-(async () => {
-  try {
-    if (!window.claude || !window.claude.use) return;
-    const t = await window.claude.use('tts'); if (!t) return;
-    tts = t;
-    if (played && !S.engine) sessionEngine = 'sys';
-    t.onLine(({ id }) => { if (playing && id && id[0] === 's') { playing.idx = +id.slice(1); playUI(); } });
-    fillVoices();
-  } catch (e) {}
-})();
 
 /* ---------- progress sync across devices (when hosted on claude.ai) ---------- */
 let ref = null, pushT = null;
