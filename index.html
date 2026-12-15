@@ -30,6 +30,7 @@
         <h1>English listening practice</h1>
         <div class="sub">Listen sentence by sentence, then write what you hear or answer exam-style questions.</div>
       </div>
+      <button class="accountbtn" id="account" data-account="open" aria-haspopup="dialog" hidden></button>
     </div>
     <nav class="topics" id="topics" aria-label="Topics"></nav>
   </div>
@@ -127,6 +128,12 @@
     <section class="mock" id="mock" aria-label="Mock test" hidden></section>
   </main>
 </div>
+<!-- Account window: drawn by js/account.js -->
+<dialog class="accountbox" id="accountbox" aria-label="Account">
+  <button class="accountclose" data-account="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div id="accountbody"></div>
+</dialog>
+
 <!-- Lessons and questions -->
 <script src="data/courses.js"></script>
 <script src="data/toeic-500.js"></script>
@@ -164,6 +171,8 @@
 <script src="js/menu.js"></script>
 <script src="js/offline.js"></script>
 <script src="js/sync.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/account.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

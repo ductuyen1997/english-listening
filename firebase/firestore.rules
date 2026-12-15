@@ -1,0 +1,24 @@
+// Who may read and write the saved progress. Paste this in the Firebase console: Firestore Database > Rules.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each learner has one document, named after their account id, which nobody else can open.
+    match /users/{userId} {
+      function isOwner() {
+        return request.auth != null && request.auth.uid == userId;
+      }
+      // Only the fields written by js/account.js.
+      function isValid() {
+        let data = request.resource.data;
+        return data.keys().hasOnly(['done', 'quiz', 'mock', 'at'])
+          && data.at is int
+          && data.get('done', {}) is map
+          && data.get('quiz', {}) is map
+          && data.get('mock', {}) is map;
+      }
+      allow get, delete: if isOwner();
+      allow create, update: if isOwner() && isValid();
+    }
+    // Everything else is closed.
+  }
+}

@@ -1,16 +1,17 @@
 // Offline support. Pages, code and lesson data: network first, so updates arrive as soon as you are online,
-// with the saved copy used when offline. Recordings, photos and fonts never change: saved copy first.
+// with the saved copy used when offline. Recordings, photos, fonts and the Firebase library (its version is in the address) never change: saved copy first.
+// Everything else on other sites, such as signing in and saving progress, is left alone.
 
 // Keep in step with CACHE_NAME in js/offline.js. Renaming it deletes every recording learners have saved.
 const CACHE = 'listening-v2';
 
 // Everything the app needs to start offline: list here every file that index.html loads.
 const SHELL = [
-  './', 'index.html', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'css/styles.css',
+  './', 'index.html', 'privacy.html', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'css/styles.css',
   // App code
   'js/dom.js', 'js/catalog.js', 'js/store.js', 'js/progress.js', 'js/text.js', 'js/recordings.js', 'js/device-voice.js',
   'js/player.js', 'js/progress-view.js', 'js/questions.js', 'js/dictation.js', 'js/quiz.js', 'js/lesson-view.js', 'js/mock.js', 'js/menu.js',
-  'js/offline.js', 'js/sync.js', 'js/main.js',
+  'js/offline.js', 'js/sync.js', 'js/firebase-config.js', 'js/account.js', 'js/main.js',
   // Lessons, questions and the list of recordings
   'data/courses.js',
   'data/toeic-500.js', 'data/toeic-700.js', 'data/toeic-850.js',
@@ -32,8 +33,10 @@ async function activate() {
   await self.clients.claim();
 }
 
-const isFontHost = url => url.hostname.endsWith('gstatic.com') || url.hostname.endsWith('googleapis.com');
-const neverChanges = url => /\.(mp3|jpg|png|woff2?)$/.test(url.pathname) || isFontHost(url);
+const isFont = url => url.hostname === 'fonts.gstatic.com' || url.hostname === 'fonts.googleapis.com';
+const isFirebaseLibrary = url => url.hostname === 'www.gstatic.com' && url.pathname.startsWith('/firebasejs/');
+const isOwnMedia = url => url.origin === location.origin && /\.(mp3|jpg|png|woff2?)$/.test(url.pathname);
+const neverChanges = url => isOwnMedia(url) || isFont(url) || isFirebaseLibrary(url);
 
 // Safari asks for audio in byte ranges: answer those from the saved copy too, or offline audio would not play.
 async function sliceToRange(request, response) {

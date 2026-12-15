@@ -2,7 +2,7 @@
 'use strict';
 
 App.progress = (() => {
-  const { find } = App.catalog;
+  const { courses, find } = App.catalog;
   const { state } = App.store;
 
   // A lesson counts as learned once either exercise (dictation or questions) is finished.
@@ -36,26 +36,39 @@ App.progress = (() => {
     return nextLevel ? nextLevel.lessons[0] : lessons[(lessonIndex + 1) % lessons.length];
   }
 
+  /* ---------- results from other devices ---------- */
+  const EXERCISES = ['done', 'quiz', 'mock'];
+  const isKnownLevel = id => courses.some(course => course.levels.some(level => `${course.id}/${level.id}` === id));
+  const isKnown = (exercise, id) => exercise === 'mock' ? isKnownLevel(id) : !!find(id);
+
   // Combine results from another device: keep the best of both. Remote data is not trusted to be well formed.
   function mergeExercise(exercise, remote) {
     if (!remote || typeof remote !== 'object') return;
     const results = state[exercise] = state[exercise] || {};
-    for (const [lessonId, theirs] of Object.entries(remote)) {
-      if (!find(lessonId) || !theirs) continue;
+    for (const [id, theirs] of Object.entries(remote)) {
+      if (!isKnown(exercise, id) || !theirs) continue;
       const best = Math.min(100, Math.max(0, Number(theirs.best) || 0));
       const tries = Number(theirs.tries) || 1;
       const at = Number(theirs.at) || 0;
-      const ours = results[lessonId];
-      results[lessonId] = ours
+      const ours = results[id];
+      results[id] = ours
         ? { best: Math.max(ours.best, best), tries: Math.max(ours.tries, tries), at: Math.max(ours.at || 0, at) }
         : { best, tries, at };
     }
   }
-  function merge(remote) {
-    const { done, quiz } = remote || {};
-    mergeExercise('done', done);
-    mergeExercise('quiz', quiz);
+  const merge = remote => EXERCISES.forEach(exercise => mergeExercise(exercise, (remote || {})[exercise]));
+
+  // The results that are missing or different in the remote ones, as { exercise: { id: result } }; null if there are none.
+  function changedResults(remote) {
+    const isSame = (a, b) => !!b && a.best === b.best && a.tries === b.tries && a.at === b.at;
+    const changes = {};
+    for (const exercise of EXERCISES) {
+      const theirs = (remote || {})[exercise] || {};
+      const changed = Object.entries(state[exercise]).filter(([id, result]) => !isSame(result, theirs[id]));
+      if (changed.length) changes[exercise] = Object.fromEntries(changed);
+    }
+    return Object.keys(changes).length ? changes : null;
   }
 
-  return { isLearned, countLearned, percentLearned, recordScore, lessonToStart, nextLesson, merge };
+  return { isLearned, countLearned, percentLearned, recordScore, lessonToStart, nextLesson, merge, changedResults };
 })();

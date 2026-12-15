@@ -13,6 +13,7 @@
 //   lesson-view    the open lesson          mock           timed mock test
 //   menu           phone menu
 //   offline        saving for offline use   sync           progress across devices
+//   account        signing in (Firebase)    firebase-config  your Firebase project
 // These are plain scripts rather than ES modules so that index.html also works when opened straight from disk.
 'use strict';
 
@@ -21,7 +22,7 @@
   const { find } = App.catalog;
   const { state, save, lessonIdFromUrl, currentLevel, selectLesson } = App.store;
   const { lessonToStart, nextLesson } = App.progress;
-  const { player, dictation, quiz, mock, lessonView, progressView, menu, offline, sync, deviceVoice } = App;
+  const { player, dictation, quiz, mock, lessonView, progressView, menu, offline, sync, account, deviceVoice } = App;
 
   /* ---------- actions ---------- */
   function openLesson(id) {
@@ -62,6 +63,11 @@
     sync.push();
     lessonView.renderMode(); // tips appear once the questions are checked
     progressView.render();
+  }
+  // After signing in or out: other results are on the device.
+  function onUserChange() {
+    progressView.render();
+    lessonView.render();
   }
   function openMock(action) {
     menu.close();
@@ -106,6 +112,8 @@
     lesson: openFromList,
     mode: chooseMode,
     mock: openMock,
+    account: account.act,
+    signin: account.signIn,
     mockplay: index => mock.play(Number(index)),
     seg: index => player.playSentence(Number(index)),
     range: range => player.playRange(...range.split('-').map(Number)), // 'first-last'
@@ -157,4 +165,5 @@
   deviceVoice.init();
   offline.init();
   sync.init(progressView.render);
+  account.init(onUserChange);
 })();

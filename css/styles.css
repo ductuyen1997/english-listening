@@ -188,6 +188,25 @@ section.box h3{font-size:22px;margin-bottom:12px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}
 .msg{color:var(--bad);font-weight:600;font-size:15px}
 
+/* account */
+.hrow>div{flex:1 1 0}
+.accountbtn{border:0;border-radius:12px;min-height:44px;max-width:150px;padding:0 16px;background:rgba(255,255,255,.16);color:var(--on);font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.in-mock .accountbtn{display:none}
+.accountbox{width:min(440px,calc(100vw - 32px));border:0;border-radius:20px;padding:24px;background:var(--bg);color:var(--ink);box-shadow:0 10px 50px rgba(0,0,0,.35)}
+.accountbox::backdrop{background:rgba(8,10,25,.45)}
+.accountbox h2{font-size:24px;padding-right:48px;overflow-wrap:anywhere}
+.accountbox p{margin:10px 0 0;overflow-wrap:anywhere}
+.accountbox .msg:empty{display:none}
+.accountbox a{color:var(--co2)}
+.accountclose{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);display:grid;place-items:center}
+.accountclose svg{width:20px;height:20px}
+.providers{display:grid;gap:10px;margin-top:18px}
+.provider{display:flex;align-items:center;justify-content:center;gap:12px;min-height:50px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-weight:700}
+.provider svg{width:22px;height:22px;flex:none}
+.accountbox button:disabled{opacity:.5;cursor:default}
+.syncstate{color:var(--mut);font-size:15px}
+.btn.danger{background:var(--bad);color:var(--bg)}
+
 /* mock test */
 .mockcard{width:100%;margin-top:14px;border:2px solid var(--co);border-radius:14px;background:var(--bg);padding:12px 14px;text-align:left;display:grid;gap:2px}
 .mockcard b{color:var(--co2);font-size:16px}
@@ -221,6 +240,7 @@ section.box h3{font-size:22px;margin-bottom:12px}
 @media(max-width:860px){
   /* phones: the lesson list is a menu that slides in from the left (☰ button in the header) */
   .burger{display:flex}
+  .hrow>div{flex:1 1 100%;order:1}
   .navhead{display:flex}
   aside{position:fixed;z-index:50;inset:0 auto 0 0;width:min(88vw,380px);overflow-y:auto;overscroll-behavior:contain;
     background:var(--bg);box-shadow:0 0 40px rgba(0,0,0,.3);

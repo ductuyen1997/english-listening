@@ -17,6 +17,7 @@ App.store = (() => {
     quiz: {},       // lesson id -> questions result { best, tries, at }
     mock: {},       // 'course id/level id' -> mock test result { best, tries, at }
     drafts: {},     // lesson id -> sentences typed so far
+    owner: null,    // account id of the learner these results belong to (see account.js), null without an account
   };
 
   function load() {
@@ -27,6 +28,15 @@ App.store = (() => {
   }
   function save() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* storage blocked or full: carry on unsaved */ }
+  }
+
+  // Whose results are in localStorage now; another tab may have changed it.
+  function savedOwner() {
+    try { return (JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}).owner || null; } catch (e) { return null; }
+  }
+  // Start without results, keeping the settings.
+  function clearResults() {
+    Object.assign(state, { done: {}, quiz: {}, mock: {}, drafts: {} });
   }
 
   const lessonIdFromUrl = () => location.hash.slice(1);
@@ -52,5 +62,5 @@ App.store = (() => {
   load();
   selectInitialLesson();
 
-  return { state, save, lessonIdFromUrl, currentCourse, currentLevelIndex, currentLevel, currentLesson, selectLesson };
+  return { state, save, savedOwner, clearResults, lessonIdFromUrl, currentCourse, currentLevelIndex, currentLevel, currentLesson, selectLesson };
 })();
