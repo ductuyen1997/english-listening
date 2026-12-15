@@ -50,7 +50,7 @@
       <div class="all" id="all"></div>
       <div class="offline" id="offline" hidden>
         <b>Use it offline</b>
-        <p id="offmsg">Save all lessons and recordings (about 37 MB) on this device, so you can practise without internet.</p>
+        <p id="offmsg">Save all lessons and recordings (about 51 MB) on this device, so you can practise without internet.</p>
         <button class="btn sec" id="offbtn">Save all lessons</button>
       </div>
     </aside>
@@ -122,6 +122,9 @@
         <div id="score"></div>
       </section>
     </article>
+
+    <!-- Mock test: drawn by js/mock.js in place of the lesson -->
+    <section class="mock" id="mock" aria-label="Mock test" hidden></section>
   </main>
 </div>
 <!-- Lessons and questions -->
@@ -153,9 +156,11 @@
 <script src="js/device-voice.js"></script>
 <script src="js/player.js"></script>
 <script src="js/progress-view.js"></script>
+<script src="js/questions.js"></script>
 <script src="js/dictation.js"></script>
 <script src="js/quiz.js"></script>
 <script src="js/lesson-view.js"></script>
+<script src="js/mock.js"></script>
 <script src="js/menu.js"></script>
 <script src="js/offline.js"></script>
 <script src="js/sync.js"></script>

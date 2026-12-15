@@ -15,6 +15,7 @@ App.store = (() => {
     voice: {},      // device voices picked per speaker (see device-voice.js)
     done: {},       // lesson id -> dictation result { best, tries, at }
     quiz: {},       // lesson id -> questions result { best, tries, at }
+    mock: {},       // 'course id/level id' -> mock test result { best, tries, at }
     drafts: {},     // lesson id -> sentences typed so far
   };
 

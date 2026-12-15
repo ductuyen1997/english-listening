@@ -42,7 +42,7 @@ App.recordings = (() => {
 
   /* ---------- preloading ---------- */
   // The open lesson's recordings are downloaded as soon as it opens, so playback starts at once and the
-  // pauses between sentences stay even. Only the open lesson is kept in memory.
+  // pauses between sentences stay even. Only the lessons asked for last are kept in memory.
   const preloaded = new Map(); // clip URL -> blob URL, or null while downloading
 
   async function download(url) {
@@ -51,12 +51,13 @@ App.recordings = (() => {
       const response = await fetch(url);
       if (response.ok) blob = await response.blob();
     } catch (e) { /* e.g. opened from a file: play straight from the file instead */ }
-    if (preloaded.get(url) !== null) return; // another lesson was opened meanwhile
+    if (preloaded.get(url) !== null) return; // no longer needed
     if (blob) preloaded.set(url, URL.createObjectURL(blob));
     else preloaded.delete(url);
   }
-  function preloadLesson(lesson) {
-    const items = [...lesson.seg.map((_, i) => sentence(lesson, i)), ...lesson.tips.map((_, i) => tip(lesson, i))];
+  function preloadLessons(lessons) {
+    const items = lessons.flatMap(lesson =>
+      [...lesson.seg.map((_, i) => sentence(lesson, i)), ...lesson.tips.map((_, i) => tip(lesson, i))]);
     const wanted = new Set(items.map(item => item.clip).filter(Boolean));
     for (const [url, blobUrl] of preloaded) {
       if (wanted.has(url)) continue;
@@ -77,5 +78,5 @@ App.recordings = (() => {
       .map((text, i) => text == null ? null : clipUrl(lessonId, kind, i, text))
       .filter(Boolean)));
 
-  return { sentence, tip, isSpokenTip, preloadLesson, playableUrl, allClipUrls };
+  return { sentence, tip, isSpokenTip, preloadLessons, playableUrl, allClipUrls };
 })();

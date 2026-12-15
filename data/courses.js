@@ -5,16 +5,31 @@
 // header: true if the first row is a heading, map: true for a plan with one box per cell } for "Look at the graphic" questions.
 // Courses that follow an exam have parts: { label: name }. Their lessons are grouped by part in the lesson list,
 // so each lesson's kind starts with the part's label, e.g. 'Part 1 · Photograph'.
+// Courses with a mock test have mock: { minutes, parts: [{ part, lessons, questions, ... }] }: how many lessons to pick
+// from each part and how many questions from each lesson. Optional: type (only lessons of this type, the second half of
+// kind) and minQuestions (only lessons with at least this many questions, i.e. the full-length ones).
 // Speakers: 'N' = single speaker / narrator, 'A' / 'B' / 'C' = people in a conversation (each gets its own voice).
 // Keep lesson ids unchanged once published: saved progress is keyed by them.
 window.COURSES = [
   { id: 'toeic', name: 'TOEIC', desc: 'Follows the TOEIC Listening test: Part 1 photographs, Part 2 question–response, Part 3 conversations, Part 4 talks.',
-    parts: { 'Part 1': 'Photographs', 'Part 2': 'Question–response', 'Part 3': 'Conversations', 'Part 4': 'Talks' }, levels: [
+    parts: { 'Part 1': 'Photographs', 'Part 2': 'Question–response', 'Part 3': 'Conversations', 'Part 4': 'Talks' },
+    mock: { minutes: 15, parts: [
+      { part: 'Part 1', lessons: 3, questions: 1 },
+      { part: 'Part 2', lessons: 3, questions: 3, type: 'Exam practice' },
+      { part: 'Part 3', lessons: 3, questions: 3 },
+      { part: 'Part 4', lessons: 3, questions: 3 }] },
+    levels: [
     { id: '500', name: '500+', desc: 'All four parts with short, clear sentences and everyday office vocabulary.', lessons: [] },
     { id: '700', name: '700+', desc: 'All four parts with meetings, figures, phrasal verbs and indirect answers.', lessons: [] },
     { id: '850', name: '850+', desc: 'All four parts with business news, three speakers and harder distractors.', lessons: [] }] },
   { id: 'ielts', name: 'IELTS', desc: 'Follows the IELTS Listening test: Section 1 forms, Section 2 talks and maps, Section 3 discussions, Section 4 lectures.',
-    parts: { 'Section 1': 'Forms', 'Section 2': 'Talks and maps', 'Section 3': 'Discussions', 'Section 4': 'Lectures' }, levels: [
+    parts: { 'Section 1': 'Forms', 'Section 2': 'Talks and maps', 'Section 3': 'Discussions', 'Section 4': 'Lectures' },
+    mock: { minutes: 15, parts: [
+      { part: 'Section 1', lessons: 1, questions: 3, minQuestions: 6 },
+      { part: 'Section 2', lessons: 1, questions: 3, minQuestions: 6 },
+      { part: 'Section 3', lessons: 1, questions: 3, minQuestions: 6 },
+      { part: 'Section 4', lessons: 1, questions: 3, minQuestions: 6 }] },
+    levels: [
     { id: '6', name: '6.0+', desc: 'All four sections, with balanced practice across everyday and academic topics.', lessons: [] },
     { id: '7', name: '7.0+', desc: 'All four sections, with extra Section 4 lectures and harder Section 2 maps.', lessons: [] },
     { id: '8', name: '8.0+', desc: 'All four sections at full exam difficulty: self-corrections, paraphrase, implied opinions and dense lectures.', lessons: [] }] },

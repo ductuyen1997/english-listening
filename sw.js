@@ -9,7 +9,7 @@ const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'css/styles.css',
   // App code
   'js/dom.js', 'js/catalog.js', 'js/store.js', 'js/progress.js', 'js/text.js', 'js/recordings.js', 'js/device-voice.js',
-  'js/player.js', 'js/progress-view.js', 'js/dictation.js', 'js/quiz.js', 'js/lesson-view.js', 'js/menu.js',
+  'js/player.js', 'js/progress-view.js', 'js/questions.js', 'js/dictation.js', 'js/quiz.js', 'js/lesson-view.js', 'js/mock.js', 'js/menu.js',
   'js/offline.js', 'js/sync.js', 'js/main.js',
   // Lessons, questions and the list of recordings
   'data/courses.js',

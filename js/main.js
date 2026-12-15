@@ -9,7 +9,9 @@
 //   recordings     pre-recorded MP3s        device-voice   text-to-speech fallback
 //   player         playback                 progress-view  course tabs and lesson list
 //   dictation      "Write what you hear"    quiz           "Answer questions"
-//   lesson-view    the open lesson          menu           phone menu
+//   questions      drawing and checking single questions (for quiz and mock)
+//   lesson-view    the open lesson          mock           timed mock test
+//   menu           phone menu
 //   offline        saving for offline use   sync           progress across devices
 // These are plain scripts rather than ES modules so that index.html also works when opened straight from disk.
 'use strict';
@@ -19,12 +21,13 @@
   const { find } = App.catalog;
   const { state, save, lessonIdFromUrl, currentLevel, selectLesson } = App.store;
   const { lessonToStart, nextLesson } = App.progress;
-  const { player, dictation, quiz, lessonView, progressView, menu, offline, sync, deviceVoice } = App;
+  const { player, dictation, quiz, mock, lessonView, progressView, menu, offline, sync, deviceVoice } = App;
 
   /* ---------- actions ---------- */
   function openLesson(id) {
     if (!find(id)) return;
     player.stop();
+    mock.exit();
     selectLesson(id);
     save();
     if (lessonIdFromUrl() !== id) {
@@ -59,6 +62,10 @@
     sync.push();
     lessonView.renderMode(); // tips appear once the questions are checked
     progressView.render();
+  }
+  function openMock(action) {
+    menu.close();
+    mock.act(action);
   }
   const checkSentence = i => { if (dictation.checkSentence(i)) onScored(); };
   const checkAllSentences = () => { if (dictation.checkAll()) onScored(); };
@@ -98,6 +105,8 @@
     level: index => openLevel(Number(index)),
     lesson: openFromList,
     mode: chooseMode,
+    mock: openMock,
+    mockplay: index => mock.play(Number(index)),
     seg: index => player.playSentence(Number(index)),
     range: range => player.playRange(...range.split('-').map(Number)), // 'first-last'
     tip: index => player.playTip(Number(index)),
@@ -144,6 +153,7 @@
   progressView.render();
   lessonView.render();
   menu.init();
+  mock.init(onScored);
   deviceVoice.init();
   offline.init();
   sync.init(progressView.render);

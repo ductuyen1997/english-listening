@@ -10,11 +10,12 @@ App.progress = (() => {
   const countLearned = lessons => lessons.filter(isLearned).length;
   const percentLearned = lessons => lessons.length ? Math.round(100 * countLearned(lessons) / lessons.length) : 0;
 
-  // exercise: 'done' (dictation) or 'quiz' (questions), the fields used in the saved state.
+  // exercise: 'done' (dictation), 'quiz' (questions) or 'mock' (mock test), the fields used in the saved state.
+  // id: the lesson id, or for a mock test 'course id/level id'.
   // Re-checking answers in the same attempt can raise the best score but is not a new try.
-  function recordScore(exercise, lessonId, score, isNewTry) {
-    const previous = state[exercise][lessonId] || { best: 0, tries: 0 };
-    state[exercise][lessonId] = {
+  function recordScore(exercise, id, score, isNewTry) {
+    const previous = state[exercise][id] || { best: 0, tries: 0 };
+    state[exercise][id] = {
       best: Math.max(score, previous.best),
       tries: previous.tries + (isNewTry ? 1 : 0),
       at: Date.now(),

@@ -55,6 +55,14 @@ App.progressView = (() => {
     else openParts.delete(part);
   }
 
+  // A way into the mock test (see mock.js), for courses that have one.
+  function mockButton(course, level) {
+    if (!course.mock) return '';
+    const best = App.mock.bestResult(course, level);
+    return `<button class="mockcard" data-mock="intro"><b>Take a mock test</b>
+      <span>${App.mock.questionCount(course)} questions · ${course.mock.minutes} minutes${best ? ` · best ${best.best}%` : ''}</span></button>`;
+  }
+
   function renderLessonList() {
     const course = currentCourse(), level = currentLevel(), percent = percentLearned(level.lessons);
     const parts = groupByPart(course, level);
@@ -62,6 +70,7 @@ App.progressView = (() => {
     $('course').innerHTML = `<h2>${escapeHtml(course.name)} ${escapeHtml(level.name)}</h2><p>${escapeHtml(level.desc)}</p>
     <div class="pct"><b>${percent}%</b><span>${countLearned(level.lessons)} of ${level.lessons.length} lessons done</span></div>
     <div class="bar"><i style="width:${percent}%"></i></div>
+    ${mockButton(course, level)}
     ${parts ? `<div class="parts">${parts.map(part => partGroup(course, level, part)).join('')}</div>` : flatList(level.lessons)}`;
   }
 

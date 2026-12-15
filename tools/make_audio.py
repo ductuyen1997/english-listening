@@ -68,18 +68,33 @@ TOEIC_ACCENTS = {
     'toeic-500-5': 'US', 'toeic-500-8': 'GB', 'toeic-500-11': 'CA', 'toeic-500-12': 'AU',
     'toeic-700-8': 'GB', 'toeic-700-9': 'CA', 'toeic-700-11': 'AU', 'toeic-700-12': 'US',
     'toeic-850-6': 'AU', 'toeic-850-8': 'US', 'toeic-850-11': 'GB', 'toeic-850-12': 'CA',
+    'toeic-500-20': 'US', 'toeic-500-21': 'CA',
+    'toeic-700-20': 'GB', 'toeic-700-21': 'US',
+    'toeic-850-20': 'CA', 'toeic-850-21': 'GB',
     # Part 2: A asks, B responds
     'toeic-500-9': 'US CA', 'toeic-500-10': 'GB US', 'toeic-500-13': 'CA GB', 'toeic-500-14': 'AU US', 'toeic-500-15': 'US AU',
     'toeic-700-3': 'GB CA', 'toeic-700-10': 'US GB', 'toeic-700-13': 'AU CA', 'toeic-700-14': 'CA AU', 'toeic-700-15': 'GB US',
     'toeic-850-9': 'CA US', 'toeic-850-10': 'AU GB', 'toeic-850-13': 'US AU', 'toeic-850-14': 'GB CA', 'toeic-850-15': 'CA GB',
+    'toeic-500-22': 'US GB', 'toeic-500-23': 'CA AU', 'toeic-500-24': 'AU CA', 'toeic-500-25': 'GB US', 'toeic-500-26': 'US CA',
+    'toeic-700-22': 'US CA', 'toeic-700-23': 'GB AU', 'toeic-700-24': 'CA GB', 'toeic-700-25': 'AU US', 'toeic-700-26': 'GB CA',
+    'toeic-850-22': 'AU US', 'toeic-850-23': 'CA GB', 'toeic-850-24': 'US AU', 'toeic-850-25': 'GB CA', 'toeic-850-26': 'AU CA',
     # Part 3: conversations
     'toeic-500-3': 'CA AU', 'toeic-500-4': 'US GB', 'toeic-500-7': 'GB CA', 'toeic-500-16': 'AU US', 'toeic-500-17': 'CA GB',
     'toeic-700-1': 'US AU', 'toeic-700-4': 'GB US', 'toeic-700-7': 'AU CA', 'toeic-700-16': 'CA GB', 'toeic-700-17': 'US CA',
     'toeic-850-2': 'GB US AU', 'toeic-850-5': 'AU CA US', 'toeic-850-7': 'CA GB', 'toeic-850-16': 'US GB CA', 'toeic-850-17': 'GB AU',
+    'toeic-500-27': 'GB AU', 'toeic-500-28': 'US CA', 'toeic-500-29': 'CA US GB', 'toeic-500-30': 'AU GB', 'toeic-500-31': 'US AU',
+    'toeic-500-32': 'GB US', 'toeic-500-33': 'AU CA US', 'toeic-500-34': 'CA US',
+    'toeic-700-27': 'CA AU', 'toeic-700-28': 'US GB', 'toeic-700-29': 'AU US CA', 'toeic-700-30': 'GB CA', 'toeic-700-31': 'CA US',
+    'toeic-700-32': 'US AU', 'toeic-700-33': 'GB US AU', 'toeic-700-34': 'AU GB',
+    'toeic-850-27': 'US GB', 'toeic-850-28': 'AU CA', 'toeic-850-29': 'CA GB', 'toeic-850-30': 'GB US', 'toeic-850-31': 'AU US',
+    'toeic-850-32': 'CA AU', 'toeic-850-33': 'US CA', 'toeic-850-34': 'GB AU',
     # Part 4: one speaker
     'toeic-500-1': 'CA', 'toeic-500-2': 'US', 'toeic-500-6': 'GB', 'toeic-500-18': 'AU', 'toeic-500-19': 'US',
     'toeic-700-2': 'AU', 'toeic-700-5': 'US', 'toeic-700-6': 'GB', 'toeic-700-18': 'CA', 'toeic-700-19': 'GB',
     'toeic-850-1': 'GB', 'toeic-850-3': 'US', 'toeic-850-4': 'AU', 'toeic-850-18': 'CA', 'toeic-850-19': 'CA',
+    'toeic-500-35': 'GB', 'toeic-500-36': 'CA', 'toeic-500-37': 'US', 'toeic-500-38': 'AU', 'toeic-500-39': 'GB',
+    'toeic-700-35': 'CA', 'toeic-700-36': 'GB', 'toeic-700-37': 'US', 'toeic-700-38': 'AU', 'toeic-700-39': 'US',
+    'toeic-850-35': 'US', 'toeic-850-36': 'GB', 'toeic-850-37': 'CA', 'toeic-850-38': 'AU', 'toeic-850-39': 'GB',
 }
 
 # Lessons where the names in the dialogue need other voices.
@@ -95,6 +110,8 @@ MALE_N = {'toeic-500-1', 'toeic-500-6', 'toeic-700-2', 'toeic-700-5', 'toeic-850
           'ielts-6-1', 'ielts-6-9', 'ielts-7-1', 'ielts-7-3', 'ielts-7-9',
           'it-b2-6', 'it-c1-1', 'it-c1-10', 'sales-c1-3', 'sales-c1-8', 'toeic-500-8', 'toeic-850-8',
           'toeic-500-11', 'toeic-500-18', 'toeic-700-11', 'toeic-700-19', 'toeic-850-12', 'toeic-850-19',
+          'toeic-500-36', 'toeic-500-39', 'toeic-700-20', 'toeic-700-38', 'toeic-700-39',
+          'toeic-850-20', 'toeic-850-37', 'toeic-850-38',
           'ielts-6-13', 'ielts-6-17', 'ielts-7-14', 'ielts-7-17', 'ielts-8-5', 'ielts-8-11'}
 SENTENCE_RATE, TIP_RATE = '+0%', '-15%'
 

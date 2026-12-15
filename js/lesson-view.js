@@ -28,14 +28,15 @@ App.lessonView = (() => {
   }
 
   // A small table (TOEIC Parts 3 and 4) or a plan (IELTS Section 2) to look at while listening.
+  function graphicHtml({ title, rows, header }) {
+    const rowHtml = (cells, tag) => `<tr>${cells.map(cell => `<${tag}>${escapeHtml(cell)}</${tag}>`).join('')}</tr>`;
+    const body = rows.map((cells, i) => rowHtml(cells, header && i === 0 ? 'th' : 'td')).join('');
+    return `<table><caption>${escapeHtml(title)}</caption>${body}</table>`;
+  }
   function renderGraphic({ graphic }) {
     $('graphic').hidden = !graphic;
-    if (!graphic) { $('graphic').innerHTML = ''; return; }
-    const { title, rows, header, map } = graphic;
-    $('graphic').classList.toggle('map', !!map);
-    const rowHtml = (cells, tag) => `<tr>${cells.map(cell => `<${tag}>${escapeHtml(cell)}</${tag}>`).join('')}</tr>`;
-    $('graphic').innerHTML = `<table><caption>${escapeHtml(title)}</caption>${
-      rows.map((cells, i) => rowHtml(cells, header && i === 0 ? 'th' : 'td')).join('')}</table>`;
+    $('graphic').classList.toggle('map', !!graphic && !!graphic.map);
+    $('graphic').innerHTML = graphic ? graphicHtml(graphic) : '';
   }
 
   // One button per sentence: the longer the sentence, the wider and taller its button.
@@ -81,8 +82,8 @@ App.lessonView = (() => {
     renderMode();
     $('rate').value = String(state.rate);
     player.render();
-    recordings.preloadLesson(lesson);
+    recordings.preloadLessons([lesson]);
   }
 
-  return { render, renderMode };
+  return { render, renderMode, sceneHtml, graphicHtml };
 })();

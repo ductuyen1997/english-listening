@@ -77,6 +77,83 @@ addQuestions({
     ['Look at the graphic. Which class will be held at 11:00?', ['Welcome', 'Computer skills', 'Customer service', 'Safety'], 3, 'Customer service moves to one o\'clock, and safety "will take its place before lunch".'],
     ['Why was the schedule changed?', ['A room is not available', 'A teacher will be late', 'A computer is broken', 'Lunch will be early'], 1, '"Mr. Lopez is stuck in traffic."'],
     ['What are the listeners asked to do?', ['Pay for lunch', 'Turn off their phones', 'Write their names on a list', 'Move to the cafeteria'], 2, '"Please write your name on the list by the door."']],
+  'toeic-500-20': [
+    [PHOTO, STATEMENTS, 1, 'Her eye is at the microscope. She is wearing gloves, but she is not taking them off.']],
+  'toeic-500-21': [
+    [PHOTO, STATEMENTS, 2, 'You can see a train beside an empty platform. There are no passengers.']],
+  'toeic-500-22': [
+    [RESPOND, RESPONSES, 1, '"Where" asks for a place: "At the machine over there." "About ten dollars" answers "how much".', [0, 3]],
+    [RESPOND, RESPONSES, 0, '"When" asks for a time. "It\'s close to the park" uses another meaning of "close": near.', [4, 7]],
+    [RESPOND, RESPONSES, 2, '"Who" asks for a person: Daniel.', [8, 11]]],
+  'toeic-500-23': [
+    [RESPOND, RESPONSES, 0, 'They had coffee together, so they have met. "Manage" only sounds like "manager".', [0, 3]],
+    [RESPOND, RESPONSES, 2, '"Yes, behind the hotel" says where it is. "Park" and "a lot" only repeat sounds.', [4, 7]],
+    [RESPOND, RESPONSES, 1, '"In a few minutes" means yes, but not now.', [8, 11]]],
+  'toeic-500-24': [
+    [RESPOND, RESPONSES, 2, '"How do you get to work" asks about transport: the subway.', [0, 3]],
+    [RESPOND, RESPONSES, 1, 'The speaker does not know, and will look at the tickets.', [4, 7]],
+    [RESPOND, RESPONSES, 0, '"How many" asks for a number: "Around fifteen."', [8, 11]]],
+  'toeic-500-25': [
+    [RESPOND, RESPONSES, 0, '"Why don\'t we" is a suggestion, so the answer agrees with it. It does not ask for a reason.', [0, 3]],
+    [RESPOND, RESPONSES, 1, 'An offer. "No thanks" refuses politely and gives a reason.', [4, 7]],
+    [RESPOND, RESPONSES, 2, '"OK" agrees, and "there" means in the lobby.', [8, 11]]],
+  'toeic-500-26': [
+    [RESPOND, RESPONSES, 0, '"Only five minutes on foot" means it is near, so walking is better. A choice cannot be answered with "yes".', [0, 3]],
+    [RESPOND, RESPONSES, 1, 'The statement is about a problem, and the response offers help.', [4, 7]],
+    [RESPOND, RESPONSES, 2, '"Haven\'t you?" checks a fact. "Yes, on Monday" confirms it.', [8, 11]],
+    [RESPOND, RESPONSES, 1, '"Which" asks you to choose: "The one by the window."', [12, 15]]],
+  'toeic-500-27': [
+    ['What does the man have to do at one?', ['Meet a client', 'Visit a doctor', 'Catch a train', 'Cook lunch'], 0, '"I have a meeting with a client at one."'],
+    ['What does the woman say about the sandwich shop?', ['It is expensive', 'It has fast service', 'It is far away', 'It closes early'], 1, '"It\'s very fast", so they have enough time.'],
+    ['What will the man do next?', ['Pay for the food', 'Call his client', 'Get his office card', 'Make a reservation'], 2, 'He needs the card for the discount: "Mine is on my desk."']],
+  'toeic-500-28': [
+    ['Where does the man work?', ['At a bank', "At a dentist's office", 'At a hotel', 'At a school'], 1, '"Green Street Dental."'],
+    ['Why is the woman calling?', ['To ask about a price', 'To apply for a job', 'To change an appointment', 'To find an address'], 2, 'She has to work late tomorrow, so she asks for another day.'],
+    ['What will the man send the woman?', ['A text message', 'A bill', 'A map', 'An email'], 0, '"I\'ll send you a text message with the new time."']],
+  'toeic-500-29': [
+    ['What are the speakers planning?', ['A business trip', 'A party', 'A training class', 'A shopping trip'], 1, '"Let\'s have a small party in the break room."'],
+    ['What will Paul bring?', ['A card', 'Some drinks', 'A cake', 'Some flowers'], 2, '"I can bring a cake from the bakery." The woman will buy the card.'],
+    ['What does the woman ask the men to do?', ['Keep a secret', 'Clean the break room', 'Come early', 'Call Susan'], 0, '"Please don\'t tell her."']],
+  'toeic-500-30': [
+    ['Look at the graphic. Which bus will the woman take?', ['Bus 12', 'Bus 25', 'Bus 31', 'Bus 40'], 3, 'Two buses go downtown: 25 and 40. The first one has left, so she takes the later one.'],
+    ['Why is the woman going downtown?', ['To see a doctor', 'To have a job interview', 'To go shopping', 'To meet a friend'], 1, '"I have a job interview at ten thirty." The hospital is only a place where the bus does not stop.'],
+    ['What does the man suggest?', ['Taking a taxi', 'Walking', 'Buying a ticket by phone', 'Waiting inside'], 2, '"You can buy a ticket with your phone while you wait."']],
+  'toeic-500-31': [
+    ['What is wrong with the jacket?', ['It is too small', 'It is dirty', 'It has a broken zipper', 'It is the wrong color'], 2, '"The zipper is broken."'],
+    ['What does the woman mean when she says, "I already have a black jacket"?', ['She likes black clothes', 'She does not want the black one', 'She bought two jackets', 'She lost her blue jacket'], 1, 'The man offers the jacket in black. This is a polite way to say no.'],
+    ['What will the man probably do next?', ['Return the money', 'Repair the jacket', 'Call another store', 'Order a new jacket'], 0, '"I can give you your money back." She answers "Yes, please."']],
+  'toeic-500-32': [
+    ['Look at the graphic. Which floor will the woman go to?', ['Floor 1', 'Floor 2', 'Floor 3', 'Floor 4'], 1, 'Star Design "changed floors with the travel company", which is on floor 2 on the old sign.'],
+    ['What will happen tomorrow?', ['A new sign will arrive', 'An elevator will be repaired', 'A company will close', 'Ms. Grant will move'], 0, '"We\'re getting a new one tomorrow." "One" means the sign.'],
+    ['What does the man offer to do?', ['Call Ms. Grant', 'Draw a map', 'Carry a box', 'Open a door'], 2, '"Let me carry that for you."']],
+  'toeic-500-33': [
+    ['Where do the speakers work?', ['At a hotel', 'At a restaurant', 'At a clothing store', 'At a hospital'], 0, 'Ben asks, "Is this your first job in a hotel?" and will show Carlos the guest rooms.'],
+    ['What does the woman ask Ben to do?', ['Cook breakfast', 'Clean the rooms', 'Show Carlos around', 'Answer the phone'], 2, '"Can you show him around this morning?"'],
+    ["What will Carlos get from the woman's office?", ['A key', 'A uniform', 'A map', 'A schedule'], 1, 'He asks for a uniform, and she says, "I have one for you there."']],
+  'toeic-500-34': [
+    ['What is the problem?', ['The restaurant is closed', 'One kind of box is sold out', 'The price is wrong', 'The driver is late'], 1, '"We don\'t have any more chicken today."'],
+    ['Look at the graphic. How much will the woman pay for each box?', ['$7', '$8', '$9', '$10'], 0, 'She chooses the box with "no meat in it": vegetable, for $7.'],
+    ['What will the woman probably do next?', ['Pay in cash', 'Call her coworkers', 'Give her address', 'Go to the restaurant'], 2, '"I just need your address."']],
+  'toeic-500-35': [
+    ['Why is the speaker calling?', ['To change an order', 'To say that an order is ready', 'To ask for payment', 'To say sorry for a delay'], 1, '"Your new glasses are ready." They are early, not late.'],
+    ['When is the store closed?', ['On Monday', 'On Friday', 'On Saturday', 'On Sunday'], 3, '"We are closed on Sunday."'],
+    ['What should Mr. Harris bring?', ['His old glasses', 'A credit card', 'His order number', 'A letter from a doctor'], 2, '"Please bring your order number with you."']],
+  'toeic-500-36': [
+    ['Who is the speaker?', ['A tour guide', 'A bus driver', 'A photographer', 'A shop owner'], 0, '"I\'m your guide today."'],
+    ['What will the listeners see first?', ['A church', 'A museum', 'A market', 'A bridge'], 2, '"First, we\'ll visit the market." The church is second.'],
+    ['What will the listeners receive?', ['A map', 'A bottle of water', 'A hat', 'A ticket'], 1, '"I have a bottle of water for each of you."']],
+  'toeic-500-37': [
+    ['What is being advertised?', ['A library', 'A gym', 'A sports store', 'A hotel'], 1, '"Come to Power House Gym!" The library is only next to it.'],
+    ['What does the speaker mean when she says, "We never close"?', ['You can come at any time', 'The store is very near', 'The doors are broken', 'The gym needs more staff'], 0, 'She is talking to busy people: the gym is open day and night.'],
+    ['What can people get if they join before May?', ['A free T-shirt', 'A free class', 'A free month', 'A free lunch'], 2, '"Your first month is free."']],
+  'toeic-500-38': [
+    ['What will the weather be like tomorrow afternoon?', ['Sunny', 'Windy', 'Rainy', 'Snowy'], 2, '"In the afternoon, heavy rain will come in from the north." Only the morning will be sunny.'],
+    ['What may happen to the concert?', ['It may start late', 'It may be in a different place', 'It may be free', 'It may be longer'], 1, '"It may move to the sports hall."'],
+    ['What will listeners hear next?', ['Sports news', 'Some music', 'A traffic report', 'An advertisement'], 0, '"Next, Julia has the sports news."']],
+  'toeic-500-39': [
+    ['What is the talk mainly about?', ['A holiday', 'An office move', 'A new copy machine', 'A cooking class'], 1, '"We\'ll move next Friday."'],
+    ['Why does the speaker say, "Last time, we lost three of them"?', ['To explain why names are important', 'To ask for more boxes', 'To say sorry to a client', 'To choose a moving company'], 0, 'Boxes without names can get lost, so everyone should write a name on each one.'],
+    ['What does the speaker offer to do on Monday?', ['Carry the boxes', 'Clean the kitchen', 'Pay for breakfast', 'Drive everyone to work'], 2, '"Breakfast in the new kitchen is on me!" means the speaker will pay.']],
 
   // ---- 700+ ----
   'toeic-700-8': [
@@ -147,6 +224,83 @@ addQuestions({
     ['What is the speaker announcing?', ['A change in pay', 'A new scheduling tool', 'A new manager', 'Longer opening hours'], 1, '"We\'ll be using a new app to schedule your shifts."'],
     ['What does the speaker imply when he says, "it takes about a minute"?', ['The meeting will be short', 'The app is easy to use', 'The download is slow', 'He is in a hurry'], 1, 'He compares it with the old system, which people found complicated.'],
     ['What are the listeners asked to do before Friday?', ['Install an app', 'Choose their holidays', 'Call human resources', 'Return their uniforms'], 0, '"Please download it before Friday."']],
+  'toeic-700-20': [
+    [PHOTO, STATEMENTS, 3, 'You see him from behind, in front of a wall with stripes. He is already wearing his overalls.']],
+  'toeic-700-21': [
+    [PHOTO, STATEMENTS, 0, 'The man is speaking to the people around the table. The glasses and laptops are there, but nobody is pouring or putting anything away.']],
+  'toeic-700-22': [
+    [RESPOND, RESPONSES, 1, '"Not until the end of the month" gives a time. "In the staff room" answers "where".', [0, 3]],
+    [RESPOND, RESPONSES, 2, 'An indirect answer: Marcus either does it or knows who does.', [4, 7]],
+    [RESPOND, RESPONSES, 0, '"Where" asks for a place. The others only repeat "sales", "last year" and "report".', [8, 11]]],
+  'toeic-700-23': [
+    [RESPOND, RESPONSES, 0, 'The phone was off, so the answer is no. The reason is given instead of "no".', [0, 3]],
+    [RESPOND, RESPONSES, 2, 'It corrects the information: moved, not canceled.', [4, 7]],
+    [RESPOND, RESPONSES, 1, 'The early flight is the reason why she is not coming.', [8, 11]]],
+  'toeic-700-24': [
+    [RESPOND, RESPONSES, 1, 'The speaker can help, but not right now. "Overlooks" and "proposed" only sound similar.', [0, 3]],
+    [RESPOND, RESPONSES, 0, 'The guide explains how to do it, so it answers the question.', [4, 7]],
+    [RESPOND, RESPONSES, 2, '"Would you mind" + "Not at all" means "yes, I will do it".', [8, 11]]],
+  'toeic-700-25': [
+    [RESPOND, RESPONSES, 0, 'If parking is impossible, the train is better. The choice is made indirectly.', [0, 3]],
+    [RESPOND, RESPONSES, 2, '"What did you think" asks for an opinion: her answers were detailed.', [4, 7]],
+    [RESPOND, RESPONSES, 1, '"How about" is a suggestion. A tight budget means we cannot afford it.', [8, 11]]],
+  'toeic-700-26': [
+    [RESPOND, RESPONSES, 0, 'The response says who may have the key.', [0, 3]],
+    [RESPOND, RESPONSES, 2, '"Why" asks for a reason. "For about a week" answers "how long".', [4, 7]],
+    [RESPOND, RESPONSES, 1, 'No number is given, but "almost finished" means not much longer.', [8, 11]],
+    [RESPOND, RESPONSES, 0, 'The response politely disagrees: a newspaper is not the best place.', [12, 15]]],
+  'toeic-700-27': [
+    ['Where do the speakers most likely work?', ['At a restaurant', 'At a supermarket', 'At a farm', 'At a cooking school'], 0, 'They discuss the menu, the kitchen and opening tonight.'],
+    ['What did customers complain about?', ['High prices', 'Slow service', 'A lack of variety', 'Small portions'], 2, '"The menu hardly ever changes" means there is not enough variety.'],
+    ['What will the man prepare?', ['A new dish', 'A list of sales figures', 'A comment card', 'A job advertisement'], 1, 'The woman wants to know which dishes "sell the least", and he will have a list ready.']],
+  'toeic-700-28': [
+    ['What problem does the woman report?', ['Some lamps are broken', 'She received the wrong color', 'An order is late', 'She was charged twice'], 1, '"They\'re white instead of black."'],
+    ['What caused the problem?', ['The website was not working', 'The woman made a mistake', 'Two orders were mixed up', 'An item is no longer made'], 2, '"Our warehouse sent you another customer\'s order."'],
+    ['What does the man tell the woman to do?', ['Keep the lamps in their boxes', 'Take the lamps to a post office', 'Send him a photo', 'Pay for shipping'], 0, '"Just leave them in their boxes." The driver will collect them.']],
+  'toeic-700-29': [
+    ['What are the speakers getting ready for?', ['A trade fair', 'A factory visit', 'A store opening', 'A fashion show'], 0, '"The trade fair is only two weeks away."'],
+    ['Why is the woman concerned?', ['The banners have a mistake', 'The booth is too small', 'Some samples have not arrived', 'The fair costs too much'], 2, 'The samples are "still stuck at the factory", and people want to touch the fabric.'],
+    ['Where will one of the men go this afternoon?', ['To a printing company', 'To a showroom', 'To a factory', 'To an airport'], 1, 'He will drive to the showroom to look for samples he can borrow.']],
+  'toeic-700-30': [
+    ['Look at the graphic. Which plan will the speakers most likely choose?', ['Basic', 'Plus', 'Pro', 'Max'], 2, 'At least 250 and under $100 leaves Plus and Pro. The man prefers "the faster one", and the woman agrees.'],
+    ['What does the man say will happen in spring?', ['The office will move', 'The prices will go up', 'The team will grow', 'A contract will end'], 2, '"We\'re hiring four more people in spring."'],
+    ['What will the woman do next?', ['Get approval from Mr. Bell', 'Call the internet company', 'Interview some people', 'Compare other companies'], 0, '"Let me get Mr. Bell\'s signature first."']],
+  'toeic-700-31': [
+    ['What does the man say about the client?', ['They canceled an order', 'They need a brochure sooner', 'They disliked some photos', 'They want a lower price'], 1, '"The client just moved up the deadline" means the date is now earlier.'],
+    ['Why does the woman say, "My sister\'s wedding is on Saturday"?', ['To invite the man', 'To ask for advice', 'To explain that she cannot work', 'To suggest a photographer'], 2, 'The man asks if she is free on Saturday. This is her way of saying no.'],
+    ['What will the man probably do next?', ['Contact a photographer', 'Write some text', 'Call the client', 'Go to a wedding'], 0, '"I\'ll chase the photographer right now."']],
+  'toeic-700-32': [
+    ['Look at the graphic. Where will the plants be placed?', ['Area 1', 'Area 2', 'Area 3', 'Area 4'], 3, '"Where most of the staff sit" is the open office, Area 4.'],
+    ['What problem does the woman mention about the entrance?', ['It is too dark', 'A door there is used for deliveries', 'It is being painted', 'It is too cold'], 1, '"The delivery door is there", so plants would be in the way.'],
+    ['What will the man give the woman?', ['A list of prices', 'A watering can', 'A free plant', 'A floor plan'], 0, '"I\'ll leave you a price list."']],
+  'toeic-700-33': [
+    ['Where do the woman and Adam most likely work?', ['At a hotel', 'At a medical clinic', 'At a phone company', 'At a travel agency'], 1, 'They talk about patients and their appointments.'],
+    ['What problem does Adam describe?', ['The phone line is often busy', 'The computers are slow', 'Some staff are sick', 'The office opens late'], 0, '"On Mondays the line is busy all morning, and people give up."'],
+    ['What does Mr. Cole offer?', ['A discount', 'A longer contract', 'A free trial', 'A new telephone'], 2, '"You can try it free for a month before you decide."']],
+  'toeic-700-34': [
+    ['What is the problem?', ['A flight was canceled', 'Too many tickets were sold', 'A suitcase is too heavy', 'A passport has expired'], 1, '"This flight is overbooked": more tickets were sold than there are seats.'],
+    ['What will the woman do tomorrow?', ['Give a talk', 'Visit a client', 'Return home', 'Start a holiday'], 0, '"I\'m giving a talk there at noon tomorrow."'],
+    ['What does the woman mean when she says, "You\'ve talked me into it"?', ['She is tired of talking', 'She wants to speak to a manager', 'She accepts the offer', 'She did not understand'], 2, '"Talk someone into something" means persuade them. She will take the later flight.']],
+  'toeic-700-35': [
+    ['What kind of business is being advertised?', ['An office furniture store', 'A cleaning company', 'A security company', 'A painting company'], 1, '"We\'ve been cleaning offices, clinics and schools."'],
+    ['According to the speaker, what makes the company different?', ['It has the lowest prices', 'It works only at night', 'It is new in the city', 'It trains office staff'], 1, '"Unlike other companies, we work entirely at night."'],
+    ['How can listeners get a discount?', ['By giving the name of a friend', 'By signing a long contract', 'By booking online', 'By calling at night'], 0, 'If a friend recommended the company, "mention their name".']],
+  'toeic-700-36': [
+    ['Look at the graphic. Where are the affected passengers going?', ['Brighton', 'Oxford', 'Cambridge', 'Bristol'], 1, 'The message is for platform two. On the board, that is the train to Oxford.'],
+    ['What is the reason for the change?', ['Bad weather', 'A problem with some doors', 'Work on the track', 'A sick driver'], 1, '"Because of a problem with the doors."'],
+    ['What are passengers advised to do?', ['Get something to drink', 'Buy a new ticket', 'Leave their luggage', 'Take a bus'], 0, 'The café car is closed, so "you may wish to buy drinks before boarding".']],
+  'toeic-700-37': [
+    ["What is today's episode about?", ['Getting a loan', 'Finding customers', 'Hiring employees', 'Making candles'], 1, '"Today\'s topic is finding your first customers." Bank loans were last week\'s topic.'],
+    ['What does the speaker say is surprising about Grace Lin?', ['She has never advertised', 'She works only on weekends', 'She has no employees', 'She sold her company'], 0, '"She has never paid for an advertisement."'],
+    ['How can listeners take part?', ['By calling the studio', 'By joining a class', 'By sending questions online', 'By visiting a shop'], 2, '"Send it through our website."']],
+  'toeic-700-38': [
+    ['Look at the graphic. In which week did the concerts start?', ['Week 1', 'Week 2', 'Week 3', 'Week 4'], 2, 'The quiet week is Week 2. "The following week" is Week 3, when visitors went from 1,400 to 3,200.'],
+    ['Why were there few visitors in one of the weeks?', ['The museum was being repaired', 'The weather was bad', 'It was hard to get there', 'Tickets were more expensive'], 2, '"The bridge was closed and the buses couldn\'t reach us."'],
+    ['Why should listeners talk to Hannah?', ['To work extra evenings', 'To buy concert tickets', 'To report a problem', 'To ask for a day off'], 0, 'Extra people are needed at the ticket desk on concert nights.']],
+  'toeic-700-39': [
+    ['What has changed?', ['The date of an inspection', 'The address of a site', 'The price of a project', 'The name of an inspector'], 0, '"He wants to come on Thursday instead of next Tuesday."'],
+    ['What does the speaker imply when he says, "I\'ve done it many times"?', ['He is tired of inspections', 'He wants a higher salary', 'Laura does not need to come', 'The work will take a long time'], 2, "Laura's Thursday is full, and Victor can show the inspector around without her."],
+    ['What does the speaker ask Laura to send?', ['A building plan', 'A safety document', 'Her calendar', 'A list of workers'], 1, 'He is missing "the new safety certificate" and asks for a copy.']],
 
   // ---- 850+ ----
   'toeic-850-6': [
@@ -216,6 +370,83 @@ addQuestions({
   'toeic-850-19': [
     ['What does the speaker expect the new warehouse to do?', ['Lower prices', 'Speed up deliveries', 'Create more jobs', 'Simplify returns'], 1, 'Delivery time is the biggest complaint, and the warehouse "should take care of it".'],
     ['Look at the graphic. What has the product design team been asked to improve?', ['Delivery time', 'Packaging', 'Price', 'Returns process'], 1, 'The speaker means "the second largest category": packaging, with 27%.'],
-    ['What are the listeners asked to do?', ['Contact some customers', 'Design a new survey', 'Visit the warehouse', 'Write a report'], 0, '"I\'d like each of you to call five customers."']]
+    ['What are the listeners asked to do?', ['Contact some customers', 'Design a new survey', 'Visit the warehouse', 'Write a report'], 0, '"I\'d like each of you to call five customers."']],
+  'toeic-850-20': [
+    [PHOTO, STATEMENTS, 1, 'Coffee is running from the machine into a cup. "Beverage" is a general word for a drink.']],
+  'toeic-850-21': [
+    [PHOTO, STATEMENTS, 2, 'Water is coming from the hose onto the plants. The brick wall is finished, so nobody is laying bricks.']],
+  'toeic-850-22': [
+    [RESPOND, RESPONSES, 1, 'If they are still meeting, there is no decision yet.', [0, 3]],
+    [RESPOND, RESPONSES, 0, 'The response is a question, but it tells you who the speaker believes it was.', [4, 7]],
+    [RESPOND, RESPONSES, 2, 'It suggests that the weather is too bad to work on a roof.', [8, 11]]],
+  'toeic-850-23': [
+    [RESPOND, RESPONSES, 2, 'They exchanged turns, so Priya will present. "Sunny" plays on weather forecasts.', [0, 3]],
+    [RESPOND, RESPONSES, 0, 'The client has to leave for the airport, so a later start is not possible.', [4, 7]],
+    [RESPOND, RESPONSES, 1, 'Having repaired it three times, they no longer think that repairing is worth it.', [8, 11]]],
+  'toeic-850-24': [
+    [RESPOND, RESPONSES, 0, 'The date is in the reminder from accounting.', [0, 3]],
+    [RESPOND, RESPONSES, 2, 'An indirect choice: the listener knows the customer, so they should handle it.', [4, 7]],
+    [RESPOND, RESPONSES, 1, 'It explains why the lease is not signed. "At least" only sounds like "lease".', [8, 11]]],
+  'toeic-850-25': [
+    [RESPOND, RESPONSES, 1, 'The speaker agrees, but with a condition.', [0, 3]],
+    [RESPOND, RESPONSES, 0, 'The time depends on how big the changes are.', [4, 7]],
+    [RESPOND, RESPONSES, 2, "It was probably before they joined, so they don't know.", [8, 11]]],
+  'toeic-850-26': [
+    [RESPOND, RESPONSES, 0, 'If half the people are online, the room is big enough after all.', [0, 3]],
+    [RESPOND, RESPONSES, 1, '"Hold up" means delay. The missing documents are the cause.', [4, 7]],
+    [RESPOND, RESPONSES, 2, 'The food was finished, so the speaker cannot judge it.', [8, 11]],
+    [RESPOND, RESPONSES, 1, 'If Ingrid has already booked a place, there is nothing to choose.', [12, 15]]],
+  'toeic-850-27': [
+    ['What problem are the speakers discussing?', ['An exhibition has sold few tickets', 'Two artworks will not be available', 'A catalog contains a mistake', 'A painting was damaged during shipping'], 1, 'The museum "can\'t lend us the two portraits after all". The damage is to the frames, and it was found before shipping.'],
+    ['Why does the man say, "the portraits are on the cover"?', ['To praise a design', 'To correct the woman', 'To point out a further problem', 'To suggest a title'], 2, 'The catalog is printed on Friday. Without the portraits, the cover must change too.'],
+    ['What will the woman most likely do next?', ['Contact a collector', 'Fly to Vienna', 'Repair some frames', 'Visit a printing company'], 0, '"There\'s only one way to find out" means she will ask the collector in Geneva.']],
+  'toeic-850-28': [
+    ['Look at the graphic. Which supplier do the speakers prefer?', ['Altus', 'Borden', 'Corvane', 'Delmar'], 0, "Borden's minimum order is too big and Delmar takes five weeks. Of Altus and Corvane, Altus is cheaper."],
+    ['What does the woman say about the cheapest offer?', ['The quality is poor', 'The quantity is too large', 'The delivery is too slow', 'The quote has expired'], 1, '"We\'d have nowhere to store them": the minimum order is too high.'],
+    ['What will the man request?', ['New samples', 'A lower price', 'Customer references', 'A signed contract'], 2, '"I\'ll ask their account manager for a couple of references."']],
+  'toeic-850-29': [
+    ['Who most likely is the woman?', ['A journalist', 'A lawyer', 'A recruiter', 'A travel agent'], 0, 'She works for Commerce Weekly and wants an interview for an article.'],
+    ['What does the woman imply when she says, "We go to press on the twelfth"?', ['She has already finished the article', 'The fifteenth will be too late', 'She will travel on that day', 'The magazine has changed its schedule'], 1, 'The executive is away until the fifteenth, three days after the deadline.'],
+    ['What does the man suggest?', ['Interviewing a different person', 'Sending a photographer', 'Waiting for the next issue', 'Reading a company report'], 0, 'He offers the head of human resources, who "designed the policy".']],
+  'toeic-850-30': [
+    ['Look at the graphic. Which phase is the project in now?', ['Phase 1', 'Phase 2', 'Phase 3', 'Phase 4'], 2, 'The pipes were recalled and "the current phase" has stopped: pipes belong to plumbing, phase 3.'],
+    ['What is the woman concerned about?', ['The quality of the paint', 'Who will pay for extra workers', 'The size of the building', 'Safety on the site'], 1, '"At whose expense? We agreed on a fixed price."'],
+    ['What does the woman ask the man for?', ['A written schedule', 'A list of tenants', 'A partial refund', 'A new supplier'], 0, '"Just put the new dates in writing."']],
+  'toeic-850-31': [
+    ['What is the main topic of the conversation?', ['A job opportunity', 'A customer complaint', 'A family vacation', 'A training program'], 0, 'The woman is being considered as director of a new branch.'],
+    ['Why does the man say, "in that year, staff turnover has halved"?', ['To express concern about staffing', 'To encourage the woman', 'To explain a budget cut', 'To ask for an explanation'], 1, 'She doubts her experience. He answers with proof that she is a good manager: fewer people are leaving.'],
+    ['What will the woman receive?', ['A signed contract', 'Some plane tickets', 'Information about relocating', 'A list of candidates'], 2, '"I\'ll have human resources send you the relocation package."']],
+  'toeic-850-32': [
+    ['Look at the graphic. When will the ovens be delivered?', ['Wednesday, 7–9 A.M.', 'Wednesday, 6–8 P.M.', 'Thursday, 7–9 A.M.', 'Thursday, 1–3 P.M.'], 1, 'Mornings are impossible. Of the other two, she takes the sooner one, although it costs more.'],
+    ['What does the man say about the drivers?', ['They may arrive late', 'They will install the ovens', 'They will not carry items inside', 'They must be paid in cash'], 2, '"Our drivers only bring items as far as the door."'],
+    ['What will the woman most likely do?', ['Ask some people for help', 'Cancel the delivery', 'Hire another driver', 'Rent more equipment'], 0, '"I\'ll get my brother and his friends to lend a hand."']],
+  'toeic-850-33': [
+    ['What did testers have trouble with?', ['Logging in', 'Finding a feature', 'Reading small text', 'Loading the app'], 1, '"Nearly a third of them never found the transfer button."'],
+    ['What does the man mention about moving the button?', ['It would require more security checks', 'It is technically impossible', 'It was already attempted', 'It would confuse users'], 0, '"It would mean another round of security checks."'],
+    ['What will the woman tell the marketing team?', ['Testing was canceled', 'A launch might be delayed', 'Customer support needs staff', 'An advertisement should be changed'], 1, '"The date may slip" means it may move to later.']],
+  'toeic-850-34': [
+    ['What have the speakers most likely just finished?', ['A sales meeting', 'A job interview', 'A repair job', 'A training course'], 0, 'They talk about a client, the price and their proposal.'],
+    ['What do the speakers decide to add to a document?', ['A lower price', 'Details about maintenance', 'A list of engineers', 'Photos of some machines'], 1, 'The engineer kept asking about maintenance, so they will write "a full page" on it.'],
+    ['Why does the woman recommend against naming Katya?', ['She is inexperienced', 'She works for the client', 'She will be away', 'She has changed departments'], 2, '"She\'s on leave from next month."']],
+  'toeic-850-35': [
+    ['What did listeners do last month?', ['They recorded details of their meetings', 'They voted for a guest', 'They attended a conference', 'They shortened their working day'], 0, 'They were asked to "keep a diary of every meeting".'],
+    ['According to the speaker, what bothered people most?', ['Meetings that were too long', 'Not knowing why they were needed', 'Invitations that came too late', 'Too many participants'], 1, 'They did not know "why they had been invited". Length mattered "far less" than expected.'],
+    ['What will listeners hear next?', ['An interview', 'A news report', 'An advertisement', 'Some listener questions'], 2, '"But first, a word from our sponsor." The interview comes later.']],
+  'toeic-850-36': [
+    ['What is mentioned about Edmund Hale?', ['He designed railway stations', 'He originally had a different profession', 'He was often late', 'He sold his house to a museum'], 1, '"He was a baker." His clocks hung in railway stations, but he did not design the stations.'],
+    ['What does the speaker imply when she says, "listen for yourselves at eleven"?', ['The tour will finish at eleven', 'A lecture will begin', 'The clocks still work', 'The room should be quiet'], 2, 'It answers the question whether the clocks work: at eleven, visitors will hear them.'],
+    ['Why is part of the house closed?', ['It is being reinforced', 'It is too small for groups', 'It contains private letters', 'It was damaged by rain'], 0, '"The beams are being strengthened." "Reinforced" means made stronger.']],
+  'toeic-850-37': [
+    ['What is the news report mainly about?', ['The enlargement of a port', 'The sale of a shipping company', 'A shortage of fish', 'A change in shipping prices'], 0, 'The council voted "to expand the container port".'],
+    ['What are the fishing associations worried about?', ['Higher harbor fees', 'A loss of fish', 'Competition from larger boats', 'Noise at night'], 1, 'Deeper channels "will drive away the herring". Herring is a kind of fish.'],
+    ['What must happen before construction begins?', ['The mayor must be re-elected', 'More money must be raised', 'A study must be completed', 'A second vote must be held'], 2, 'The approval is "conditional on an independent environmental study".']],
+  'toeic-850-38': [
+    ['Who is the workshop intended for?', ['Actors', 'Accountants', 'Team leaders', 'New employees'], 2, '"I\'m delighted to see so many team leaders here." Actors and accountants are mentioned for other reasons.'],
+    ['Why does the speaker mention being an accountant?', ['To reassure the participants', 'To explain some figures', 'To advertise a service', 'To apologize for a mistake'], 0, '"If I can do this, anyone can": people without acting experience need not worry.'],
+    ['What will participants do at the end?', ['Receive the slides', 'Plan a conversation', 'Evaluate the speaker', 'Change partners'], 1, 'They will write down a conversation they have been avoiding "and set a date for it".']],
+  'toeic-850-39': [
+    ['What does the speaker say about the heating and cooling system?', ['It was replaced last year', 'It is too expensive to replace at the moment', 'It uses less energy than expected', 'It is not working'], 1, 'A replacement "won\'t be affordable before the next financial year".'],
+    ['Look at the graphic. Which category does the speaker want to improve first?', ['Heating and cooling', 'Lighting', 'Computers and servers', 'Elevators'], 1, 'The third largest share is lighting, with 21%. The table is not in order of size. Motion sensors switch off lights.'],
+    ['What does the speaker ask for?', ['A volunteer to accompany some suppliers', 'An estimate from the building manager', 'Ideas for saving money', 'A later meeting date'], 0, '"I\'d like one of you to join them" on Thursday.']]
 });
 }

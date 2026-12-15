@@ -61,10 +61,10 @@ App.deviceVoice = (() => {
   function stop() { if (synth) synth.cancel(); }
 
   // isCurrent() tells whether this playback is still wanted (the learner may have stopped or started another).
-  function speak({ speaker, text }, { speedFactor = 1, isCurrent, onEnd }, retries = 0) {
+  function speak({ speaker, text }, { rate, isCurrent, onEnd }, retries = 0) {
     if (!voices.length) loadVoices();
     if (!voices.length && retries < MAX_VOICE_RETRIES) {
-      setTimeout(() => { if (isCurrent()) speak({ speaker, text }, { speedFactor, isCurrent, onEnd }, retries + 1); }, VOICE_RETRY_MS);
+      setTimeout(() => { if (isCurrent()) speak({ speaker, text }, { rate, isCurrent, onEnd }, retries + 1); }, VOICE_RETRY_MS);
       return;
     }
     const utterance = new SpeechSynthesisUtterance(text);
@@ -72,7 +72,7 @@ App.deviceVoice = (() => {
     if (voice) utterance.voice = voice;
     utterance.lang = voice ? voice.lang : 'en-US';
     utterance.pitch = pitch;
-    utterance.rate = state.rate * speedFactor;
+    utterance.rate = rate;
     utterance.onend = () => { if (isCurrent()) onEnd(); };
     utterance.onerror = e => {
       const wasStopped = e.error === 'interrupted' || e.error === 'canceled';
