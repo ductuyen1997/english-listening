@@ -1,11 +1,18 @@
 // TOEIC — comprehension questions for "Answer questions" mode.
-// Format: lessonId: [[question, [options], correct option index, why], ...]
+// Format: lessonId: [[question, [options], correct option index, why, [first, last]], ...]
+// [first, last] is optional: the sentences (counted from 0) to play with the question's own play button.
+{
+// As in the real test, the options of Parts 1 and 2 are only spoken, never printed.
+const PHOTO = 'Look at the photo. Which statement describes it?';
+const STATEMENTS = ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'];
+const RESPOND = 'Listen to the question, then choose the best response.';
+const RESPONSES = ['Response 1', 'Response 2', 'Response 3'];
 addQuestions({
   // ---- 500+ ----
   'toeic-500-5': [
-    ['Look at the photo. Which statement describes it?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 1, 'She is typing on a laptop. The cup is only on the desk.']],
+    [PHOTO, STATEMENTS, 1, 'She is typing on a laptop. The cup is only on the desk.']],
   'toeic-500-8': [
-    ['Look at the photo. Which statement describes it?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 2, 'He is carrying a stack of boxes. The steps are there, but nobody is sitting on them.']],
+    [PHOTO, STATEMENTS, 2, 'He is carrying a stack of boxes. The steps are there, but nobody is sitting on them.']],
   'toeic-500-9': [
     ['How does the second speaker want the coffee?', ['Black', 'With a little milk', 'With sugar', 'They don\'t want coffee'], 1, '"Yes, please, with a little milk."'],
     ['How often does the shuttle bus run?', ['Every five minutes', 'Every fifty minutes', 'Every fifteen minutes', 'Twice a day'], 2, '"Every fifteen minutes." Fifteen and fifty sound alike: listen for the stress on -TEEN.'],
@@ -38,12 +45,44 @@ addQuestions({
     ['Which train is delayed?', ['The 8:15 to Boston', 'The 8:50 to Boston', 'The 8:15 from Boston', 'The 9:15 to Boston'], 0, '"The 8:15 train to Boston is delayed."'],
     ['When is the train expected?', ['In about ten minutes', 'In about twenty minutes', 'In an hour', 'Tomorrow'], 1, '"In about twenty minutes."'],
     ['What caused the delay?', ['Bad weather', 'A signal problem', 'A broken train', 'Too many passengers'], 1, '"Because of a signal problem near Central Station."']],
+  'toeic-500-11': [
+    [PHOTO, STATEMENTS, 3, 'Both men are sitting at a table. The glasses and the window are only in the background.']],
+  'toeic-500-12': [
+    [PHOTO, STATEMENTS, 0, 'She is holding an open book. The flowers and the shelves are there, but she is not touching them.']],
+  'toeic-500-13': [
+    [RESPOND, RESPONSES, 1, '"Where" asks for a place: "Across from the post office."', [0, 3]],
+    [RESPOND, RESPONSES, 2, '"When" asks for a time: "Tomorrow afternoon." "By air mail" answers "how".', [4, 7]],
+    [RESPOND, RESPONSES, 0, '"Who" asks for a person: "Ms. Rivera is." "In room twelve" answers "where".', [8, 11]]],
+  'toeic-500-14': [
+    [RESPOND, RESPONSES, 0, '"Sure" accepts the request. The other two only repeat the idea of a table.', [0, 3]],
+    [RESPOND, RESPONSES, 1, '"Yes, I sent it last night" means it is finished. "Reporter" only sounds like "report".', [4, 7]],
+    [RESPOND, RESPONSES, 2, '"I\'d love to" accepts the invitation.', [8, 11]]],
+  'toeic-500-15': [
+    [RESPOND, RESPONSES, 0, '"How much" asks for a price: "forty dollars".', [0, 3]],
+    [RESPOND, RESPONSES, 2, 'A choice between two drinks: "Coffee would be great."', [4, 7]],
+    [RESPOND, RESPONSES, 1, 'The elevator is broken, so the solution is to take the stairs.', [8, 11]]],
+  'toeic-500-16': [
+    ['Where most likely are the speakers?', ['At a hotel', 'At an airport', 'At a bus station', 'At a post office'], 1, 'They talk about a flight that landed and a missing suitcase. The hotel is where the bag will be sent.'],
+    ['What happened to the woman\'s suitcase?', ['It was damaged', 'It was stolen', 'It was put on a later flight', 'Another passenger took it'], 2, '"Your bag was put on a later flight."'],
+    ['What does the man ask the woman to do?', ['Complete a form', 'Show her passport', 'Come back at six', 'Call the airline'], 0, '"Please fill out this form with your phone number."']],
+  'toeic-500-17': [
+    ['Where does the man most likely work?', ['At a bus company', 'At a car repair shop', 'At a car rental office', 'At a parking garage'], 1, 'He changed the tires and found a problem with the brakes.'],
+    ['What does the man say about the brakes?', ['They are brand new', 'They should be fixed soon', 'They cost eight dollars', 'They will take two days to fix'], 1, '"You should fix it soon." It will cost eighty dollars, not eight.'],
+    ['How will the woman go to work tomorrow?', ['By car', 'By bus', 'By taxi', 'On foot'], 1, '"I\'ll take the bus to work tomorrow, then."']],
+  'toeic-500-18': [
+    ['Where is the announcement being made?', ['At a bakery', 'At a supermarket', 'At a library', 'At a bank'], 1, '"Attention, shoppers." Bread and cakes are only some of the things it sells.'],
+    ['What is half price this evening?', ['Baked goods', 'Shopping bags', 'Drinks', 'Membership cards'], 0, '"All bread and cakes are half price." "Baked goods" is another way to say it.'],
+    ['What will be different tomorrow?', ['The store will be closed', 'The store will open earlier', 'Prices will go up', 'A new store will open'], 1, '"We will open at eight, one hour earlier than usual."']],
+  'toeic-500-19': [
+    ['Look at the graphic. Which class will be held at 11:00?', ['Welcome', 'Computer skills', 'Customer service', 'Safety'], 3, 'Customer service moves to one o\'clock, and safety "will take its place before lunch".'],
+    ['Why was the schedule changed?', ['A room is not available', 'A teacher will be late', 'A computer is broken', 'Lunch will be early'], 1, '"Mr. Lopez is stuck in traffic."'],
+    ['What are the listeners asked to do?', ['Pay for lunch', 'Turn off their phones', 'Write their names on a list', 'Move to the cafeteria'], 2, '"Please write your name on the list by the door."']],
 
   // ---- 700+ ----
   'toeic-700-8': [
-    ['Look at the photo. Which statement describes it?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 1, 'The man is gesturing toward the projector screen. He is alone, so nobody is leaving.']],
+    [PHOTO, STATEMENTS, 1, 'The man is gesturing toward the projector screen. He is alone, so nobody is leaving.']],
   'toeic-700-9': [
-    ['Look at the photo. Which statement describes it?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 0, 'No people are visible, so any statement with people or "is being" + action is wrong.']],
+    [PHOTO, STATEMENTS, 0, 'No people are visible, so any statement with people or "is being" + action is wrong.']],
   'toeic-700-3': [
     ['Why wasn\'t the shipment delivered?', ['The truck broke down', 'There was a problem with customs paperwork', 'The address was wrong', 'It was never ordered'], 1, '"A problem with the customs paperwork."'],
     ['Who will probably take over the Henderson account?', ['Henderson', 'Lisa', 'The first speaker', 'A new hire'], 1, '"Probably Lisa, since she\'s worked with them before."'],
@@ -76,12 +115,44 @@ addQuestions({
     ['Who is Maria?', ['A factory worker', 'The tour guide', 'The factory owner', 'A visitor'], 1, '"I\'m Maria, and I\'ll be your guide today."'],
     ['What must visitors wear?', ['Helmets and boots', 'Hairnets and gloves', 'Masks', 'Name badges'], 1, '"Please wear the hairnets and gloves."'],
     ['What will visitors receive at the end?', ['A discount coupon', 'A free sample box', 'A certificate', 'A recipe book'], 1, '"You\'ll each receive a free sample box."']],
+  'toeic-700-11': [
+    [PHOTO, STATEMENTS, 2, 'One bicycle is standing next to a building. There are no people, so "is riding" and "is being filled" are wrong.']],
+  'toeic-700-12': [
+    [PHOTO, STATEMENTS, 3, 'The three workers are walking the same way. They are wearing their helmets, not taking them off.']],
+  'toeic-700-13': [
+    [RESPOND, RESPONSES, 0, 'They had lunch together, so they have met. "Account" only sounds like "accountant".', [0, 3]],
+    [RESPOND, RESPONSES, 1, '"How do I" asks for a method: fill out the form.', [4, 7]],
+    [RESPOND, RESPONSES, 2, 'The statement describes a problem, and the response offers a solution.', [8, 11]]],
+  'toeic-700-14': [
+    [RESPOND, RESPONSES, 2, '"Either one is fine" accepts both choices.', [0, 3]],
+    [RESPOND, RESPONSES, 0, 'An indirect answer: "I have to finish the budget first" means "maybe, if I finish in time".', [4, 7]],
+    [RESPOND, RESPONSES, 1, '"Didn\'t you get the email?" suggests that the date is in the email.', [8, 11]]],
+  'toeic-700-15': [
+    [RESPOND, RESPONSES, 1, '"For a staff training event" gives the reason. "Close" and "clothes" only sound like "closed".', [0, 3]],
+    [RESPOND, RESPONSES, 2, '"Minutes" are meeting notes, and they are not ready yet.', [4, 7]],
+    [RESPOND, RESPONSES, 0, '"Who" asks for a person: Kevin.', [8, 11]]],
+  'toeic-700-16': [
+    ['Where do the speakers most likely work?', ['At an airline', 'At an online store', 'At a software company', 'At a fitness center'], 1, 'They discuss orders, running shoes in stock and their website.'],
+    ['What does the man mean when he says, "The spring sale really took off"?', ['The sale has ended', 'The sale was very successful', 'The sale was cancelled', 'The sale started late'], 1, 'So many orders came in that the running shoes are sold out.'],
+    ['What does the man suggest?', ['Offering free shipping', 'Extending the sale', 'Hiring a programmer', 'Raising prices'], 0, '"Why don\'t we offer them free shipping on their next order?"']],
+  'toeic-700-17': [
+    ['What is the woman organizing?', ['A seminar', 'A job interview', 'A wedding', 'A concert'], 0, '"I\'d like to rent a room for a seminar."'],
+    ['Look at the graphic. Which room will the woman rent?', ['Rose', 'Lily', 'Maple', 'Oak'], 2, 'The room for twenty (Lily) would be tight, so she takes "one size up": Maple, with 35 seats.'],
+    ['What will the woman do this afternoon?', ['Visit the building', 'Pay a deposit', 'Call the guests', 'Borrow a projector'], 1, 'She needs to pay a deposit: "I\'ll transfer the money this afternoon."']],
+  'toeic-700-18': [
+    ['What is causing the delays?', ['A car accident', 'A sports event', 'Road repairs', 'A broken traffic light'], 2, '"Crews are repaving two lanes." The stadium is only used to describe the place.'],
+    ['Why was the work not finished on time?', ['The weather was bad', 'Some workers were sick', 'Materials arrived late', 'The plans changed'], 0, '"Heavy rain slowed things down."'],
+    ['What will the listeners hear next?', ['An interview', 'Some music', 'A weather forecast', 'Business news'], 2, '"The weather forecast is coming up next."']],
+  'toeic-700-19': [
+    ['What is the speaker announcing?', ['A change in pay', 'A new scheduling tool', 'A new manager', 'Longer opening hours'], 1, '"We\'ll be using a new app to schedule your shifts."'],
+    ['What does the speaker imply when he says, "it takes about a minute"?', ['The meeting will be short', 'The app is easy to use', 'The download is slow', 'He is in a hurry'], 1, 'He compares it with the old system, which people found complicated.'],
+    ['What are the listeners asked to do before Friday?', ['Install an app', 'Choose their holidays', 'Call human resources', 'Return their uniforms'], 0, '"Please download it before Friday."']],
 
   // ---- 850+ ----
   'toeic-850-6': [
-    ['Look at the photo. Which statement describes it?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 0, '"has been propped" describes a state; no one is in the picture, so actions are wrong, and the shelves are full.']],
+    [PHOTO, STATEMENTS, 0, '"has been propped" describes a state; no one is in the picture, so actions are wrong, and the shelves are full.']],
   'toeic-850-8': [
-    ['Look at the photo. Which statement describes it?', ['Statement 1', 'Statement 2', 'Statement 3', 'Statement 4'], 1, 'A forklift is a vehicle: the correct answer uses a general word for it. The boxes are neatly stacked, not scattered.']],
+    [PHOTO, STATEMENTS, 1, 'A forklift is a vehicle: the correct answer uses a general word for it. The boxes are neatly stacked, not scattered.']],
   'toeic-850-9': [
     ['What does "Marketing hasn\'t finished their estimates yet" suggest?', ['Send the proposal now', 'Wait for the final numbers', 'Marketing will send it', 'The proposal is cancelled'], 1, 'Indirect answer: the numbers are not ready, so wait.'],
     ['Did the new printer arrive?', ['No, it was delayed', 'Yes, but it is not set up yet', 'Yes, and it is working', 'It was returned'], 1, '"It\'s still in the box" = it arrived but has not been unpacked.'],
@@ -113,5 +184,38 @@ addQuestions({
   'toeic-850-4': [
     ['What is the announcement about?', ['A new office', 'A merger with Northgate Logistics', 'Job cuts', 'A new manager'], 1, '"We\'ve reached an agreement to merge with Northgate Logistics."'],
     ['What must happen before the deal is final?', ['A staff vote', 'Approval from regulators', 'A new contract', 'Payment'], 1, '"Pending approval from regulators."'],
-    ['What are employees encouraged to do?', ['Apply for new roles', 'Attend question-and-answer sessions', 'Contact Northgate', 'Read a report'], 1, '"I\'d encourage everyone to attend" the Q&A sessions next week.']]
+    ['What are employees encouraged to do?', ['Apply for new roles', 'Attend question-and-answer sessions', 'Contact Northgate', 'Read a report'], 1, '"I\'d encourage everyone to attend" the Q&A sessions next week.']],
+  'toeic-850-11': [
+    [PHOTO, STATEMENTS, 2, 'Four lamps hang above the counter. The man is wearing his apron, not hanging it up, and the plates are neatly stacked.']],
+  'toeic-850-12': [
+    [PHOTO, STATEMENTS, 3, 'There is sauce and a jar on the table. No one is in the picture, so nobody is painting or clearing dishes.']],
+  'toeic-850-13': [
+    [RESPOND, RESPONSES, 1, 'It corrects the date: the audit is now at the end of the month.', [0, 3]],
+    [RESPOND, RESPONSES, 0, 'The speaker doesn\'t know and suggests who to ask. "Permitted" only sounds like "permits".', [4, 7]],
+    [RESPOND, RESPONSES, 2, 'It offers a solution to the problem with the attachment.', [8, 11]]],
+  'toeic-850-14': [
+    [RESPOND, RESPONSES, 0, 'A higher rent is an indirect way of saying "let\'s look for another space".', [0, 3]],
+    [RESPOND, RESPONSES, 2, 'It suggests where to find the answer: in the report.', [4, 7]],
+    [RESPOND, RESPONSES, 1, 'It can\'t be announced until the board approves it.', [8, 11]]],
+  'toeic-850-15': [
+    [RESPOND, RESPONSES, 2, '"How come" means "why": the reason is a job fair.', [0, 3]],
+    [RESPOND, RESPONSES, 1, '"Not with our current budget" = no, we can\'t afford it.', [4, 7]],
+    [RESPOND, RESPONSES, 0, '"I have a few minutes now" agrees to the request.', [8, 11]]],
+  'toeic-850-16': [
+    ['What problem do the men mention?', ['The floor was damaged', 'Some lights have not arrived', 'An electrician is sick', 'An inspection was failed'], 1, '"The light fixtures are being held up at customs." The inspection has not happened yet.'],
+    ['Why does the woman say, "I\'ve already sent out two hundred invitations"?', ['To ask for help with the guests', 'To show that the date cannot be changed', 'To explain a high cost', 'To invite the men to the event'], 1, 'The men say the inspection must wait; she makes clear that the opening cannot.'],
+    ['What will one of the men send the woman?', ['A cost estimate', 'A floor plan', 'A guest list', 'A safety report'], 0, '"I can email you a formal estimate within the hour."']],
+  'toeic-850-17': [
+    ['Why is the woman calling?', ['To report a technical problem', 'To discuss renewing a contract', 'To apply for a job', 'To order more software'], 1, '"Our contract with you is up for renewal next month."'],
+    ['What is the woman\'s concern about the current plan?', ['It is hard to use', 'It costs too much for the number of users', 'It has too little storage', 'It ends too soon'], 1, 'They are reviewing costs, "and only half the team uses the software".'],
+    ['What does the woman say she will do?', ['Consult a colleague', 'Visit the man\'s office', 'Delete some projects', 'Train her team'], 0, '"I\'ll run it by our finance director."']],
+  'toeic-850-18': [
+    ['What is the purpose of the talk?', ['To introduce a speaker', 'To present an award', 'To open a factory', 'To advertise a book'], 0, '"It\'s my pleasure to introduce tonight\'s keynote speaker."'],
+    ['What does ClearStream make?', ['Garage doors', 'Water filters', 'Bridges', 'Electronic books'], 1, '"Its low-cost water filters are now used in more than thirty countries."'],
+    ['What will happen after the speech?', ['Dinner will be served', 'A film will be shown', 'Dr. Osei will sign books', 'Questions will be answered'], 2, '"She\'ll be signing copies of her new book in the foyer."']],
+  'toeic-850-19': [
+    ['What does the speaker expect the new warehouse to do?', ['Lower prices', 'Speed up deliveries', 'Create more jobs', 'Simplify returns'], 1, 'Delivery time is the biggest complaint, and the warehouse "should take care of it".'],
+    ['Look at the graphic. What has the product design team been asked to improve?', ['Delivery time', 'Packaging', 'Price', 'Returns process'], 1, 'The speaker means "the second largest category": packaging, with 27%.'],
+    ['What are the listeners asked to do?', ['Contact some customers', 'Design a new survey', 'Visit the warehouse', 'Write a report'], 0, '"I\'d like each of you to call five customers."']]
 });
+}

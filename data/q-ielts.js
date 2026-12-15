@@ -1,53 +1,18 @@
 // IELTS — comprehension questions for "Answer questions" mode.
 // Multiple choice: [question, [options], correct option index, why]
 // Gap fill (type the answer): [question with ___, 'answer|other accepted answer', why]
+// Matching and plan labelling: multiple-choice questions that share one options list. A shared list keeps its order.
+{
+const PLAN_A_TO_F = ['A', 'B', 'C', 'D', 'E', 'F'];
+const PLAN_A_TO_H = [...PLAN_A_TO_F, 'G', 'H'];
+// The last option of each list is never right, as in the real test, where there are more options than questions.
+const HOTEL_ACTIVITIES = ['It must be booked in advance', 'It is free', 'It is not suitable for young children', 'It has been moved to another place', 'It has been cancelled'];
+const VALLEY_WALKS = ['It has the best views', 'It is partly closed', 'It is suitable for wheelchair users', 'It passes a historic building', 'It takes the longest time'];
+const ESSAY_SOURCES = ['It contains useful figures', 'It is biased', 'It is out of date', 'It is difficult to understand', 'It is too short'];
+const GRANT_RESULTS = ['It did better than expected', 'It ran out of money', 'Its purpose changed', 'It was delayed by a legal problem', 'It attracted too few people'];
+const PRODUCT_FAILURES = ['It was too expensive', 'People misunderstood what it could do', 'It was not well advertised', 'The technology was not ready', 'It was badly designed'];
+const TRIP_STUDENTS = ['Ben', 'The woman', 'Both students'];
 addQuestions({
-  // ---- 5.0+ ----
-  'ielts-5-1': [
-    ['Room type: a ___ room', 'double', '"I\'d like to book a double room."'],
-    ['Length of stay: ___ nights', 'three|3', '"For three nights."'],
-    ['Surname: ___', 'Morgan', '"It\'s Morgan."'],
-    ['Arrival date: ___ March', '15th|15|fifteenth', '"On the fifteenth of March."']],
-  'ielts-5-2': [
-    ['Address: ___ Park Road', '42|forty-two', '"I\'ve just moved to 42 Park Road."'],
-    ['Late fee: ___ pence a day per book', '20|twenty', '"Twenty pence a day for each book."'],
-    ['Maximum number of books: ___', '8|eight', '"Up to eight."'],
-    ['Loan period: ___ weeks', '3|three', '"For three weeks at a time."']],
-  'ielts-5-3': [
-    ['Start date: ___ October', '2nd|2|second', '"It starts on the second of October."'],
-    ['Length of course: ___ weeks', '10|ten', '"Runs for ten weeks."'],
-    ['Day of classes: ___', 'Tuesday|Tuesdays', '"Every Tuesday."'],
-    ['What does the school offer about cameras?', ['Cameras are sold at a discount', 'Students can borrow one for the first few lessons', 'Students must bring their own', 'Phones can be used instead'], 1, '"We can lend you one for the first few lessons."']],
-  'ielts-5-4': [
-    ['Date of party: ___ June', '23rd|23|twenty-third|twenty third', '"On the twenty-third of June."'],
-    ['Number of guests: about ___', '30|thirty', '"About thirty, including some children."'],
-    ['Room hire: £___', '100|one hundred|a hundred', '"The room costs a hundred pounds to hire."'],
-    ['Set menu: £___ per person', '25|twenty-five|twenty five', '"Twenty-five pounds per person."']],
-  'ielts-5-5': [
-    ['Where is the space gallery?', ['On the ground floor', 'On the top floor', 'In the main hall', 'Outside'], 1, '"The space gallery is on the top floor."'],
-    ['Why is the dinosaur exhibition closed?', ['It is being refurbished', 'It moved to another museum', 'There are too many visitors', 'It is only open at weekends'], 0, '"Closed this week while it is being refurbished."'],
-    ['Guided tours last about ___ minutes', '45|forty-five|forty five', '"They last about forty-five minutes."']],
-  'ielts-5-6': [
-    ['The sports centre opens on ___ September', '1st|1|first', '"Opens to the public on the first of September."'],
-    ['When can the climbing wall be used?', ['Any time', 'Weekend mornings', 'Supervised sessions on weekday evenings', 'Only by members of a club'], 2, '"Only during supervised sessions on weekday evenings."'],
-    ['To collect a membership card you must show proof of ___', 'address', '"You will need to show proof of address."']],
-  'ielts-5-7': [
-    ['What is provided in halls of residence?', ['Cleaning', 'Meals', 'Parking', 'Laundry'], 1, '"Meals are provided in a shared dining room."'],
-    ['What is true about self-catering flats?', ['They are more expensive', 'They are cheaper but have fewer places', 'They are only for second-year students', 'They include meals'], 1, '"Cheaper but has fewer places available."'],
-    ['Applications close on ___ July', '31st|31|thirty-first|thirty first', '"Applications close on the thirty-first of July."']],
-  'ielts-5-8': [
-    ['When is the presentation?', ['Monday', 'Wednesday', 'Friday', 'Next week'], 2, '"Our presentation is on Friday."'],
-    ['What will the second student talk about?', ['The main problems', 'The introduction and history, and the solutions', 'Only the solutions', 'The slides'], 1, 'B does the introduction and history, then finishes with the solutions.'],
-    ['Maximum number of slides: ___', '10|ten', '"The tutor said ten slides at most."']],
-  'ielts-5-9': [
-    ['What did the second student think of the first book?', ['It was easy', 'It was quite difficult', 'It was boring', 'They haven\'t opened it'], 1, '"It was quite difficult."'],
-    ['Why is the second book easier?', ['It is shorter', 'It has lots of examples', 'It has pictures', 'It is newer'], 1, '"It has lots of examples."'],
-    ['What will the second student do?', ['Stop reading', 'Read the second book first', 'Ask the tutor for help', 'Read a summary'], 1, '"Maybe I\'ll read that one first."']],
-  'ielts-5-10': [
-    ['The first bicycles had no ___', 'pedals', '"They had no pedals."'],
-    ['How did riders move the first bicycles?', ['With pedals', 'By pushing with their feet', 'With a chain', 'Using horses'], 1, '"Riders pushed them along the ground with their feet."'],
-    ['Where were pedals added later?', ['To the back wheel', 'To the front wheel', 'To the frame', 'To the seat'], 1, '"Pedals were added to the front wheel."']],
-
   // ---- 6.0+ ----
   'ielts-6-4': [
     ['Number of bedrooms: ___', '2|two', '"The two-bedroom flat on Mill Lane."'],
@@ -92,6 +57,62 @@ addQuestions({
     ['Coral reefs support around ___ of all marine species', 'a quarter|quarter|25%|twenty-five percent|one quarter', '"Around a quarter of all marine species."'],
     ['What happens during bleaching?', ['Corals die immediately', 'Corals expel their algae and turn white', 'Algae grow over the coral', 'The water becomes white'], 1, '"Corals expel the algae that live inside them and turn white."'],
     ['What are scientists trying?', ['Cooling the ocean', 'Breeding heat-resistant corals', 'Moving reefs to deeper water', 'Painting corals'], 1, '"Breeding heat-resistant corals."']],
+  'ielts-6-11': [
+    ['Type of course: ___', 'Thai', '"Let\'s go for the Thai one." She has already done Italian.'],
+    ['Day of the class: ___', 'Wednesday|Wednesdays|Wednesday evening', '"Wednesday\'s perfect." She works on Saturdays.'],
+    ['Start date: ___ May', '18th|18|eighteenth', 'The Wednesday group "begins on the eighteenth". The 14th is the Saturday group.'],
+    ['Cost: £___', '135|one hundred and thirty-five|a hundred and thirty-five', '"A hundred and thirty-five pounds."'],
+    ['Student should bring: an ___', 'apron', '"Just an apron."'],
+    ['Surname: ___', 'Whitby', '"W-H-I-T-B-Y."']],
+  'ielts-6-12': [
+    ['Moving from: 27 ___ Road', 'Chestnut', '"It\'s 27 Chestnut Road."'],
+    ['Postcode: ___', 'BT4 7QL|BT47QL', '"The postcode is BT4 7QL."'],
+    ['Large item: a ___', 'piano', '"I have a piano, so you\'ll need at least three people."'],
+    ['Extra charge: £___', '60|sixty', '"An extra charge of sixty pounds for the piano."'],
+    ['Moving date: the ___', '29th|29|twenty-ninth', 'The thirtieth is fully booked: "The twenty-ninth is free, though."'],
+    ['Customer must provide: a ___ space for the van', 'parking', '"Please make sure there\'s a parking space outside."']],
+  'ielts-6-13': [
+    ['Look at the plan. Where is the farm shop?', PLAN_A_TO_F, 4, 'Next to the entrance, on the left: E.'],
+    ['Look at the plan. Where are the lambs?', PLAN_A_TO_F, 1, 'To the right of the barn: B.'],
+    ['Look at the plan. Where is the café?', PLAN_A_TO_F, 2, 'It used to be beside the barn, but now it is to the left of the pond: C.'],
+    ['Look at the plan. Where do the tractor rides leave from?', PLAN_A_TO_F, 3, 'On the other side of the pond, opposite the café: D.'],
+    ['Tractor rides leave every ___ minutes', '30|thirty', '"They go every half hour."'],
+    ['Why is the picnic area closed?', ['It is being repaired', 'The ground is too wet', 'There are too many visitors', 'Animals are using it'], 1, '"Because the ground is too wet."']],
+  'ielts-6-14': [
+    ['What is said about the boat trip?', HOTEL_ACTIVITIES, 0, '"You need to put your name down tonight" = book in advance.'],
+    ['What is said about the cookery demonstration?', HOTEL_ACTIVITIES, 3, 'It moves from the garden to the dining room because of the rain.'],
+    ['What is said about the guided walk?', HOTEL_ACTIVITIES, 2, '"Please leave children under twelve with our childcare team."'],
+    ['What is said about the film?', HOTEL_ACTIVITIES, 1, '"You don\'t have to pay for that one."'],
+    ['On Sunday, breakfast finishes at ___', '10:30|10.30|ten thirty|half past ten', '"Until ten thirty on Sunday."'],
+    ['Beach towels are available from ___', 'reception|the reception', '"Ask at reception rather than taking the ones from your room."']],
+  'ielts-6-15': [
+    ['Why do the students decide not to go to the beach?', ['It is too far away', 'Too many other groups will be there', 'The weather will be bad', 'They went there last time'], 1, '"The tutor said too many groups are going there."'],
+    ['What will they measure?', ['The temperature of the water', 'The depth of the water', 'The speed of the water', 'The colour of the water'], 2, '"Let\'s measure how fast the water moves."'],
+    ['Who will borrow the equipment?', TRIP_STUDENTS, 0, 'She asks "Can you borrow the equipment?" and Ben says "Sure."'],
+    ['Who will draw the map?', TRIP_STUDENTS, 1, 'Ben asks her, because he "did it last time". She says "No problem."'],
+    ['Who will write the introduction?', TRIP_STUDENTS, 2, '"Shall we write that together?" "Good idea."'],
+    ['The students will meet on ___', 'Thursday', '"Let\'s meet on Thursday."']],
+  'ielts-6-16': [
+    ['How did Omar spend most of his time at the museum?', ['Working in the office', 'Dealing with visitors', 'Writing reports', 'Taking photographs'], 1, '"I spent most of my time with visitors."'],
+    ['What did Omar find most difficult?', ['The long hours', 'Speaking to large groups', 'Working with his manager', 'Travelling to work'], 1, '"It was speaking in front of big groups." He had expected the hours to be the problem.'],
+    ['What helped Omar to improve?', ['Practising with a colleague', 'Taking a course', 'Watching other guides', 'Reading about the museum'], 0, '"My manager suggested practising with a colleague first."'],
+    ['What does the tutor say about the report?', ['It is too long', 'It should be organised by topic', 'It needs more dates', 'It is not clear'], 1, '"You need to organise it by topic instead of by date."'],
+    ['To use photographs, Omar needs ___ from the museum', 'permission', '"Only if you have permission from the museum."'],
+    ['Deadline: the ___', '20th|20|twentieth', '"The deadline is the twentieth."']],
+  'ielts-6-17': [
+    ['The first chocolate drinks were often mixed with ___', 'chilli|chili|chillies', '"It was bitter, and often mixed with chilli."'],
+    ['Cocoa beans were also used as ___', 'money|currency', '"They were also used as money."'],
+    ['In Spain, people added honey and ___', 'sugar', '"People began to add honey and sugar."'],
+    ['In 1828 an inventor found a way to remove the ___ from the beans', 'fat', '"A way to press the fat out of the beans."'],
+    ['The result was a ___ that was cheaper and easier to mix', 'powder', '"The result was a powder."'],
+    ['A major problem for farmers today is plant ___', 'disease|diseases', '"One of the biggest problems for farmers is plant disease."']],
+  'ielts-6-18': [
+    ['Most vertical farms do not use any ___', 'soil', '"Most systems use no soil at all."'],
+    ['They can use up to ___ percent less water', '95|ninety-five', '"Up to ninety-five percent less."'],
+    ['Farmers do not need ___ because few insects get in', 'pesticides|pesticide', '"Farmers don\'t need pesticides."'],
+    ['The main disadvantage is the cost of ___', 'electricity', '"The biggest disadvantage is the cost of electricity."'],
+    ['A typical crop is ___', 'lettuce', '"Leafy vegetables such as lettuce."'],
+    ['Why is wheat not usually grown in this way?', ['It needs too much light', 'It is too tall', 'It needs soil', 'Nobody wants to buy it'], 0, '"Crops like wheat need far more light."']],
 
   // ---- 7.0+ ----
   'ielts-7-7': [
@@ -133,5 +154,148 @@ addQuestions({
   'ielts-7-4': [
     ['What is a nudge?', ['A law that bans a choice', 'A small change in how choices are presented', 'A financial reward', 'A tax'], 1, 'A change in presentation that influences behaviour "without restricting options".'],
     ['What happens when employees are enrolled in pensions automatically?', ['Most opt out', 'Participation increases dramatically', 'Nothing changes', 'It becomes illegal'], 1, '"Participation increases dramatically, even though people are free to opt out."'],
-    ['What do critics question?', ['Whether nudges work', 'Whether it is ethical for governments to steer people', 'The cost of nudges', 'The research methods'], 1, '"Whether it is ethical for governments to steer people in this way."']]
+    ['What do critics question?', ['Whether nudges work', 'Whether it is ethical for governments to steer people', 'The cost of nudges', 'The research methods'], 1, '"Whether it is ethical for governments to steer people in this way."']],
+  'ielts-7-11': [
+    ['Surname: ___', 'Marlowe', '"M-A-R-L-O-W-E."'],
+    ['Date of accident: ___ October', '6th|6|sixth', '"Late on Monday night, the sixth of October."'],
+    ['Witness: a security ___', 'guard', '"A security guard did."'],
+    ['Damage: back door and one of the ___', 'lights|light', '"The back door won\'t close, and one of the lights is broken." The mirror was fine.'],
+    ['Send photographs and repair estimate within ___ days', '14|fourteen', '"Within fourteen days."'],
+    ['What is the advantage of using the company\'s garage?', ['The repair is faster', 'The customer saves £200', 'The customer gets a replacement car', 'No photographs are needed'], 1, '"You won\'t have to pay the first two hundred pounds."']],
+  'ielts-7-12': [
+    ['Vacancy: assistant in the ___ section', 'plant|plants', '"We\'re still looking for someone in the plant section." The café job is filled.'],
+    ['Sunday hours: 10 a.m. to ___ p.m.', '4|four|4:00', '"Ten to four on Sundays."'],
+    ['Starting pay: £___ an hour', '11.40|11:40|eleven pounds forty|eleven forty', '"It starts at eleven pounds forty an hour." Twelve pounds is the pay after three months.'],
+    ['Applicants must have a driving ___', 'licence|license', '"You must have a driving licence."'],
+    ['Staff must buy their own ___', 'boots', '"You\'d need to buy your own boots." The jacket and shirt are provided.'],
+    ['The referee should be a former ___', 'employer|boss', '"A former employer rather than a friend."']],
+  'ielts-7-13': [
+    ['Look at the plan. Where will the gallery be?', PLAN_A_TO_F, 0, 'In the north-west corner: A.'],
+    ['Look at the plan. Where will the café be?', PLAN_A_TO_F, 3, '"Directly east of the courtyard": D. The north-west corner was the old plan.'],
+    ['Look at the plan. Where will the pottery studio be?', PLAN_A_TO_F, 4, 'In the south-west corner: E.'],
+    ['Look at the plan. Where will the bookshop be?', PLAN_A_TO_F, 2, 'Between the studio (E) and the gallery (A): C.'],
+    ['The courtyard will have a glass ___', 'roof', '"The courtyard in the middle will be given a glass roof."'],
+    ['Who is paying for most of the work?', ['Private donors', 'The city council', 'The theatre company', 'Visitors'], 1, '"Most of the money has come from the city council."']],
+  'ielts-7-14': [
+    ['What is said about the Mill Path?', VALLEY_WALKS, 2, 'It is flat and smooth: "the one I\'d suggest for anyone using a wheelchair".'],
+    ['What is said about the Ridge Walk?', VALLEY_WALKS, 0, 'You can see right across to the coast, "which none of the others can match".'],
+    ['What is said about the Forest Loop?', VALLEY_WALKS, 1, '"Storm damage has shut the northern section until June."'],
+    ['What is said about the Abbey Trail?', VALLEY_WALKS, 3, 'It passes the ruins of a twelfth-century church. It is shorter than people think.'],
+    ['Visitors can get a free ___ at the car park', 'map', '"Where you can pick up a free map."'],
+    ['Damage to paths should be reported by ___', 'email|e-mail', '"By email rather than by phone."']],
+  'ielts-7-15': [
+    ['What have the students noticed about most customers?', ['They shop alone', 'They turn right when they enter', 'They pay by card', 'They ask for help'], 1, '"Nearly everyone turns right when they come in."'],
+    ['What surprised Tom?', ['How few people used a list', 'How long people stayed', 'How much people spent', 'How busy the shop was'], 0, '"What surprised me was how few of them used a shopping list."'],
+    ['What problem did the students have?', ['They were not allowed to film', 'Customers complained', 'Their notes were lost', 'The manager was away'], 0, '"The store manager won\'t let us film."'],
+    ['What is the tutor worried about?', ['The notes are not accurate', 'The customers may not be typical', 'The project is too long', 'The shop is too small'], 1, 'They have only been there on weekday mornings, so the customers might not be typical.'],
+    ['What does the tutor advise them to do next?', ['Visit the shop at the weekend', 'Find another shop', 'Write the conclusion', 'Buy a better camera'], 0, '"Go back on a Saturday before you draw any conclusions."'],
+    ['What does the tutor think about interviewing customers?', ['It is essential', 'It should be done another time', 'It is not allowed', 'It should replace the notes'], 1, '"I\'d leave that for a later project."']],
+  'ielts-7-16': [
+    ['What do the students say about the book by Harris?', ESSAY_SOURCES, 2, '"It was written before social media even existed."'],
+    ['What do the students say about the government report?', ESSAY_SOURCES, 0, '"The tables at the back give exactly the figures we need."'],
+    ['What do the students say about the journal article?', ESSAY_SOURCES, 3, 'She read every paragraph three times because of the technical terms.'],
+    ['What do the students say about the blog?', ESSAY_SOURCES, 1, '"It\'s completely one-sided."'],
+    ['What will the main argument of the essay be?', ['Advertising to children should be banned', 'Advertising needs stricter rules', 'Advertising is harmless', 'Social media should be free of advertising'], 1, 'A ban is "too extreme", so they argue for stricter rules.'],
+    ['Why does Jack agree to this argument?', ['It is easier to defend', 'It is more original', 'The tutor suggested it', 'It needs fewer sources'], 0, '"Yes, that\'s easier to defend."']],
+  'ielts-7-17': [
+    ['Before the 1950s, goods were packed in sacks, barrels and wooden ___', 'crates|crate', '"In sacks, barrels and wooden crates."'],
+    ['___ was a constant problem in the ports', 'theft', '"Theft was a constant problem in the ports."'],
+    ['Malcolm McLean owned a ___ company', 'trucking|truck', '"The owner of a trucking company."'],
+    ['The cost of loading a ton of cargo fell to ___ cents', '16|sixteen', '"From almost six dollars to just sixteen cents."'],
+    ['The system worked because of a standard ___', 'size', '"Agreement on a standard size."'],
+    ['Many older ports declined because the ___ was not deep enough', 'water', '"Because the water was not deep enough for the new ships."']],
+  'ielts-7-18': [
+    ['A language is endangered when ___ no longer learn it at home', 'children', '"When children no longer learn it at home."'],
+    ['Parents often want better ___ prospects for their children', 'job', '"They believe it offers better job prospects."'],
+    ['When a language dies, local ___ is lost', 'knowledge', '"A great deal of local knowledge disappears with the language."'],
+    ['For example, the names and medical uses of ___', 'plants|many plants', 'Many plants "have names and medical uses that were never written down".'],
+    ['What were "language nests"?', ['Online courses for adults', 'Nurseries where older speakers cared for children', 'Recordings of old stories', 'Villages where only one language was allowed'], 1, '"Nurseries known as language nests, where older speakers looked after young children."'],
+    ['Apps are useful for learning ___, but cannot replace conversation', 'vocabulary', '"Apps make it easy to learn vocabulary."']],
+
+  // ---- 8.0+ ----
+  'ielts-8-1': [
+    ['Name on agreement: ___', 'Keane', '"Keane, K-E-A-N-E."'],
+    ['Flat number: ___', '40|forty', '"It was fourteen, but we\'ve since moved upstairs to number forty."'],
+    ['Likely cause of the problem: the ___', 'pump', '"That sounds like the pump rather than the boiler."'],
+    ['Engineer will come on Friday at ___', '3:15|3.15|quarter past three|three fifteen', '"The latest slot I have is quarter past three."'],
+    ['Before the visit: clear the ___', 'cupboard', '"Just clear the cupboard so that he can get to the boiler."'],
+    ['Charge for a missed appointment: £___', '35|thirty-five', '"A fee of thirty-five pounds." The repair itself is free.']],
+  'ielts-8-2': [
+    ['Occasion: a ___ dinner', 'retirement', '"I\'m organising a retirement dinner."'],
+    ['Date: ___ October', '16th|16|sixteenth', 'The second is gone and they are closed on the ninth: "The sixteenth it is, then."'],
+    ['Room: the ___ Room', 'Garden', 'The Library only seats fifty, and there may be fifty-four guests.'],
+    ['One guest is allergic to ___', 'nuts|nut', '"One has a serious nut allergy."'],
+    ['Guests may not bring ___', 'candles|candle', '"What we don\'t allow is candles." A cake is fine.'],
+    ['Deposit: ___ percent', '20|twenty', '"With a deposit of twenty percent."']],
+  'ielts-8-3': [
+    ['Participants must complete a ___ every morning', 'diary', '"A short diary that you fill in at home."'],
+    ['No coffee after ___ before each night in the laboratory', 'midday|noon|12|12 o\'clock', '"Give it up from midday before each night here."'],
+    ['Bonus for completing the study: £___', '30|thirty', '"A bonus of thirty if you complete all three." Forty pounds is the payment per night.'],
+    ['Participants may bring their own ___', 'pillow', '"Your own pillow, if you like."'],
+    ['Results will be available in ___', 'February', '"Not until the whole study finishes, in February."'],
+    ['First step: complete a health ___', 'questionnaire', '"I\'ll email you a health questionnaire now."']],
+  'ielts-8-4': [
+    ['Look at the plan. Where is the herb garden?', PLAN_A_TO_H, 5, 'West of the fountain: F.'],
+    ['Look at the plan. Where is the sculpture lawn?', PLAN_A_TO_H, 3, 'Between the fountain and the Palm House: D.'],
+    ['Look at the plan. Where is the alpine house?', PLAN_A_TO_H, 4, 'It has been rebuilt to the east of the lawn: E.'],
+    ['Look at the plan. Where is the education centre?', PLAN_A_TO_H, 1, 'Where the alpine house used to be, in the far north-east corner: B.'],
+    ['Look at the plan. Where is the tea room?', PLAN_A_TO_H, 7, 'In the opposite corner (south-west), next to the main gate: H.'],
+    ['What are visitors to the Palm House advised to do?', ['Book in advance', 'Leave their coats outside', 'Arrive before midday', 'Bring some water'], 1, 'It is kept at twenty-eight degrees, "so you may want to leave your coats in the lockers".']],
+  'ielts-8-5': [
+    ['What happened to the Repair Café?', GRANT_RESULTS, 2, 'It was meant to teach repairs but "has quietly become a social club".'],
+    ['What happened to the Canal Clean-up?', GRANT_RESULTS, 0, 'They hoped for two tonnes and "pulled out nearly five".'],
+    ['What happened to the Skate Park?', GRANT_RESULTS, 3, '"A dispute over who owns the land has only just been settled in court."'],
+    ['What happened to the Memory Project?', GRANT_RESULTS, 1, '"The budget was gone by August."'],
+    ['What has the Fund learned?', ['Large grants work best', 'Small grants given early are more useful', 'Fewer projects should be supported', 'Projects need professional staff'], 1, '"Small sums given early do more good than large ones given late."'],
+    ['The Fund would especially like applications about ___ in the villages', 'transport|transportation', '"Groups working on transport in the villages."']],
+  'ielts-8-6': [
+    ['The scheme will start with ___ bikes', '300|three hundred', '"Three hundred electric bikes." The council had promised double that.'],
+    ['The first ___ minutes are free', '20|twenty', '"The first twenty minutes cost nothing."'],
+    ['What did most people complain about in the trial?', ['The quality of the bikes', 'Being charged after they thought the trip was over', 'Problems with the phone app', 'The number of stands'], 1, '"Being billed for journeys people thought they\'d finished."'],
+    ['What is said about helmets?', ['They are required by law', 'They are advised but not provided', 'They can be hired for a small fee', 'They are only for under-eighteens'], 1, 'They "aren\'t supplied", but the organisers "strongly recommend" them.'],
+    ['To show that a bike is damaged, turn its ___ backwards', 'saddle|seat', '"Turn the saddle round to face backwards."'],
+    ['Where will the scheme be extended first?', ['To the city centre', 'To the university campus', 'To the railway station', 'To the suburbs'], 1, '"To the university campus before any other district."']],
+  'ielts-8-7': [
+    ['What is Nadia worried about?', ['They have not read enough', 'Their question is too general', 'Their deadline is too early', 'Their topic is not original'], 1, '"I\'m beginning to wonder whether our question is too broad."'],
+    ['Why did Luke want to study output?', ['It is easy to measure', 'It matters most to companies', 'The tutor suggested it', 'It has been neglected'], 0, '"Since it\'s the easiest to measure."'],
+    ['According to Nadia, what is the weakness of existing studies?', ['They are out of date', 'They cover too short a time', 'They ignore workers\' health', 'They use too few people'], 1, '"Nearly all the studies last an hour or less."'],
+    ['What is the tutor\'s criticism of their method?', ['There are too many participants', 'All participants work for one company', 'The participants are not paid', 'The participants know the aim'], 1, 'The results "may reflect that company rather than offices in general".'],
+    ['What will the students probably do?', ['Include another company', 'Change the topic', 'Interview the managers', 'Reduce the number of participants'], 0, '"Could we add a second firm?" "That would go a long way towards solving it."'],
+    ['What should they do with the section on office design?', ['Make it longer', 'Remove it', 'Move it to the beginning', 'Rewrite it'], 1, '"Do cut the section on office design. It\'s well written, but it belongs in another essay."']],
+  'ielts-8-8': [
+    ['Why did the electric scooter fail?', PRODUCT_FAILURES, 3, 'The batteries were not ready: "They should have waited three years." The figures do not support the price theory.'],
+    ['Why did the video phone fail?', PRODUCT_FAILURES, 0, '"It just cost as much as a small car."'],
+    ['Why did the smart fridge fail?', PRODUCT_FAILURES, 1, '"Most buyers thought it could order food by itself. It couldn\'t."'],
+    ['Why did the folding keyboard fail?', PRODUCT_FAILURES, 2, '"Hardly anyone knew it was on the market."'],
+    ['How will the students begin their presentation?', ['With a list of mistakes', 'By disagreeing with their textbook', 'By showing an advert', 'With a question for the tutor'], 1, 'Their finding is "the opposite of what our textbook claims. Let\'s open with that."'],
+    ['How will they end it?', ['With a summary', 'With an activity for the class', 'With a short film', 'With a new product of their own'], 1, '"What if we ask the class to work out how to save one of the products?"']],
+  'ielts-8-9': [
+    ['Which part of the chapter did Daniel expect to be weak?', ['The interviews', 'The introduction', 'The maps', 'The conclusion'], 0, '"I was convinced the interviews had let it down."'],
+    ['What is the tutor\'s main criticism?', ['The section on costs is too technical', 'Official figures are accepted without question', 'There are too many interviews', 'The topic is too local'], 1, '"You present the council\'s figures as if they were beyond question."'],
+    ['The council\'s figures do not include ___', 'maintenance|maintenance costs', '"They leave out maintenance."'],
+    ['The engineers\' reports are kept in the city ___', 'archive|archives', '"They\'re in the city archive, not online."'],
+    ['How should Daniel change the conclusion?', ['Make it shorter', 'State his opinion more confidently', 'Add more statistics', 'Include other views'], 1, 'It is "timid": "You\'ve earned the right to say what you think, so say it."'],
+    ['Daniel should decide on the ___ last', 'title', '"Leave the title until last."']],
+  'ielts-8-10': [
+    ['Boredom can be seen as a failure of ___', 'attention', '"A failure of attention", not "a lack of things to do".'],
+    ['Like ___, it is a signal that something must change', 'pain', '"It works rather like pain."'],
+    ['In a 2014 study, people could give themselves an electric ___', 'shock', '"A button that gave them a mild electric shock."'],
+    ['Some critics say that the ___ was too small', 'sample', '"Some have objected that the sample was small."'],
+    ['In another experiment, people copied ___ before a creative task', 'numbers|telephone numbers|phone numbers', '"Copying numbers from a telephone directory."'],
+    ['A wandering mind can make unexpected ___', 'connections|connection', '"Wandering leads to unexpected connections."']],
+  'ielts-8-11': [
+    ['The Romans transported volcanic ___ over long distances', 'ash', '"Volcanic ash, which the Romans transported over great distances."'],
+    ['In seawater it forms ___, which make the structure stronger', 'crystals|crystal', '"It forms crystals that actually strengthen the structure."'],
+    ['White lumps were once blamed on careless ___', 'mixing', '"Previously written off as a sign of careless mixing."'],
+    ['When water enters a crack, lumps of ___ dissolve and fill it', 'lime', '"Small white lumps of lime."'],
+    ['Roman concrete is unsuitable for skyscrapers because it contains no ___', 'steel', '"It contains no steel, so it would be useless for a skyscraper."'],
+    ['Where is it most likely to be used today?', ['In sea defences', 'In private houses', 'In road surfaces', 'In temporary buildings'], 0, '"The likeliest applications are sea defences."']],
+  'ielts-8-12': [
+    ['The direction that a bird flies in is ___', 'inherited|genetic', '"The direction of the journey, it seems, is inherited."'],
+    ['By day, birds use the sun and an internal ___', 'clock', '"Correcting for its movement with an internal clock."'],
+    ['In one experiment, birds were raised in a ___', 'planetarium', '"Birds raised in a planetarium."'],
+    ['Birds may detect the magnetic field with a protein in the ___', 'eye|eyes', '"A protein in the eye."'],
+    ['Birds can be confused by electronic ___ in cities', 'noise', '"Electronic noise in cities has been shown to confuse them."'],
+    ['Collisions can be reduced by switching off the ___ in tall buildings', 'lights|light', '"Simply switching off the lights in tall buildings."']]
 });
+}

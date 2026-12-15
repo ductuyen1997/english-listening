@@ -1,0 +1,150 @@
+// Starts the app and connects clicks, keys and typing to the other files.
+//
+// Where things are (each file adds one object to App; index.html loads them in this order):
+//   dom            page helpers and icons
+//   catalog        courses, lessons and questions from data/*.js (read only)
+//   store          saved state and the open lesson
+//   progress       results, percentages, next lesson
+//   text           comparing typed text with the right answer
+//   recordings     pre-recorded MP3s        device-voice   text-to-speech fallback
+//   player         playback                 progress-view  course tabs and lesson list
+//   dictation      "Write what you hear"    quiz           "Answer questions"
+//   lesson-view    the open lesson          menu           phone menu
+//   offline        saving for offline use   sync           progress across devices
+// These are plain scripts rather than ES modules so that index.html also works when opened straight from disk.
+'use strict';
+
+(() => {
+  const { $ } = App.dom;
+  const { find } = App.catalog;
+  const { state, save, lessonIdFromUrl, currentLevel, selectLesson } = App.store;
+  const { lessonToStart, nextLesson } = App.progress;
+  const { player, dictation, quiz, lessonView, progressView, menu, offline, sync, deviceVoice } = App;
+
+  /* ---------- actions ---------- */
+  function openLesson(id) {
+    if (!find(id)) return;
+    player.stop();
+    selectLesson(id);
+    save();
+    if (lessonIdFromUrl() !== id) {
+      try { history.replaceState(null, '', '#' + id); } catch (e) { location.hash = id; }
+    }
+    progressView.render();
+    lessonView.render();
+  }
+  const scrollToLesson = () => $('lesson').scrollIntoView({ block: 'start' });
+
+  function openCourse(courseId) {
+    state.topic = courseId;
+    openLesson(lessonToStart(currentLevel()).id);
+  }
+  function openLevel(levelIndex) {
+    state.level[state.topic] = levelIndex;
+    openLesson(lessonToStart(currentLevel()).id);
+  }
+  function openFromList(lessonId) {
+    openLesson(lessonId);
+    menu.close();
+    scrollToLesson();
+  }
+  function openNextLesson() {
+    openLesson(nextLesson(state.lesson).id);
+    scrollToLesson();
+  }
+
+  // After a lesson gets a new score: save it, send it to other devices and update what depends on it.
+  function onScored() {
+    save();
+    sync.push();
+    lessonView.renderMode(); // tips appear once the questions are checked
+    progressView.render();
+  }
+  const checkSentence = i => { if (dictation.checkSentence(i)) onScored(); };
+  const checkAllSentences = () => { if (dictation.checkAll()) onScored(); };
+  const checkQuiz = () => { if (quiz.check()) onScored(); };
+
+  function restartDictation() {
+    player.stop();
+    dictation.clearDrafts();
+    lessonView.render();
+  }
+  function restartQuiz() {
+    quiz.render();
+    lessonView.renderMode();
+  }
+  function chooseMode(mode) {
+    state.mode = mode;
+    save();
+    lessonView.renderMode();
+  }
+
+  /* ---------- buttons ---------- */
+  // Buttons that are always on the page, by id.
+  const BUTTONS_BY_ID = {
+    burger: menu.toggle,
+    navclose: menu.close,
+    play: player.toggleAll,
+    check: checkAllSentences,
+    reset: restartDictation,
+    next: openNextLesson,
+    qcheck: checkQuiz,
+    qreset: restartQuiz,
+    qnext: openNextLesson,
+  };
+  // Buttons drawn from data, by their data-* attribute. Each action gets the attribute's value.
+  const BUTTONS_BY_DATA = {
+    topic: openCourse,
+    level: index => openLevel(Number(index)),
+    lesson: openFromList,
+    mode: chooseMode,
+    seg: index => player.playSentence(Number(index)),
+    range: range => player.playRange(...range.split('-').map(Number)), // 'first-last'
+    tip: index => player.playTip(Number(index)),
+    chk: index => checkSentence(Number(index)),
+  };
+  document.addEventListener('click', e => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    if (BUTTONS_BY_ID[button.id]) { BUTTONS_BY_ID[button.id](); return; }
+    const key = Object.keys(BUTTONS_BY_DATA).find(name => name in button.dataset);
+    if (key) BUTTONS_BY_DATA[key](button.dataset[key]);
+  });
+
+  /* ---------- typing and other input ---------- */
+  // isComposing: Enter is also used to pick a word in some keyboards (e.g. Vietnamese, Japanese).
+  const isEnter = e => e.key === 'Enter' && !e.isComposing;
+
+  $('qs').addEventListener('keydown', e => {
+    if (!e.target.dataset.q || !isEnter(e)) return;
+    e.preventDefault();
+    checkQuiz();
+  });
+  $('dict').addEventListener('input', e => {
+    const index = e.target.dataset.i;
+    if (index) dictation.saveDraft(Number(index), e.target.value);
+  });
+  // Enter = check the sentence, Ctrl/⌘ + Enter = replay it, Shift + Enter = new line.
+  $('dict').addEventListener('keydown', e => {
+    const index = e.target.dataset.i;
+    if (!index || !isEnter(e)) return;
+    const isReplay = e.ctrlKey || e.metaKey;
+    if (!isReplay && e.shiftKey) return;
+    e.preventDefault();
+    if (isReplay) player.playSentence(Number(index));
+    else checkSentence(Number(index));
+  });
+  $('rate').addEventListener('change', e => player.setSpeed(Number(e.target.value)));
+  addEventListener('hashchange', () => {
+    const id = lessonIdFromUrl();
+    if (id !== state.lesson) openLesson(id); // ignores unknown ids
+  });
+
+  /* ---------- start ---------- */
+  progressView.render();
+  lessonView.render();
+  menu.init();
+  deviceVoice.init();
+  offline.init();
+  sync.init(progressView.render);
+})();
