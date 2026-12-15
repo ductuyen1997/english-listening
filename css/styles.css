@@ -179,6 +179,9 @@ section.box h3{font-size:22px;margin-bottom:12px}
 .btn.ghost{background:none;border:2px solid var(--line);color:var(--mut)}
 .acts.checked .btn.first{background:var(--soft);color:var(--ink)}
 .hint{font-size:13px;color:var(--mut)}
+/* instructions that differ between touch screens and computers with a keyboard */
+.for-touch{display:none}
+@media(hover:none) and (pointer:coarse){.for-touch{display:inline}.for-keyboard{display:none}}
 .score{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center;border-radius:18px;padding:18px 20px;background:var(--soft)}
 .score b{font-size:56px;line-height:1;font-weight:800}
 .score p{margin:0}
