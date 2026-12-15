@@ -3,7 +3,7 @@
 // These values are not secret: access is controlled by firebase/firestore.rules.
 'use strict';
 
-const firebaseConfig = {
+App.firebaseConfig = {
     apiKey: "AIzaSyBmC6YGpn2tBiLQ2y3ygaNeZ5cmfmVJf84",
     authDomain: "englishlistening-ce085.firebaseapp.com",
     projectId: "englishlistening-ce085",
