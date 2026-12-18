@@ -1,4 +1,5 @@
 // Signing in with Google or Facebook (Firebase), so that progress follows the learner to other devices.
+// Draws the account part of the profile page (profile.js) and the name on the button at the top.
 // Optional: everything works without an account. Setup: firebase/SETUP.md.
 'use strict';
 
@@ -7,7 +8,7 @@ App.account = (() => {
   const { state, save, savedOwner, clearResults } = App.store;
   const { sync } = App;
 
-  // About 115 KB, so it is only downloaded when the learner opens the account window or is signed in.
+  // About 115 KB, so it is only downloaded when the learner opens the profile page or is signed in.
   const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/';
 
   const PROVIDERS = {
@@ -33,6 +34,7 @@ App.account = (() => {
   let user = null;         // the signed-in learner
   let isBusy = false;      // an action is running: buttons are disabled
   let isDeleting = false;  // asking whether to delete the account
+  let isRenaming = false;  // changing the name
   let message = '';
   let onUserChange = () => {};
 
@@ -127,7 +129,6 @@ App.account = (() => {
     save();
     await firebase.authSdk.signOut(firebase.auth);
     onUserChange();
-    $('accountbox').close();
   });
 
   // Firebase only deletes an account shortly after signing in, so the learner confirms by signing in again.
@@ -149,7 +150,21 @@ App.account = (() => {
     message = 'Your account was deleted. Your results are still on this device.';
   });
 
-  /* ---------- the account window ---------- */
+  // The name shown at the top and on this page. Google or Facebook gives the first one.
+  const MAX_NAME_LENGTH = 40;
+  function saveName() {
+    const name = $('newname').value.trim().replace(/\s+/g, ' '); // read before run() redraws the form
+    run(async () => {
+      if (!name || name.length > MAX_NAME_LENGTH) {
+        message = `Please enter a name of up to ${MAX_NAME_LENGTH} letters.`;
+        return;
+      }
+      await firebase.authSdk.updateProfile(user, { displayName: name });
+      isRenaming = false;
+    });
+  }
+
+  /* ---------- the account part of the profile page ---------- */
   function signInHtml() {
     const buttons = App.signInWith.map(key =>
       `<button class="provider" data-signin="${key}"${firebase && !isBusy ? '' : ' disabled'}>${PROVIDERS[key].icon}Continue with ${PROVIDERS[key].name}</button>`);
@@ -157,6 +172,20 @@ App.account = (() => {
       <p>Sign in to keep your scores and continue on another phone or computer. Results already on this device are added to your account.</p>
       <div class="providers">${buttons.join('')}</div>`;
   }
+  function nameHtml(disabled) {
+    if (!isRenaming) {
+      return `<div class="pname"><h2>${escapeHtml(user.displayName || 'Your account')}</h2>
+        <button class="mini" data-account="rename"${disabled}>Change name</button></div>`;
+    }
+    return `<form class="pname" data-account-form="saveName"><label for="newname">Your name</label>
+      <input class="gap" id="newname" maxlength="${MAX_NAME_LENGTH}" autocomplete="name" value="${escapeHtml(user.displayName || '')}">
+      <div class="acts"><button class="btn"${disabled}>Save</button><button class="btn ghost" type="button" data-account="stopRename"${disabled}>Cancel</button></div></form>`;
+  }
+  const providerName = () => {
+    const key = Object.keys(PROVIDERS).find(name => PROVIDERS[name].id === (user.providerData[0] || {}).providerId);
+    return key ? PROVIDERS[key].name : 'your account';
+  };
+  const memberSince = () => new Date(user.metadata.creationTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
   function userHtml() {
     const disabled = isBusy ? ' disabled' : '';
     if (isDeleting) {
@@ -165,8 +194,8 @@ App.account = (() => {
         <div class="acts"><button class="btn danger" data-account="delete"${disabled}>Delete my account</button>
           <button class="btn ghost" data-account="keep"${disabled}>Cancel</button></div>`;
     }
-    return `<h2>${escapeHtml(user.displayName || 'Your account')}</h2>
-      ${user.email ? `<p>${escapeHtml(user.email)}</p>` : ''}
+    return `${nameHtml(disabled)}
+      <p>${user.email ? `${escapeHtml(user.email)} · ` : ''}Signed in with ${providerName()} · Joined ${memberSince()}</p>
       <p class="syncstate">${sync.isSaved() ? '✓ Your progress is saved to your account.' : 'Your latest results are saved on this device. They will be added to your account when you are online.'}</p>
       <div class="acts"><button class="btn" data-account="signOut"${disabled}>Sign out</button>
         <button class="btn ghost" data-account="askDelete"${disabled}>Delete account</button></div>`;
@@ -177,52 +206,61 @@ App.account = (() => {
 
   function render() {
     const name = user && (user.displayName || user.email || 'Account');
-    $('account').textContent = name ? name.split(/[\s@]/)[0] : state.owner && !firebase ? 'Account' : 'Sign in';
-    $('account').setAttribute('aria-label', name ? `Account: ${name}` : 'Sign in');
+    $('profilebtn').textContent = name ? name.split(/[\s@]/)[0] : state.owner && !firebase ? 'Profile' : 'Sign in';
+    $('profilebtn').setAttribute('aria-label', name ? `Profile: ${name}` : 'Profile and sign-in');
     $('accountbody').innerHTML = `${user ? userHtml() : state.owner && !firebase && !navigator.onLine ? offlineHtml() : signInHtml()}
       <p class="msg" role="status">${escapeHtml(message)}</p>
-      <p class="hint"><a href="privacy.html" target="_blank" rel="noopener">What is saved, and your privacy</a></p>`;
+      <p class="hint"><a href="privacy.html" target="_blank" rel="noopener">What is saved, and your privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms of service</a></p>`;
+    App.profile.render(); // e.g. "This device" depends on being signed in
   }
 
-  function open() {
-    isDeleting = false;
+  // When the profile page opens.
+  function prepare() {
+    if (!isAvailable()) return;
+    isDeleting = isRenaming = false;
     message = '';
     render();
-    $('accountbox').showModal();
     // Loaded before a sign-in button is clicked: browsers only allow the pop-up right after a click.
     load().then(render, () => {
-      message = 'Sign-in could not be loaded. Check your internet and open this window again.';
+      message = 'Sign-in could not be loaded. Check your internet and open this page again.';
       render();
     });
     if (user && !sync.isSaved()) syncNow();
   }
-  function setDeleting(value) {
-    isDeleting = value;
+  function set(changes) {
+    ({ isDeleting = isDeleting, isRenaming = isRenaming } = changes);
+    message = '';
     render();
+    if (isRenaming) $('newname').focus();
   }
   const ACTIONS = {
-    open, signOut,
-    close: () => $('accountbox').close(),
-    askDelete: () => setDeleting(true),
-    keep: () => setDeleting(false),
+    signOut, saveName,
+    askDelete: () => set({ isDeleting: true }),
+    keep: () => set({ isDeleting: false }),
     delete: deleteAccount,
+    rename: () => set({ isRenaming: true }),
+    stopRename: () => set({ isRenaming: false }),
   };
   const act = action => ACTIONS[action]();
 
   // whenUserChanges() is called when the results on the device were replaced: another learner signed in, or out.
+  // Sign-in only works on a website, with a Firebase project set up (js/firebase-config.js).
+  const isAvailable = () => !!App.firebaseConfig && /^https?:$/.test(location.protocol) && !window.claude;
+
   function init(whenUserChanges) {
-    const isWebsite = /^https?:$/.test(location.protocol);
-    if (!App.firebaseConfig || !isWebsite || window.claude) return;
+    if (!isAvailable()) return;
     onUserChange = whenUserChanges;
-    $('account').hidden = false;
+    $('accountbody').hidden = false;
     render();
-    // Click outside the window closes it.
-    $('accountbox').addEventListener('click', e => { if (e.target === $('accountbox')) $('accountbox').close(); });
+    $('accountbody').addEventListener('submit', e => {
+      e.preventDefault();
+      act(e.target.dataset.accountForm);
+    });
     if (!state.owner) return;
     const reconnect = () => load().catch(() => {});
     reconnect();
     addEventListener('online', reconnect);
   }
 
-  return { init, act, signIn };
+  return { init, act, signIn, prepare, isAvailable };
 })();

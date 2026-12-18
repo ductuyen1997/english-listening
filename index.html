@@ -8,6 +8,8 @@
 <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <meta name="theme-color" content="#2440ff">
+<!-- Light or dark, as chosen on the profile page: applied before anything is drawn (see js/profile.js) -->
+<script>try { const t = JSON.parse(localStorage.getItem('nghe.v1')).theme; if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Listening">
@@ -30,7 +32,7 @@
         <h1>English listening practice</h1>
         <div class="sub">Listen sentence by sentence, then write what you hear or answer exam-style questions.</div>
       </div>
-      <button class="accountbtn" id="account" data-account="open" aria-haspopup="dialog" hidden></button>
+      <button class="accountbtn" id="profilebtn" data-profile="open" hidden>Profile</button>
     </div>
     <nav class="topics" id="topics" aria-label="Topics"></nav>
   </div>
@@ -43,6 +45,7 @@
       <div class="navhead"><b>Lessons</b>
         <button id="navclose" aria-label="Close the lessons menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
+      <button class="wordcard" id="wordcard" data-vocab="open" hidden></button>
       <div>
         <div class="lab">Target level</div>
         <div class="lvls" id="levels"></div>
@@ -126,14 +129,24 @@
 
     <!-- Mock test: drawn by js/mock.js in place of the lesson -->
     <section class="mock" id="mock" aria-label="Mock test" hidden></section>
+
+    <!-- Word of the day (#word): js/vocab.js -->
+    <section class="wpage" id="wordpage" aria-label="Word of the day" hidden>
+      <button class="mini back" data-vocab="close">← Back to lessons</button>
+      <div id="wordbody"></div>
+    </section>
+
+    <!-- Profile page (#profile): js/profile.js, with the account part drawn by js/account.js -->
+    <section class="profile" id="profile" aria-labelledby="ptitle" hidden>
+      <button class="mini back" data-profile="close">← Back to lessons</button>
+      <h2 id="ptitle">Profile</h2>
+      <div class="pcard" id="accountbody" hidden></div>
+      <div class="pcard" id="pprogress"></div>
+      <div class="pcard" id="psettings"></div>
+      <div class="pcard" id="pdevice"></div>
+    </section>
   </main>
 </div>
-<!-- Account window: drawn by js/account.js -->
-<dialog class="accountbox" id="accountbox" aria-label="Account">
-  <button class="accountclose" data-account="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <div id="accountbody"></div>
-</dialog>
-
 <!-- Lessons and questions -->
 <script src="data/courses.js"></script>
 <script src="data/toeic-500.js"></script>
@@ -152,6 +165,7 @@
 <script src="data/q-ielts.js"></script>
 <script src="data/q-it.js"></script>
 <script src="data/q-sales.js"></script>
+<script src="data/vocab.js"></script>
 <script src="audio/manifest.js"></script>
 <!-- App code: the order matters, see js/main.js for what each file does. New files also go in SHELL in sw.js. -->
 <script src="js/dom.js"></script>
@@ -173,6 +187,8 @@
 <script src="js/sync.js"></script>
 <script src="js/firebase-config.js"></script>
 <script src="js/account.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/vocab.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

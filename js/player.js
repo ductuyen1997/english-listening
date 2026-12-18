@@ -12,7 +12,7 @@ App.player = (() => {
   const audio = new Audio();
   audio.preload = 'auto';
 
-  // What is playing: { mode: 'all' | 'sentence' | 'tip' | 'exam', index: sentence index or null }, or null.
+  // What is playing: { mode: 'all' | 'sentence' | 'tip' | 'exam' | 'other', index: sentence index or null }, or null.
   let playing = null;
   // Goes up whenever playback starts or stops, so late callbacks of an earlier playback are ignored.
   let session = 0;
@@ -98,6 +98,11 @@ App.player = (() => {
     setPlaying({ mode: 'tip', index: null });
     playItems([recordings.tip(currentLesson(), index)], { deviceSpeed: TIP_SPEED });
   }
+  // Any recordings, e.g. the word of the day (vocab.js): items as made by recordings.sentence().
+  function playAny(items) {
+    setPlaying({ mode: 'other', index: null });
+    playItems(items);
+  }
   // Mock test: part of any lesson, at normal speed.
   function playExam(lesson, first, last, onFinish) {
     const items = lesson.seg.map((_, i) => recordings.sentence(lesson, i)).slice(first, last + 1);
@@ -111,5 +116,5 @@ App.player = (() => {
     audio.playbackRate = rate;
   }
 
-  return { render, stop, toggleAll, playRange, playSentence, playTip, playExam, setSpeed };
+  return { render, stop, toggleAll, playRange, playSentence, playTip, playExam, setSpeed, playItems: playAny };
 })();

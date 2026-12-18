@@ -10,7 +10,8 @@ App.offline = (() => {
   const CACHE_NAME = 'listening-v2'; // keep in step with CACHE in sw.js
   const PARALLEL_DOWNLOADS = 6;
 
-  const allFiles = () => [...allClipUrls(), ...allLessons().filter(l => l.photo).map(l => l.photo.src)];
+  const photos = () => [...allLessons().filter(l => l.photo), ...(window.VOCAB || [])].filter(item => item.photo).map(item => item.photo.src);
+  const allFiles = () => [...allClipUrls(), ...photos()];
   const absoluteUrl = file => new URL(file, location.href).href;
 
   async function findMissingFiles(cache) {

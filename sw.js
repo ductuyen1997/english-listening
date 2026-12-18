@@ -7,18 +7,18 @@ const CACHE = 'listening-v2';
 
 // Everything the app needs to start offline: list here every file that index.html loads.
 const SHELL = [
-  './', 'index.html', 'privacy.html', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'css/styles.css',
+  './', 'index.html', 'privacy.html', 'terms.html', 'manifest.webmanifest', 'icons/apple-touch-icon.png', 'css/styles.css',
   // App code
   'js/dom.js', 'js/catalog.js', 'js/store.js', 'js/progress.js', 'js/text.js', 'js/recordings.js', 'js/device-voice.js',
   'js/player.js', 'js/progress-view.js', 'js/questions.js', 'js/dictation.js', 'js/quiz.js', 'js/lesson-view.js', 'js/mock.js', 'js/menu.js',
-  'js/offline.js', 'js/sync.js', 'js/firebase-config.js', 'js/account.js', 'js/main.js',
+  'js/offline.js', 'js/sync.js', 'js/firebase-config.js', 'js/account.js', 'js/profile.js', 'js/vocab.js', 'js/main.js',
   // Lessons, questions and the list of recordings
   'data/courses.js',
   'data/toeic-500.js', 'data/toeic-700.js', 'data/toeic-850.js',
   'data/ielts-6.js', 'data/ielts-7.js', 'data/ielts-8.js',
   'data/it-b1.js', 'data/it-b2.js', 'data/it-c1.js',
   'data/sales-b1.js', 'data/sales-b2.js', 'data/sales-c1.js',
-  'data/q-toeic.js', 'data/q-ielts.js', 'data/q-it.js', 'data/q-sales.js',
+  'data/q-toeic.js', 'data/q-ielts.js', 'data/q-it.js', 'data/q-sales.js', 'data/vocab.js',
   'audio/manifest.js',
 ];
 

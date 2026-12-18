@@ -17,6 +17,7 @@ App.store = (() => {
     quiz: {},       // lesson id -> questions result { best, tries, at }
     mock: {},       // 'course id/level id' -> mock test result { best, tries, at }
     drafts: {},     // lesson id -> sentences typed so far
+    theme: null,    // 'light' or 'dark'; null = same as the device (see profile.js)
     owner: null,    // account id of the learner these results belong to (see account.js), null without an account
   };
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pre-record every lesson sentence and listening-tip phrase as MP3 files.
+"""Pre-record every lesson sentence, listening-tip phrase and word of the day as MP3 files.
 
 Usage (from the project folder):
     python3 -m venv .venv && .venv/bin/pip install edge-tts
@@ -169,6 +169,8 @@ const fs=require('fs');global.window=global;
 const html=fs.readFileSync('index.html','utf8');
 for (const f of html.match(/data\/[\w-]+\.js/g)) eval(fs.readFileSync(f,'utf8'));
 const out=[];for(const c of COURSES)for(const lv of c.levels)for(const l of lv.lessons)out.push({id:l.id,seg:l.seg,tips:l.tips});
+// Word of the day: the word and its example, read like a lesson's two sentences (see asLesson() in js/vocab.js).
+for(const v of window.VOCAB||[])out.push({id:'vocab-'+v.id,seg:[['N',v.word],['N',v.example]],tips:[]});
 process.stdout.write(JSON.stringify(out));"""
     return json.loads(subprocess.check_output(['node', '-e', js], cwd=ROOT))
 

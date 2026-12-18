@@ -11,7 +11,8 @@
 //   dictation      "Write what you hear"    quiz           "Answer questions"
 //   questions      drawing and checking single questions (for quiz and mock)
 //   lesson-view    the open lesson          mock           timed mock test
-//   menu           phone menu
+//   menu           phone menu               profile        profile page and settings
+//   vocab          word of the day
 //   offline        saving for offline use   sync           progress across devices
 //   account        signing in (Firebase)    firebase-config  your Firebase project
 // These are plain scripts rather than ES modules so that index.html also works when opened straight from disk.
@@ -22,13 +23,15 @@
   const { find } = App.catalog;
   const { state, save, lessonIdFromUrl, currentLevel, selectLesson } = App.store;
   const { lessonToStart, nextLesson } = App.progress;
-  const { player, dictation, quiz, mock, lessonView, progressView, menu, offline, sync, account, deviceVoice } = App;
+  const { player, dictation, quiz, mock, lessonView, progressView, menu, offline, sync, account, profile, vocab, deviceVoice } = App;
 
   /* ---------- actions ---------- */
   function openLesson(id) {
     if (!find(id)) return;
     player.stop();
     mock.exit();
+    profile.exit();
+    vocab.exit();
     selectLesson(id);
     save();
     if (lessonIdFromUrl() !== id) {
@@ -64,11 +67,25 @@
     lessonView.renderMode(); // tips appear once the questions are checked
     progressView.render();
   }
-  // After signing in or out: other results are on the device.
+  // After signing in or out, or clearing progress: other results are on the device.
   function onUserChange() {
     progressView.render();
     lessonView.render();
+    profile.render();
   }
+  // Pages shown in place of the lesson, by their address (#profile, #word), so the phone's Back button returns to the lesson.
+  const PAGES = { profile, word: vocab };
+  function showPage(name) {
+    mock.exit();
+    Object.values(PAGES).forEach(page => page.exit());
+    PAGES[name].open();
+  }
+  function openPage(name) {
+    menu.close();
+    if (lessonIdFromUrl() === name) showPage(name);
+    else location.hash = name;
+  }
+  const isPageOpen = () => Object.values(PAGES).some(page => page.isOpen());
   function openMock(action) {
     menu.close();
     mock.act(action);
@@ -113,6 +130,8 @@
     mode: chooseMode,
     mock: openMock,
     account: account.act,
+    profile: action => action === 'open' ? openPage('profile') : profile.act(action),
+    vocab: action => action === 'open' ? openPage('word') : action === 'close' ? openLesson(state.lesson) : vocab.act(action),
     signin: account.signIn,
     mockplay: index => mock.play(Number(index)),
     seg: index => player.playSentence(Number(index)),
@@ -154,8 +173,15 @@
   $('rate').addEventListener('change', e => player.setSpeed(Number(e.target.value)));
   addEventListener('hashchange', () => {
     const id = lessonIdFromUrl();
-    if (id !== state.lesson) openLesson(id); // ignores unknown ids
+    if (PAGES[id]) showPage(id);
+    else if (id !== state.lesson || isPageOpen()) openLesson(id); // ignores unknown ids
   });
+
+  // Settings shown on the profile page change here too.
+  function onSyncUpdate() {
+    progressView.render();
+    profile.render();
+  }
 
   /* ---------- start ---------- */
   progressView.render();
@@ -164,6 +190,11 @@
   mock.init(onScored);
   deviceVoice.init();
   offline.init();
-  sync.init(progressView.render);
+  sync.init(onSyncUpdate);
+  profile.init(onUserChange);
   account.init(onUserChange);
+  vocab.init();
+  if (PAGES[lessonIdFromUrl()]) showPage(lessonIdFromUrl());
+
+  App.main = { openLesson };
 })();
