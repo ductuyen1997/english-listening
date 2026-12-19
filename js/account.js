@@ -284,9 +284,13 @@ App.account = (() => {
   function init(whenUserChanges) {
     // Without sign-in, the button just opens the profile page.
     $('profilebtn').addEventListener('click', onUserButton);
+    // composedPath(): where the click was when it happened. Opening the menu or signing out redraws the button and
+    // the menu, so by now e.target may no longer be on the page and closest() would wrongly say "outside".
     document.addEventListener('click', e => {
-      if (isMenuOpen() && !e.target.closest('.usermenu')) closeMenu();
-      else if (e.target.closest('#umenu [data-profile]')) closeMenu();
+      const path = e.composedPath();
+      const isIn = selector => path.some(node => node instanceof Element && node.matches(selector));
+      if (isMenuOpen() && !isIn('.usermenu')) closeMenu();
+      else if (isIn('#umenu [data-profile]')) closeMenu();
     });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && isMenuOpen()) { closeMenu(); $('profilebtn').focus(); }
