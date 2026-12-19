@@ -25,6 +25,7 @@ App.player = (() => {
     $('play').setAttribute('aria-label', isPlayingAll ? 'Stop' : 'Play the whole lesson');
     $('pnow').textContent = index != null ? `Playing sentence ${index + 1} of ${total}` : 'Play the whole lesson';
     document.querySelectorAll('#tl button').forEach((button, i) => button.classList.toggle('on', i === index));
+    $('play').closest('.player').classList.toggle('playing', !!playing && playing.mode !== 'other');
   }
   function setPlaying(value) { playing = value; render(); }
 

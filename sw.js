@@ -17,8 +17,7 @@ const SHELL = [
   'data/toeic-500.js', 'data/toeic-700.js', 'data/toeic-850.js',
   'data/ielts-6.js', 'data/ielts-7.js', 'data/ielts-8.js',
   'data/it-b1.js', 'data/it-b2.js', 'data/it-c1.js',
-  'data/sales-b1.js', 'data/sales-b2.js', 'data/sales-c1.js',
-  'data/q-toeic.js', 'data/q-ielts.js', 'data/q-it.js', 'data/q-sales.js', 'data/vocab.js',
+  'data/q-toeic.js', 'data/q-ielts.js', 'data/q-it.js', 'data/vocab.js',
   'audio/manifest.js',
 ];
 

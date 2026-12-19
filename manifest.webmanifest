@@ -1,7 +1,7 @@
 {
   "name": "English listening practice",
   "short_name": "Listening",
-  "description": "TOEIC, IELTS, IT and Sales listening practice: answer questions or write what you hear.",
+  "description": "TOEIC, IELTS and IT listening practice: answer questions or write what you hear.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -3,15 +3,19 @@
 
 App.lessonView = (() => {
   const { $, escapeHtml, ICON } = App.dom;
-  const { speakersOf } = App.catalog;
+  const { speakersOf, find } = App.catalog;
   const { state, currentLesson } = App.store;
   const { player, recordings, dictation, quiz } = App;
 
   function renderHeading(lesson) {
     const speakers = speakersOf(lesson);
+    const { course, level } = find(lesson.id);
+    const summary = `${lesson.seg.length} sentences · ${speakers.has('N') ? 'one speaker' : speakers.size + ' speakers'}`;
+    $('crumb').textContent = `${course.name} ${level.name}`;
     $('kind').textContent = lesson.kind;
     $('ltitle').textContent = lesson.title;
-    $('psub').textContent = `${lesson.seg.length} sentences · ${speakers.has('N') ? 'one speaker' : speakers.size + ' speakers'}`;
+    $('lmeta').textContent = summary;
+    $('psub').textContent = summary;
   }
 
   // TOEIC Part 1 lessons describe a picture.
@@ -39,21 +43,22 @@ App.lessonView = (() => {
     $('graphic').innerHTML = graphic ? graphicHtml(graphic) : '';
   }
 
-  // One button per sentence: the longer the sentence, the wider and taller its button.
+  // One tile per sentence; the line under it fills once the sentence has been written.
   function renderTimeline(lesson) {
-    const wordCounts = lesson.seg.map(([, text]) => text.split(/\s+/).length);
-    const longest = Math.max(...wordCounts);
-    $('tl').innerHTML = lesson.seg.map(([speaker], i) => {
-      const height = 32 + Math.round(12 * wordCounts[i] / longest);
-      return `<button class="${speaker}" style="--w:${wordCounts[i]};--h:${height}px" data-seg="${i}" aria-label="Play sentence ${i + 1}">${i + 1}</button>`;
-    }).join('');
+    const drafts = state.drafts[lesson.id] || [];
+    $('tl').innerHTML = lesson.seg.map((_, i) =>
+      `<button class="${drafts[i] && drafts[i].trim() ? 'written' : ''}" data-seg="${i}" aria-label="Play sentence ${i + 1}">${i + 1}<i></i></button>`).join('');
+  }
+  function markWritten(index, text) {
+    const tile = $('tl').children[index];
+    if (tile) tile.classList.toggle('written', !!text.trim());
   }
 
   function renderTips(lesson) {
     $('tips').innerHTML = lesson.tips.map(([phrase, explanation], i) => {
       const playButton = recordings.isSpokenTip(phrase)
-        ? `<button class="sp" data-tip="${i}" aria-label="Play this phrase slowly">${ICON.speaker}</button>` : '';
-      return `<div class="tip"><div class="ph"><q>${escapeHtml(phrase)}</q>${playButton}</div><p>${escapeHtml(explanation)}</p></div>`;
+        ? `<button class="sp" data-tip="${i}" aria-label="Play this phrase slowly">${ICON.speaker}</button>` : `<span class="sp" aria-hidden="true">${ICON.bulb}</span>`;
+      return `<div class="tip"><div class="ph">${playButton}<q>${escapeHtml(phrase)}</q></div><p>${escapeHtml(explanation)}</p></div>`;
     }).join('');
   }
 
@@ -85,5 +90,5 @@ App.lessonView = (() => {
     recordings.preloadLessons([lesson]);
   }
 
-  return { render, renderMode, sceneHtml, graphicHtml };
+  return { render, renderMode, markWritten, sceneHtml, graphicHtml };
 })();

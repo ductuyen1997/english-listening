@@ -158,7 +158,9 @@
   });
   $('dict').addEventListener('input', e => {
     const index = e.target.dataset.i;
-    if (index) dictation.saveDraft(Number(index), e.target.value);
+    if (!index) return;
+    dictation.saveDraft(Number(index), e.target.value);
+    lessonView.markWritten(Number(index), e.target.value);
   });
   // Enter = check the sentence, Ctrl/⌘ + Enter = replay it, Shift + Enter = new line.
   $('dict').addEventListener('keydown', e => {
@@ -169,6 +171,13 @@
     e.preventDefault();
     if (isReplay) player.playSentence(Number(index));
     else checkSentence(Number(index));
+  });
+  // Space plays or stops the whole lesson, unless you are typing or on a control that uses Space itself.
+  document.addEventListener('keydown', e => {
+    if (e.key !== ' ' || e.ctrlKey || e.metaKey || e.altKey || $('lesson').hidden) return;
+    if (e.target.closest('input, textarea, select, button, summary, a, [contenteditable]')) return;
+    e.preventDefault();
+    player.toggleAll();
   });
   $('rate').addEventListener('change', e => player.setSpeed(Number(e.target.value)));
   addEventListener('hashchange', () => {
@@ -196,5 +205,5 @@
   vocab.init();
   if (PAGES[lessonIdFromUrl()]) showPage(lessonIdFromUrl());
 
-  App.main = { openLesson };
+  App.main = { openLesson, openPage };
 })();

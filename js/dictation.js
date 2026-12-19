@@ -17,9 +17,10 @@ App.dictation = (() => {
     const [speaker] = lesson.seg[i];
     const label = lesson.scene ? 'Statement' : 'Sentence';
     const who = speakersOf(lesson).has('N') ? '' : ` · speaker ${speaker}`;
-    return `<div class="drow"><button class="sp" data-seg="${i}" aria-label="Play sentence ${i + 1}">${ICON.speaker}</button>
-      <div class="dbox"><textarea id="d-${lesson.id}-${i}" data-i="${i}" rows="2" spellcheck="false" autocomplete="off" placeholder="${label} ${i + 1}${who}…">${escapeHtml(draft || '')}</textarea>
-      <div class="rowact"><button class="mini" data-chk="${i}">Check sentence ${i + 1}</button><span class="rmsg"></span></div></div>
+    return `<div class="drow"><button class="listen" data-seg="${i}">${ICON.speaker}${ICON.wave}Listen to ${label.toLowerCase()} ${i + 1}</button>
+      <div class="dbox"><textarea id="d-${lesson.id}-${i}" data-i="${i}" rows="2" spellcheck="false" autocomplete="off" placeholder="Type what you hear…${who ? ` (speaker ${speaker})` : ''}" aria-label="${label} ${i + 1}${who}">${escapeHtml(draft || '')}</textarea>
+      <div class="rowact"><button class="btn small" data-chk="${i}">Check answer</button><span class="rmsg"></span>
+      <span class="keys for-keyboard">Enter to check · Shift+Enter new line · Ctrl+Enter to replay</span></div></div>
       <div class="res" hidden></div></div>`;
   }
   function render() {
@@ -52,7 +53,7 @@ App.dictation = (() => {
     const percent = Math.round(100 * result.points / result.total);
     const grade = percent >= 90 ? 'good' : percent >= 50 ? 'mid' : 'low';
     row.querySelector('.rmsg').textContent = '';
-    row.querySelector('[data-chk]').textContent = `Re-check sentence ${i + 1}`;
+    row.querySelector('[data-chk]').textContent = 'Check again';
     const box = row.querySelector('.res');
     box.hidden = false;
     box.innerHTML = `<span class="l">You wrote · <b class="${grade}">${percent}%</b></span><div>${wordsHtml(result.typed) || '<span class="w miss">(blank)</span>'}</div>

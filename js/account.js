@@ -204,10 +204,44 @@ App.account = (() => {
   const offlineHtml = () => `<h2>You're offline</h2>
     <p>You can keep practising. Your results are saved on this device and will be added to your account when you are online.</p>`;
 
+  /* ---------- name and menu in the header ---------- */
+  const firstName = name => name.trim().split(/[\s@]/)[0];
+  function renderUserButton(name) {
+    const button = $('profilebtn');
+    button.classList.toggle('signedin', !!name);
+    if (name) {
+      button.innerHTML = `<span class="av" aria-hidden="true">${escapeHtml(name.trim().charAt(0).toUpperCase())}</span><span class="uname">${escapeHtml(firstName(name))}</span>
+        <svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>`;
+      button.setAttribute('aria-label', `Account: ${name}`);
+      $('umenu').innerHTML = `<div class="uhead"><b>${escapeHtml(name)}</b>${user.email && user.email !== name ? `<span>${escapeHtml(user.email)}</span>` : ''}</div>
+        <button role="menuitem" data-profile="open">Profile &amp; settings</button>
+        <button role="menuitem" class="signout" data-account="signOut"${isBusy ? ' disabled' : ''}>${isBusy ? 'Signing out…' : 'Sign out'}</button>
+        <p class="msg" role="status">${escapeHtml(message)}</p>`;
+    } else {
+      button.textContent = state.owner && !firebase ? 'Profile' : 'Sign in';
+      button.setAttribute('aria-label', 'Profile and sign-in');
+      closeMenu();
+    }
+  }
+  const isMenuOpen = () => !$('umenu').hidden;
+  function closeMenu() {
+    $('umenu').hidden = true;
+    $('profilebtn').setAttribute('aria-expanded', 'false');
+  }
+  // Signed in: the button opens a menu (profile, sign out). Otherwise it opens the profile page, where you sign in.
+  function onUserButton() {
+    if (!user) { App.main.openPage('profile'); return; }
+    if (isMenuOpen()) { closeMenu(); return; }
+    message = '';
+    render();
+    $('umenu').hidden = false;
+    $('profilebtn').setAttribute('aria-expanded', 'true');
+    $('umenu').querySelector('button').focus();
+  }
+
   function render() {
     const name = user && (user.displayName || user.email || 'Account');
-    $('profilebtn').textContent = name ? name.split(/[\s@]/)[0] : state.owner && !firebase ? 'Profile' : 'Sign in';
-    $('profilebtn').setAttribute('aria-label', name ? `Profile: ${name}` : 'Profile and sign-in');
+    renderUserButton(name);
     $('accountbody').innerHTML = `${user ? userHtml() : state.owner && !firebase && !navigator.onLine ? offlineHtml() : signInHtml()}
       <p class="msg" role="status">${escapeHtml(message)}</p>
       <p class="hint"><a href="privacy.html" target="_blank" rel="noopener">What is saved, and your privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms of service</a></p>`;
@@ -248,6 +282,15 @@ App.account = (() => {
   const isAvailable = () => !!App.firebaseConfig && /^https?:$/.test(location.protocol) && !window.claude;
 
   function init(whenUserChanges) {
+    // Without sign-in, the button just opens the profile page.
+    $('profilebtn').addEventListener('click', onUserButton);
+    document.addEventListener('click', e => {
+      if (isMenuOpen() && !e.target.closest('.usermenu')) closeMenu();
+      else if (e.target.closest('#umenu [data-profile]')) closeMenu();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && isMenuOpen()) { closeMenu(); $('profilebtn').focus(); }
+    });
     if (!isAvailable()) return;
     onUserChange = whenUserChanges;
     $('accountbody').hidden = false;

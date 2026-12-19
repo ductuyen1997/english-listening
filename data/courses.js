@@ -36,11 +36,7 @@ window.COURSES = [
   { id: 'it', name: 'IT communication', desc: 'Business English units for tech teams: socializing, meetings, calls, status updates, problem solving, technical explanations, negotiating, presentations.', levels: [
     { id: 'b1', name: 'Basic', desc: 'Stand-ups, asking for help, screen-share demos.', lessons: [] },
     { id: 'b2', name: 'Intermediate', desc: 'Code reviews, production bugs, sprint estimates.', lessons: [] },
-    { id: 'c1', name: 'Advanced', desc: 'Postmortems, architecture debates, negotiating scope.', lessons: [] }] },
-  { id: 'sales', name: 'Sales', desc: 'Business English units following the sales process: prospecting, discovery, demos, objection handling, negotiating, closing, account management.', levels: [
-    { id: 'b1', name: 'Basic', desc: 'Greetings, quotes, presenting a product.', lessons: [] },
-    { id: 'b2', name: 'Intermediate', desc: 'Discovery calls, price objections, booking demos.', lessons: [] },
-    { id: 'c1', name: 'Advanced', desc: 'Discount negotiation, closing deals, presenting to executives.', lessons: [] }] }
+    { id: 'c1', name: 'Advanced', desc: 'Postmortems, architecture debates, negotiating scope.', lessons: [] }] }
 ];
 window.addLessons = (courseId, levelId, lessons) => {
   const c = window.COURSES.find(x => x.id === courseId);

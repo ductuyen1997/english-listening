@@ -15,26 +15,31 @@
 <meta name="apple-mobile-web-app-title" content="Listening">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>English listening practice</title>
-<meta name="claude:search" content="An English listening practice app with courses that follow the TOEIC Listening parts, the IELTS Listening sections, and business English units for IT and Sales. TOEIC Part 1 lessons use real photographs. Learners pick a target level, listen sentence by sentence to pre-recorded natural voices, read tips for hard phrases, then write what they hear and get each sentence checked word by word. Finished lessons are marked and each course shows its completion percentage. Similar to a dictation trainer.">
+<meta name="claude:search" content="An English listening practice app with courses that follow the TOEIC Listening parts, the IELTS Listening sections, and business English units for IT teams. TOEIC Part 1 lessons use real photographs. Learners pick a target level, listen sentence by sentence to pre-recorded natural voices, read tips for hard phrases, then write what they hear and get each sentence checked word by word. Finished lessons are marked and each course shows its completion percentage. Similar to a dictation trainer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <header class="band">
-  <div class="wrap">
-    <div class="hrow">
-      <button class="burger" id="burger" aria-label="Lessons menu" aria-expanded="false" aria-controls="nav">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Lessons
-      </button>
-      <div>
-        <h1>English listening practice</h1>
-        <div class="sub">Listen sentence by sentence, then write what you hear or answer exam-style questions.</div>
-      </div>
-      <button class="accountbtn" id="profilebtn" data-profile="open" hidden>Profile</button>
+  <div class="wrap hrow">
+    <button class="burger" id="burger" aria-label="Lessons menu" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></span>
+      <h1>English Listening Practice</h1>
     </div>
-    <nav class="topics" id="topics" aria-label="Topics"></nav>
+    <nav class="topics" id="topics" aria-label="Courses"></nav>
+    <div class="hacts">
+      <span class="streak" id="streak" hidden></span>
+      <button class="iconbtn" data-profile="open" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      <div class="usermenu">
+        <button class="accountbtn" id="profilebtn" aria-haspopup="menu" aria-expanded="false" hidden>Profile</button>
+        <div class="umenu" id="umenu" role="menu" hidden></div>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -54,39 +59,43 @@
       <div class="all" id="all"></div>
       <div class="offline" id="offline" hidden>
         <b>Use it offline</b>
-        <p id="offmsg">Save all lessons and recordings (about 51 MB) on this device, so you can practise without internet.</p>
+        <p id="offmsg">Save all lessons and recordings (about 46 MB) on this device, so you can practise without internet.</p>
         <button class="btn sec" id="offbtn">Save all lessons</button>
       </div>
     </aside>
 
     <article id="lesson">
-      <div class="lhead">
-        <div><div class="kind" id="kind"></div><h2 id="ltitle"></h2></div>
-        <span class="chip" id="status"></span>
-      </div>
+      <nav class="crumbs" aria-label="Where you are"><span id="crumb"></span><span aria-hidden="true">›</span><span id="kind"></span></nav>
+      <div class="lhead"><h2 id="ltitle"></h2><span class="chip" id="status"></span></div>
+      <div class="lmeta" id="lmeta"></div>
 
       <div class="modes" id="modes" role="group" aria-label="Exercise type">
-        <button data-mode="quiz" aria-pressed="true">Answer questions</button>
-        <button data-mode="dict" aria-pressed="false">Write what you hear</button>
+        <button data-mode="quiz" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.3-2.4 2.3M12 16.5h.01"/></svg>Answer questions</button>
+        <button data-mode="dict" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Write what you hear</button>
       </div>
 
       <div class="scene" id="scene" hidden></div>
       <div class="graphic" id="graphic" hidden></div>
 
       <div class="player">
-        <div class="prow">
+        <div class="pmain">
           <button class="play" id="play" aria-label="Play the whole lesson"></button>
-          <div class="pinfo"><b id="pnow">Play the whole lesson</b><span id="psub"></span></div>
-          <div class="ctl">
-            <label>Speed
+          <div class="pinfo"><b id="pnow">Play the whole lesson</b><span id="psub"></span>
+            <label class="speed"><span class="vh">Speed</span>
               <select id="rate">
-                <option value="0.7">0.7×</option><option value="0.85">0.85×</option>
-                <option value="1">1×</option><option value="1.15">1.15×</option>
+                <option value="0.7">0.7× (Speed)</option><option value="0.85">0.85× (Speed)</option>
+                <option value="1">1.0× (Speed)</option><option value="1.15">1.15× (Speed)</option>
               </select>
             </label>
           </div>
         </div>
-        <div class="tl" id="tl" aria-label="Sentences in this lesson"></div>
+        <div class="pside">
+          <div class="ptop">
+            <svg class="wave" viewBox="0 0 99 28" fill="currentColor" aria-hidden="true"><rect x="0" y="11" width="3" height="6" rx="1.5"/><rect x="6" y="8" width="3" height="12" rx="1.5"/><rect x="12" y="10" width="3" height="8" rx="1.5"/><rect x="18" y="5" width="3" height="18" rx="1.5"/><rect x="24" y="9" width="3" height="10" rx="1.5"/><rect x="30" y="3" width="3" height="22" rx="1.5"/><rect x="36" y="7" width="3" height="14" rx="1.5"/><rect x="42" y="1" width="3" height="26" rx="1.5"/><rect x="48" y="6" width="3" height="16" rx="1.5"/><rect x="54" y="4" width="3" height="20" rx="1.5"/><rect x="60" y="8" width="3" height="12" rx="1.5"/><rect x="66" y="2" width="3" height="24" rx="1.5"/><rect x="72" y="9.5" width="3" height="9" rx="1.5"/><rect x="78" y="6" width="3" height="16" rx="1.5"/><rect x="84" y="10.5" width="3" height="7" rx="1.5"/><rect x="90" y="8" width="3" height="12" rx="1.5"/><rect x="96" y="11.5" width="3" height="5" rx="1.5"/></svg>
+            <span class="keyhint for-keyboard"><kbd>Space</kbd> to play / pause</span>
+          </div>
+          <div class="tl" id="tl" aria-label="Sentences in this lesson"></div>
+        </div>
         <div class="note" id="vnote"></div>
       </div>
 
@@ -111,12 +120,14 @@
 
       <section class="box" id="dictbox">
         <h3>Write what you hear</h3>
-        <div class="hint" style="margin-bottom:12px">
-          <span class="for-touch">Tap the speaker to hear a sentence, type what you hear, then tap "Check sentence".</span>
-          <span class="for-keyboard">Click the speaker to hear a sentence, type what you hear, then press Enter to check it (Shift + Enter for a new line, Ctrl/⌘ + Enter to replay).</span>
-          Capitals and punctuation don't matter; numbers can be words or digits.
+        <div class="card">
+          <div class="hint" style="margin-bottom:4px">
+            <span class="for-touch">Tap "Listen" to hear a sentence, type what you hear, then tap "Check answer".</span>
+            <span class="for-keyboard">Listen to a sentence, type what you hear, then press Enter to check it.</span>
+            Capitals and punctuation don't matter; numbers can be words or digits.
+          </div>
+          <div class="dict" id="dict"></div>
         </div>
-        <div class="dict" id="dict"></div>
         <div class="acts">
           <button class="btn first" id="check">Check all</button>
           <button class="btn ghost" id="reset">Start over</button>
@@ -158,13 +169,9 @@
 <script src="data/it-b1.js"></script>
 <script src="data/it-b2.js"></script>
 <script src="data/it-c1.js"></script>
-<script src="data/sales-b1.js"></script>
-<script src="data/sales-b2.js"></script>
-<script src="data/sales-c1.js"></script>
 <script src="data/q-toeic.js"></script>
 <script src="data/q-ielts.js"></script>
 <script src="data/q-it.js"></script>
-<script src="data/q-sales.js"></script>
 <script src="data/vocab.js"></script>
 <script src="audio/manifest.js"></script>
 <!-- App code: the order matters, see js/main.js for what each file does. New files also go in SHELL in sw.js. -->

@@ -102,13 +102,11 @@ OVERRIDE = {
     'it-b1-3': {'A': M, 'B': F},      # B is Sarah
     'it-b1-5': {'A': M, 'B': F},      # B is Linh
     'it-b1-6': {'A': M, 'B': F},      # A is Mark, B is Huong
-    'sales-b1-2': {'A': M, 'B': M2},  # A is Ben, B is Mr. Tanaka
-    'sales-b1-6': {'A': M, 'B': F},   # A is Minh
 }
 # Talks read by a male narrator, for variety.
 MALE_N = {'toeic-500-1', 'toeic-500-6', 'toeic-700-2', 'toeic-700-5', 'toeic-850-1', 'toeic-850-4',
           'ielts-6-1', 'ielts-6-9', 'ielts-7-1', 'ielts-7-3', 'ielts-7-9',
-          'it-b2-6', 'it-c1-1', 'it-c1-10', 'sales-c1-3', 'sales-c1-8', 'toeic-500-8', 'toeic-850-8',
+          'it-b2-6', 'it-c1-1', 'it-c1-10', 'toeic-500-8', 'toeic-850-8',
           'toeic-500-11', 'toeic-500-18', 'toeic-700-11', 'toeic-700-19', 'toeic-850-12', 'toeic-850-19',
           'toeic-500-36', 'toeic-500-39', 'toeic-700-20', 'toeic-700-38', 'toeic-700-39',
           'toeic-850-20', 'toeic-850-37', 'toeic-850-38',
